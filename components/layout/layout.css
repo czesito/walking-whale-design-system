@@ -56,6 +56,15 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 
 .ww-measure { max-width: var(--ww-layout-measure-body); }
 
+/* Amounts and figures that must not break across lines, such as "NT$55 萬" in a narrow column. */
+.ww-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ww-nowrap { white-space: nowrap; }
+
+/* Hidden in print: screen-only controls, copy buttons, toolbars. */
+@media print {
+  .ww-print-hide { display: none !important; }
+}
+
 .ww-divider { border: 0; border-top: 1px solid var(--ww-color-border-decorative); margin: 0; }
 .ww-divider--strong { border-top-color: var(--ww-color-abyss); }
 

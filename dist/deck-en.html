@@ -195,6 +195,12 @@ html {
   box-sizing: border-box;
 }
 
+/* The hidden attribute always wins over a class's display (ww-stack, ww-field__error, ww-btn …).
+   hidden="until-found" stays searchable, so it is left to the browser. */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
 img, svg, video {
   max-width: 100%;
 }
@@ -443,6 +449,15 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 
 .ww-measure { max-width: var(--ww-layout-measure-body); }
 
+/* Amounts and figures that must not break across lines, such as "NT$55 萬" in a narrow column. */
+.ww-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ww-nowrap { white-space: nowrap; }
+
+/* Hidden in print: screen-only controls, copy buttons, toolbars. */
+@media print {
+  .ww-print-hide { display: none !important; }
+}
+
 .ww-divider { border: 0; border-top: 1px solid var(--ww-color-border-decorative); margin: 0; }
 .ww-divider--strong { border-top-color: var(--ww-color-abyss); }
 
@@ -481,13 +496,21 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 }
 
 /* ---- components/logo ---- */
-/* Logo files are used as <img>. Height drives the size; minimums follow foundations/logo.md. */
-.ww-logo { display: block; height: var(--_h, 32px); width: auto; max-width: 100%; flex: none; }
+/* Logo. Height drives the size; minimums follow foundations/logo.md (DR-021).
+   Linked pages: <img> with the -abyss or -pearl file.
+   Standalone pages: <svg class="ww-logo" viewBox="…"><use href="#ww-wordmark"></use></svg> with the
+   currentColor symbol. The color is set here, on the logo itself, so a parent such as the topbar link
+   (a { color: accent }) can never tint it: Abyss on light surfaces, Pearl inside ww-on-dark. */
+.ww-logo { display: block; height: var(--_h, 32px); width: auto; max-width: 100%; flex: none; color: var(--ww-color-abyss); }
+.ww-on-dark .ww-logo, .ww-logo--on-dark { color: var(--ww-color-pearl); }
 .ww-logo--sm { --_h: 28px; }  /* horizontal minimum: mark 28px tall */
 .ww-logo--md { --_h: 36px; }
 .ww-logo--lg { --_h: 56px; }
 .ww-logo--xl { --_h: 96px; }
 .ww-logo--stacked { height: auto; width: 220px; min-width: 160px; }  /* stacked minimum: 160px wide */
+
+/* Holds the <symbol> definitions (dist/ww-logo.svg) once per page; takes no space. */
+.ww-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---- components/kicker ---- */
 /* .ww-kicker itself lives in css/type.css. This adds the B1 number (DR-013). */
@@ -1058,7 +1081,7 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   border: 1px solid var(--ww-color-border-decorative-soft);
   border-radius: var(--ww-radius-sm);
 }
-.ww-figure__media > img, .ww-figure__media > svg { display: block; width: 100%; height: auto; }
+.ww-figure__media > img, .ww-figure__media > svg:not(.ww-diagram__svg) { display: block; width: 100%; height: auto; }
 .ww-figure__media--plain { background: var(--ww-color-background-card); }
 .ww-figure__media--contain { display: grid; place-items: center; padding: var(--ww-space-7) var(--ww-space-5); }
 .ww-figure__media--contain > img { width: auto; max-width: min(100%, 24rem); }
@@ -1077,6 +1100,19 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   letter-spacing: 0;
   color: var(--ww-color-text-secondary);
 }
+
+/* ---- scroll: wide figures keep a readable size and scroll sideways on small screens ----
+   The media box is the scroll container; give it tabindex="0", role="region" and aria-label so
+   keyboard users can scroll it too. */
+.ww-figure--scroll .ww-figure__media {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ww-figure--scroll .ww-figure__media > :is(img, svg:not(.ww-diagram__svg)) { min-width: 45rem; }
+.ww-figure--scroll-wide .ww-figure__media > :is(img, svg:not(.ww-diagram__svg)) { min-width: 64rem; }
+.ww-figure--scroll .ww-figure__media:focus-visible { outline-offset: -2px; }
+.ww-figure__hint { color: var(--ww-color-text-secondary); }
 
 /* ---- annotated ---- */
 .ww-figure--annotated { container-type: inline-size; }
@@ -1135,6 +1171,74 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   .ww-annot__marker { display: inline; }
   .ww-annot__legend { display: grid; }
 }
+
+/* ---- components/diagram ---- */
+/* Diagram: a Mermaid diagram inside ww-figure, themed from tokens by js/ww-mermaid.js (DR-022).
+   The source sits in a hidden <pre>; the helper replaces it with the SVG. Without the helper, or when
+   rendering fails, the canvas collapses and the caption and the text version carry the content. */
+.ww-diagram__canvas {
+  padding: var(--ww-space-5);
+  font-family: var(--ww-font-family-ui);
+  font-size: var(--ww-font-size-ui);
+  line-height: var(--ww-line-height-ui);
+  color: var(--ww-color-text-primary);
+}
+.ww-diagram__src { display: none; }
+.ww-diagram__canvas:not(.is-rendering):not(:has(> svg)) { display: none; }
+.ww-diagram__canvas.is-rendering { min-height: 12rem; }
+.ww-diagram.is-failed .ww-diagram__canvas { display: none; }
+.ww-diagram__svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+.ww-figure--scroll .ww-diagram__svg { max-width: none; }
+/* Set by ww-mermaid.js when fitting would shrink labels below 75%: natural size, sideways scroll. */
+.ww-diagram.is-wide .ww-diagram__canvas { overflow-x: auto; overscroll-behavior-x: contain; }
+.ww-diagram.is-wide .ww-diagram__svg { max-width: none; margin-inline: 0; }
+
+/* Legend for the four node roles. The node labels still say who is who; color is a second cue. */
+.ww-diagram__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ww-space-2) var(--ww-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ww-font-family-ui);
+  font-size: var(--ww-font-size-sm);
+  line-height: var(--ww-line-height-ui);
+  color: var(--ww-color-text-secondary);
+}
+.ww-diagram__key { display: inline-flex; align-items: center; gap: var(--ww-space-2); }
+.ww-diagram__key::before {
+  content: "";
+  width: 1.25rem;
+  height: 0.875rem;
+  flex: none;
+  border: 1px solid var(--_stroke, var(--ww-color-abyss));
+  border-radius: var(--ww-radius-xs);
+  background: var(--_fill, var(--ww-color-background-card));
+}
+.ww-diagram__key--ours { --_fill: var(--ww-color-abyss); --_stroke: var(--ww-color-abyss); }
+.ww-diagram__key--partner { --_fill: var(--ww-color-status-info-wash); --_stroke: var(--ww-color-status-info); }
+.ww-diagram__key--official { --_fill: var(--ww-color-background-warm); --_stroke: var(--ww-color-text-muted); }
+.ww-diagram__key--official::before { border-style: dashed; }
+.ww-diagram__key--user { --_fill: var(--ww-color-status-success-wash); --_stroke: var(--ww-color-status-success); }
+
+/* Text version: every diagram has one. Closed by default; opened by the helper when rendering fails. */
+.ww-diagram__text {
+  font-family: var(--ww-font-family-ui);
+  font-size: var(--ww-font-size-ui);
+  line-height: var(--ww-line-height-body);
+  color: var(--ww-color-text-primary);
+}
+.ww-diagram__text > summary {
+  width: fit-content;
+  cursor: pointer;
+  font-family: var(--ww-font-family-mono);
+  font-size: var(--ww-font-size-sm);
+  letter-spacing: 0;
+  color: var(--ww-color-text-secondary);
+}
+.ww-diagram__text > summary:hover { color: var(--ww-color-text-primary); }
+.ww-diagram__text[open] > summary { margin-bottom: var(--ww-space-3); }
 
 /* ---- components/prose ---- */
 /* Article typography inside .ww-prose (the base class lives in css/type.css), plus article head and meta. */
@@ -1265,8 +1369,9 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
 /* ---- components/form ---- */
 /* Form controls. 16px input text avoids iOS zoom; borders use border.control for 3:1 (DR-011). */
 
-.ww-form { display: grid; gap: var(--ww-space-5); max-width: 36rem; }
-.ww-field { display: grid; gap: var(--ww-space-2); min-width: 0; }
+.ww-form { display: grid; align-content: start; gap: var(--ww-space-5); max-width: 36rem; }
+/* align-content: start keeps a field's rows packed when a grid row stretches it to a taller neighbor. */
+.ww-field { display: grid; align-content: start; gap: var(--ww-space-2); min-width: 0; }
 .ww-field__label {
   font-family: var(--ww-font-family-ui);
   font-size: var(--ww-font-size-sm);
@@ -1323,7 +1428,7 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   pointer-events: none;
 }
 
-.ww-fieldset { display: grid; gap: var(--ww-space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.ww-fieldset { display: grid; align-content: start; gap: var(--ww-space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
 .ww-fieldset > legend {
   padding: 0;
   margin-bottom: var(--ww-space-2);
@@ -1333,9 +1438,12 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   color: var(--ww-color-text-primary);
 }
 
-/* Checkbox and radio: native inputs, tinted. The label wraps the input. */
+/* Checkbox and radio: native inputs, tinted. The label wraps the input.
+   Block-level and only as wide as its text, so options stack in any parent; put them in a ww-cluster to set them in a row. */
 .ww-check {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: flex-start;
   gap: var(--ww-space-2);
   min-height: 24px;
@@ -1351,7 +1459,9 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
 /* Switch: <label class="ww-switch"><input type="checkbox" role="switch" class="ww-switch__input"><span class="ww-switch__track"></span>Label</label> */
 .ww-switch {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: var(--ww-space-3);
   min-height: 24px;
@@ -1476,7 +1586,6 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   line-height: var(--ww-line-height-ui);
   animation: ww-toast-in var(--ww-motion-duration-base) var(--ww-motion-ease) both;
 }
-.ww-toast[hidden] { display: none; }
 .ww-toast--static { position: static; transform: none; animation: none; }
 .ww-toast__icon { color: var(--ww-color-biolum); }
 .ww-toast__text { margin: 0; }
@@ -1510,11 +1619,22 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 .ww-topbar__link:hover { border-bottom-color: var(--ww-color-border-decorative); }
 .ww-topbar__link[aria-current="page"] { border-bottom-color: var(--ww-color-abyss); }
 .ww-topbar__actions { display: flex; align-items: center; gap: var(--ww-space-3); }
+/* Reading progress in the topbar (a ww-index with ww-topbar__progress): one line always.
+   Below 860px only the number stays; the layers and the label would push the bar onto two lines. */
+.ww-topbar__progress { flex-wrap: nowrap; gap: var(--ww-space-3); white-space: nowrap; }
+@media (max-width: 860px) {
+  .ww-topbar__progress .ww-layers, .ww-topbar__progress .ww-index__label { display: none; }
+}
 /* Scoped under .ww-topbar so these win over .ww-btn's display. */
 .ww-topbar .ww-topbar__menu { display: none; }
 @media (max-width: 860px) {
   .ww-topbar .ww-topbar__nav, .ww-topbar .ww-topbar__cta { display: none; }
   .ww-topbar .ww-topbar__menu { display: inline-flex; }
+}
+/* The English wordmark at its 28px minimum is 236px wide: below 480px the language toggle moves to the
+   drawer (ww-drawer__foot), or the logo would be squeezed under its minimum size (DR-020, DR-023). */
+@media (max-width: 480px) {
+  .ww-topbar .ww-topbar__actions > .ww-lang { display: none; }
 }
 
 /* Language toggle: two links, the current one marked with aria-current. */
@@ -3075,6 +3195,8 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
    [data-ww-toggle]                   toggles aria-pressed; inside [data-ww-single] only one stays pressed
    .ww-layers[data-ww-progress="id"]  fills layers with the reading progress of element #id
    [data-ww-toast="toast-id"]         shows a .ww-toast for 4 seconds
+   WW.toast("已複製")                  shows a message from script; returns a function that hides it early.
+                                      Options: { duration: ms (default 4000), id: an existing .ww-toast to use }
 */
 (function () {
   var doc = document, root = doc.documentElement;
@@ -3155,15 +3277,40 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   if (bars.length) { window.addEventListener("scroll", progress, { passive: true }); window.addEventListener("resize", progress); progress(); }
 
   // Toast
+  function show(toast, duration) {
+    toast.hidden = false;
+    clearTimeout(toast._wwTimer);
+    toast._wwTimer = setTimeout(function () { toast.hidden = true; }, duration || 4000);
+    return function () { clearTimeout(toast._wwTimer); toast.hidden = true; };
+  }
   doc.addEventListener("click", function (ev) {
     var t = ev.target.closest("[data-ww-toast]");
     if (!t) return;
     var toast = doc.getElementById(t.getAttribute("data-ww-toast"));
-    if (!toast) return;
-    toast.hidden = false;
-    clearTimeout(toast._wwTimer);
-    toast._wwTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+    if (toast) show(toast);
   });
+
+  // WW.toast(message): one shared live region, created on first use. The text is set a frame after the
+  // region is shown, so screen readers announce it.
+  var live = null;
+  window.WW = window.WW || {};
+  window.WW.toast = function (message, opts) {
+    opts = opts || {};
+    var toast = opts.id ? doc.getElementById(opts.id) : live;
+    if (!toast) {
+      toast = live = doc.createElement("div");
+      toast.className = "ww-toast";
+      toast.setAttribute("role", "status");
+      toast.hidden = true;
+      toast.innerHTML = '<p class="ww-toast__text"></p>';
+      doc.body.appendChild(toast);
+    }
+    var text = toast.querySelector(".ww-toast__text") || toast;
+    var hide = show(toast, opts.duration);
+    text.textContent = "";
+    requestAnimationFrame(function () { setTimeout(function () { text.textContent = String(message); }, 50); });
+    return hide;
+  };
 })();
 
 /* Walking Whale deck runtime (DR-019). Pairs with dist/ww-deck.css. No dependencies, no network.

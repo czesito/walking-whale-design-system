@@ -130,13 +130,65 @@ export function contracts(html) {
     if ((/^h[1-3]$/.test(n.tag) || has(n, "ww-hero")) && !has(n, "ww-slide__title") && !has(n, "ww-slide__display")) {
       const t = clean(text(n));
       const han = (t.match(/[㐀-鿿豈-﫿]/g) ?? []).length;
-      if (langOf(n).startsWith("zh") && han && [...t.replace(/\s/g, "")].length > 20) add(n, "brand", `Chinese heading is ${[...t.replace(/\s/g, "")].length} characters; keep it within 20`);
+      // A Latin word or number counts as one, like the deck budget: "Walking Whale" is 2, not 12 (DR-020).
+      if (langOf(n).startsWith("zh") && han && units(t, "zh") > 20) add(n, "brand", `Chinese heading is ${units(t, "zh")} characters; keep it within 20`);
     }
   }
   // ---------- motion: errors, warnings, toasts and alerts never animate in
   const STILL = (p) => ["ww-error", "ww-callout--warn", "ww-callout--danger", "ww-toast"].some((c) => has(p, c)) || p.attrs?.get("role") === "alert";
   for (const n of all.filter((x) => ["ww-rise", "ww-reveal", "ww-stagger"].some((c) => has(x, c)) || x.attrs.has("data-ww-step"))) {
     if (STILL(n) || closest(n, STILL)) add(n, "motion", "errors, warnings, toasts and alerts appear without motion");
+  }
+
+  // ---------- inline logo (DR-021): the currentColor symbol only inside svg.ww-logo, which sets its color
+  const LOGO_USE = /^(?:[^#]*ww-logo\.svg)?#ww-(?:wordmark|mark)$/;
+  for (const n of all.filter((x) => x.tag === "use" && LOGO_USE.test(x.attrs.get("href") ?? x.attrs.get("xlink:href") ?? ""))) {
+    const svg = closest(n, (p) => p.tag === "svg");
+    if (!svg || !has(svg, "ww-logo")) { add(n, "brand", "a logo <use> must sit in <svg class=\"ww-logo\">; without it the logo takes the surrounding text color (links are green)"); continue; }
+  }
+  for (const n of all.filter((x) => x.tag === "svg" && has(x, "ww-logo"))) {
+    if (!n.attrs.has("viewBox") && !n.attrs.has("viewbox")) add(n, "brand", "svg.ww-logo needs the symbol's viewBox so the height sets the width");
+    if (n.attrs.get("aria-hidden") !== "true" && !(n.attrs.get("role") === "img" && labelled(n))) add(n, "a11y", "svg.ww-logo needs role=\"img\" and aria-label=\"Walking Whale\" (or aria-hidden=\"true\" when the name is written next to it)");
+    const dark = closest(n, (p) => ["ww-toast", "ww-btn--primary", "ww-btn--signal"].some((c) => has(p, c)));
+    if (dark && !has(n, "ww-logo--on-dark")) add(n, "brand", "logo on a dark or signal surface outside ww-on-dark; it would not be Abyss on light or Pearl on Abyss");
+  }
+
+  // ---------- diagrams (DR-022)
+  for (const n of all.filter((x) => has(x, "ww-diagram"))) {
+    if (n.tag !== "figure" || !has(n, "ww-figure")) add(n, "diagram", "ww-diagram goes on <figure class=\"ww-figure\">");
+    const canvas = find(n, (c) => has(c, "ww-diagram__canvas"))[0];
+    const src = canvas && find(canvas, (c) => c.tag === "pre" && has(c, "ww-diagram__src"))[0];
+    if (!src || !clean(text(src))) add(n, "diagram", "ww-diagram needs a ww-diagram__canvas holding a <pre class=\"ww-diagram__src\"> with the Mermaid source");
+    if (!n.children.some((c) => c.tag === "figcaption")) add(n, "diagram", "ww-diagram needs a <figcaption>");
+    const alt = find(n, (c) => has(c, "ww-diagram__text"))[0];
+    const altText = alt ? clean(alt.children.filter((c) => c.tag !== "summary").map(text).join(" ")) : "";
+    if (!altText) add(n, "diagram", "every diagram needs a ww-diagram__text: the same content written out as text");
+    if (src) {
+      const code = text(src);
+      if (/^\s*(classDef|style|linkStyle)\b/m.test(code) || /%%\{\s*init/.test(code) || /#[0-9a-fA-F]{3,8}\b/.test(code)) {
+        add(src, "diagram", "no classDef, style, linkStyle, init directives or hex in a diagram; color comes from the roles :::ours :::partner :::official :::user");
+      }
+    }
+  }
+  for (const n of all.filter((x) => x.tag === "pre" && !has(x, "ww-diagram__src"))) {
+    if (/[─-╿]/.test(text(n))) add(n, "diagram", "box-drawing characters in <pre>; draw diagrams with Mermaid in a ww-diagram, not ASCII");
+  }
+  for (const n of all.filter((x) => has(x, "ww-figure--scroll"))) {
+    const media = find(n, (c) => has(c, "ww-figure__media"))[0];
+    if (media && (media.attrs.get("tabindex") !== "0" || !labelled(media))) add(media, "a11y", "the scrolling ww-figure__media needs tabindex=\"0\", role=\"region\" and aria-label so it can be scrolled from the keyboard");
+  }
+
+  // ---------- page frame (DR-023): a topbar with navigation also works below 860px
+  for (const n of all.filter((x) => has(x, "ww-topbar"))) {
+    if (!find(n, (c) => has(c, "ww-topbar__nav")).length) continue;
+    const menu = find(n, (c) => has(c, "ww-topbar__menu"))[0];
+    const id = menu?.attrs.get("data-ww-open");
+    const drawer = id && all.find((d) => d.tag === "dialog" && has(d, "ww-drawer") && d.attrs.get("id") === id);
+    if (!drawer) add(n, "frame", "ww-topbar__nav is hidden below 860px; add a ww-topbar__menu button with data-ww-open pointing to a <dialog class=\"ww-drawer\"> that repeats the navigation");
+    else if (!find(drawer, (c) => has(c, "ww-drawer__nav")).length) add(drawer, "frame", "the drawer needs a ww-drawer__nav that repeats the topbar navigation");
+    for (const idx of find(n, (c) => has(c, "ww-index"))) {
+      if (!has(idx, "ww-topbar__progress")) add(idx, "frame", "a ww-index in the topbar needs ww-topbar__progress, which keeps it on one line on phones");
+    }
   }
 
   deckContracts(all, add);
@@ -223,7 +275,7 @@ function deckContracts(all, add) {
       if (!heads.length && !find(s, (c) => has(c, "ww-pullquote")).length) add(s, "deck", `${id} needs a ww-slide__title that states its claim as a sentence (or a ww-slide__display)`);
       for (const h of heads) {
         const t = clean(text(h));
-        const len = [...t.replace(/\s/g, "")].length;
+        const len = units(t, "zh");
         const hl = langOf(h).startsWith("zh") ? "zh" : "en";
         const display = has(h, "ww-slide__display");
         if (hl === "zh" && len > (display ? 30 : 20)) add(h, "deck", `${id} title is ${len} characters; keep it within ${display ? 30 : 20}`);

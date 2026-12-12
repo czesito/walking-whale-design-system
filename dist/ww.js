@@ -7,6 +7,8 @@
    [data-ww-toggle]                   toggles aria-pressed; inside [data-ww-single] only one stays pressed
    .ww-layers[data-ww-progress="id"]  fills layers with the reading progress of element #id
    [data-ww-toast="toast-id"]         shows a .ww-toast for 4 seconds
+   WW.toast("已複製")                  shows a message from script; returns a function that hides it early.
+                                      Options: { duration: ms (default 4000), id: an existing .ww-toast to use }
 */
 (function () {
   var doc = document, root = doc.documentElement;
@@ -87,13 +89,38 @@
   if (bars.length) { window.addEventListener("scroll", progress, { passive: true }); window.addEventListener("resize", progress); progress(); }
 
   // Toast
+  function show(toast, duration) {
+    toast.hidden = false;
+    clearTimeout(toast._wwTimer);
+    toast._wwTimer = setTimeout(function () { toast.hidden = true; }, duration || 4000);
+    return function () { clearTimeout(toast._wwTimer); toast.hidden = true; };
+  }
   doc.addEventListener("click", function (ev) {
     var t = ev.target.closest("[data-ww-toast]");
     if (!t) return;
     var toast = doc.getElementById(t.getAttribute("data-ww-toast"));
-    if (!toast) return;
-    toast.hidden = false;
-    clearTimeout(toast._wwTimer);
-    toast._wwTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+    if (toast) show(toast);
   });
+
+  // WW.toast(message): one shared live region, created on first use. The text is set a frame after the
+  // region is shown, so screen readers announce it.
+  var live = null;
+  window.WW = window.WW || {};
+  window.WW.toast = function (message, opts) {
+    opts = opts || {};
+    var toast = opts.id ? doc.getElementById(opts.id) : live;
+    if (!toast) {
+      toast = live = doc.createElement("div");
+      toast.className = "ww-toast";
+      toast.setAttribute("role", "status");
+      toast.hidden = true;
+      toast.innerHTML = '<p class="ww-toast__text"></p>';
+      doc.body.appendChild(toast);
+    }
+    var text = toast.querySelector(".ww-toast__text") || toast;
+    var hide = show(toast, opts.duration);
+    text.textContent = "";
+    requestAnimationFrame(function () { setTimeout(function () { text.textContent = String(message); }, 50); });
+    return hide;
+  };
 })();

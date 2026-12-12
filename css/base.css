@@ -13,6 +13,12 @@ html {
   box-sizing: border-box;
 }
 
+/* The hidden attribute always wins over a class's display (ww-stack, ww-field__error, ww-btn …).
+   hidden="until-found" stays searchable, so it is left to the browser. */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
 img, svg, video {
   max-width: 100%;
 }

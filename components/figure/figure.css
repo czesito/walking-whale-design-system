@@ -10,7 +10,7 @@
   border: 1px solid var(--ww-color-border-decorative-soft);
   border-radius: var(--ww-radius-sm);
 }
-.ww-figure__media > img, .ww-figure__media > svg { display: block; width: 100%; height: auto; }
+.ww-figure__media > img, .ww-figure__media > svg:not(.ww-diagram__svg) { display: block; width: 100%; height: auto; }
 .ww-figure__media--plain { background: var(--ww-color-background-card); }
 .ww-figure__media--contain { display: grid; place-items: center; padding: var(--ww-space-7) var(--ww-space-5); }
 .ww-figure__media--contain > img { width: auto; max-width: min(100%, 24rem); }
@@ -29,6 +29,19 @@
   letter-spacing: 0;
   color: var(--ww-color-text-secondary);
 }
+
+/* ---- scroll: wide figures keep a readable size and scroll sideways on small screens ----
+   The media box is the scroll container; give it tabindex="0", role="region" and aria-label so
+   keyboard users can scroll it too. */
+.ww-figure--scroll .ww-figure__media {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ww-figure--scroll .ww-figure__media > :is(img, svg:not(.ww-diagram__svg)) { min-width: 45rem; }
+.ww-figure--scroll-wide .ww-figure__media > :is(img, svg:not(.ww-diagram__svg)) { min-width: 64rem; }
+.ww-figure--scroll .ww-figure__media:focus-visible { outline-offset: -2px; }
+.ww-figure__hint { color: var(--ww-color-text-secondary); }
 
 /* ---- annotated ---- */
 .ww-figure--annotated { container-type: inline-size; }

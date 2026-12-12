@@ -10,6 +10,7 @@
   },
   "files": [
     "dist/",
+    "templates/",
     "css/",
     "tokens/",
     "components/",
@@ -23,7 +24,9 @@
     "./tokens": "./dist/tokens.ts",
     "./ww.js": "./dist/ww.js",
     "./ww-deck.css": "./dist/ww-deck.css",
-    "./ww-deck.js": "./dist/ww-deck.js"
+    "./ww-deck.js": "./dist/ww-deck.js",
+    "./ww-mermaid.js": "./dist/ww-mermaid.js",
+    "./ww-logo.svg": "./dist/ww-logo.svg"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

@@ -23,11 +23,22 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 .ww-topbar__link:hover { border-bottom-color: var(--ww-color-border-decorative); }
 .ww-topbar__link[aria-current="page"] { border-bottom-color: var(--ww-color-abyss); }
 .ww-topbar__actions { display: flex; align-items: center; gap: var(--ww-space-3); }
+/* Reading progress in the topbar (a ww-index with ww-topbar__progress): one line always.
+   Below 860px only the number stays; the layers and the label would push the bar onto two lines. */
+.ww-topbar__progress { flex-wrap: nowrap; gap: var(--ww-space-3); white-space: nowrap; }
+@media (max-width: 860px) {
+  .ww-topbar__progress .ww-layers, .ww-topbar__progress .ww-index__label { display: none; }
+}
 /* Scoped under .ww-topbar so these win over .ww-btn's display. */
 .ww-topbar .ww-topbar__menu { display: none; }
 @media (max-width: 860px) {
   .ww-topbar .ww-topbar__nav, .ww-topbar .ww-topbar__cta { display: none; }
   .ww-topbar .ww-topbar__menu { display: inline-flex; }
+}
+/* The English wordmark at its 28px minimum is 236px wide: below 480px the language toggle moves to the
+   drawer (ww-drawer__foot), or the logo would be squeezed under its minimum size (DR-020, DR-023). */
+@media (max-width: 480px) {
+  .ww-topbar .ww-topbar__actions > .ww-lang { display: none; }
 }
 
 /* Language toggle: two links, the current one marked with aria-current. */

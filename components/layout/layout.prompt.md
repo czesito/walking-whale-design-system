@@ -25,6 +25,10 @@
 | `ww-divider` | 1px 細線；`--strong` 改為 Abyss |
 | `ww-visually-hidden` | 視覺上隱藏，螢幕閱讀器仍會讀到 |
 | `ww-skip-link` | 「跳到主要內容」連結，聚焦時才出現 |
+| `ww-num` | 金額與數字：等寬數字、不換行，例如「NT$55 萬」。表格裡另外靠右 |
+| `ww-nowrap` | 不換行的短字串 |
+| `ww-print-hide` | 列印時隱藏：複製按鈕、工具列、只在螢幕上有用的控制項 |
+| `hidden` | 原生屬性。全域規則讓它一定隱藏，不論元素上的 class 設了什麼 display |
 
 ## 無障礙
 

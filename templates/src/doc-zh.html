@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>範例文件：新系統的導入流程 · Walking Whale</title>
+<!-- 字體：標準寫法，和 SKILL.md 的骨架相同 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<!-- @ww:css -->
+</head>
+<body>
+<a class="ww-skip-link" href="#main">跳到主要內容</a>
+<!-- Logo 的 symbol 只放一次，topbar、drawer、footer 用 <use> 引用（DR-021） -->
+<!-- @ww:logo-defs -->
+<header class="ww-topbar">
+  <div class="ww-container ww-topbar__inner">
+    <a class="ww-topbar__brand" href="#main"><svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg></a>
+    <nav class="ww-topbar__nav" aria-label="章節"><a class="ww-topbar__link" href="#overview">概要</a><a class="ww-topbar__link" href="#flow">流程</a><a class="ww-topbar__link" href="#timeline">時程</a><a class="ww-topbar__link" href="#cost">費用</a></nav>
+    <div class="ww-topbar__actions">
+      <p class="ww-index ww-topbar__progress"><span class="ww-layers ww-layers--sm" data-ww-progress="doc" data-ww-progress-label="doc-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ww-index__count" id="doc-progress">0%</span><span class="ww-visually-hidden">已讀</span></p>
+      <button class="ww-btn ww-btn--ghost ww-btn--icon ww-topbar__menu" type="button" data-ww-open="doc-drawer" aria-expanded="false" aria-label="開啟章節選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- 長文件一定要有 drawer：860px 以下 topbar 的章節導覽會收起來（DR-023） -->
+<dialog class="ww-drawer" id="doc-drawer" aria-label="章節">
+  <div class="ww-drawer__head"><svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <nav class="ww-drawer__nav" aria-label="章節"><a href="#overview">概要</a><a href="#flow">流程</a><a href="#timeline">時程</a><a href="#cost">費用</a></nav>
+</dialog>
+
+<main id="main">
+  <div class="ww-container ww-section" id="doc">
+    <div class="ww-split ww-split--aside">
+      <nav class="ww-toc" aria-label="目錄">
+        <p class="ww-toc__title">目錄</p>
+        <ol>
+          <li><a href="#overview">概要</a></li>
+          <li><a href="#flow">誰負責哪一段</a></li>
+          <li><a href="#timeline">時程</a></li>
+          <li><a href="#cost">費用</a></li>
+        </ol>
+      </nav>
+      <article class="ww-stack ww-stack--lg">
+        <header class="ww-article-head">
+          <p class="ww-kicker">範例文件</p>
+          <h1>新系統的導入流程</h1>
+          <p class="ww-meta"><span>2026-12-12</span><span>10 分鐘</span><span>範例內容</span></p>
+          <hr class="ww-rule">
+        </header>
+
+        <section class="ww-tldr" aria-label="重點摘要" id="overview">
+          <p class="ww-tldr__label">重點</p>
+          <ul class="ww-tldr__list">
+            <li>這是一份示範版面的範例文件，內容不是任何實際案件。</li>
+            <li>每張圖都用 Mermaid 畫，並附上文字版本。</li>
+            <li>寬的圖在手機上可以左右滑動。</li>
+          </ul>
+        </section>
+
+        <div class="ww-prose">
+          <h2 id="flow">誰負責哪一段</h2>
+          <p>導入一套新系統，通常有四種角色：您的團隊、我們、外部夥伴，以及需要申報或審核的官方單位。下圖用顏色與框線區分這四種角色，節點上的文字也寫明了是誰。</p>
+        </div>
+
+        <figure class="ww-figure ww-diagram">
+          <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas">
+<pre class="ww-diagram__src">flowchart LR
+  U[您的團隊<br>提出需求]:::user --> W[Walking Whale<br>規格與開發]:::ours
+  W --> P[金流夥伴<br>串接測試]:::partner
+  W --> G[主管機關<br>資料申報]:::official
+  P --> L[正式上線]
+  G --> L</pre>
+          </div>
+          <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 01</span>導入時的四種角色（範例）</figcaption>
+          <ul class="ww-diagram__legend">
+            <li class="ww-diagram__key ww-diagram__key--user">使用者</li>
+            <li class="ww-diagram__key ww-diagram__key--ours">我方</li>
+            <li class="ww-diagram__key ww-diagram__key--partner">夥伴</li>
+            <li class="ww-diagram__key ww-diagram__key--official">法律／官方</li>
+          </ul>
+          <details class="ww-diagram__text">
+            <summary>文字版本</summary>
+            <ol class="ww-list">
+              <li>您的團隊提出需求，交給 Walking Whale。</li>
+              <li>Walking Whale 寫規格並開發，同時與金流夥伴做串接測試，並向主管機關申報資料。</li>
+              <li>串接測試與申報都完成後，系統正式上線。</li>
+            </ol>
+          </details>
+        </figure>
+
+        <div class="ww-prose">
+          <h2 id="timeline">時程</h2>
+          <p>整個導入分成六個階段。這張圖比較寬，在手機上請左右滑動查看。</p>
+        </div>
+
+        <figure class="ww-figure ww-figure--scroll ww-diagram">
+          <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas" tabindex="0" role="region" aria-label="時程圖，可左右捲動">
+<pre class="ww-diagram__src">flowchart LR
+  A[相識<br>第 1 週] --> B[理解<br>第 2–3 週] --> C[規格<br>第 4–5 週]:::ours --> D[開發<br>第 6–11 週]:::ours --> E[驗收<br>第 12 週]:::user --> F[上線<br>第 13 週]</pre>
+          </div>
+          <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 02</span>六個階段與週數（範例）<span class="ww-figure__hint">可左右捲動</span></figcaption>
+          <details class="ww-diagram__text">
+            <summary>文字版本</summary>
+            <ol class="ww-list">
+              <li>相識，第 1 週。</li>
+              <li>理解，第 2 至 3 週。</li>
+              <li>規格，第 4 至 5 週，由 Walking Whale 負責。</li>
+              <li>開發，第 6 至 11 週，由 Walking Whale 負責。</li>
+              <li>驗收，第 12 週，由您的團隊負責。</li>
+              <li>上線，第 13 週。</li>
+            </ol>
+          </details>
+        </figure>
+
+        <div class="ww-prose">
+          <h2 id="cost">費用</h2>
+          <p>以下金額都是示意，不是報價。窄螢幕上表格可以左右捲動，金額不會斷行。</p>
+        </div>
+        <div class="ww-table-wrap">
+          <table class="ww-table">
+            <caption>表 01　各階段的費用（範例）</caption>
+            <thead><tr><th scope="col">階段</th><th scope="col">內容</th><th scope="col" class="ww-num">金額</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">規格</th><td>訪談、流程圖、規格書</td><td class="ww-num">NT$8 萬</td></tr>
+              <tr><th scope="row">開發</th><td>後台、前台、金流串接</td><td class="ww-num">NT$55 萬</td></tr>
+              <tr><th scope="row">驗收</th><td>測試、教育訓練</td><td class="ww-num">NT$6 萬</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">合計</td><td class="ww-num">NT$69 萬</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="ww-cluster ww-print-hide">
+          <button class="ww-btn ww-btn--secondary ww-btn--sm" type="button" data-doc-copy>複製本頁連結</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__grid">
+      <div class="ww-footer__brand"><svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg><p class="ww-footer__line">理性為骨，人性為聲，生命為動</p></div>
+      <div><p class="ww-footer__title">聯絡</p><ul class="ww-footer__links"><li><a href="mailto:agiblida@gmail.com">agiblida@gmail.com</a></li><li>台北</li></ul></div>
+    </div>
+    <div class="ww-footer__legal"><p>© 2026 Walking Whale Ltd.</p><p>walking-whales.com</p></div>
+  </div>
+</footer>
+<!-- @ww:js -->
+<!-- 只有頁面上有 ww-diagram 時才需要；會從 jsDelivr 載入 Mermaid v11（DR-022） -->
+<!-- @ww:mermaid-js -->
+<script>
+  // 頁面自己的互動：成功用 WW.toast() 確認；失敗不用 toast，改讓讀者自己複製
+  document.querySelector("[data-doc-copy]").addEventListener("click", function () {
+    navigator.clipboard.writeText(location.href).then(
+      function () { WW.toast("已複製本頁連結"); },
+      function () { window.prompt("請複製這個網址", location.href); }
+    );
+  });
+</script>
+</body>
+</html>

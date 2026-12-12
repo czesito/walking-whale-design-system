@@ -95,7 +95,7 @@
 
 | | 英文 | 中文 |
 |---|---|---|
-| 我們 | we, Walking Whale | 我們、走路鯨魚 |
+| 我們 | we, Walking Whale | 我們、Walking Whale |
 | 讀者 | you, your team | 您、您的團隊 |
 | 客戶 | partners, teams, founders | 夥伴、團隊、創辦人 |
 

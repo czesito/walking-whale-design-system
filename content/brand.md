@@ -7,7 +7,7 @@
 | 角色 | 英文 | 中文 | 用在哪裡 |
 |---|---|---|---|
 | 主張 | We work with people before we work on systems. | 先與人同行，再著手系統 | 品牌最核心的一句話：首頁主標、簡報封面、自我介紹的結尾 |
-| 定位 | Walking Whale is a selective systems partner. | 走路鯨魚是慎選合作對象的系統夥伴 | 自我介紹的第一句、提案開頭、公司簡介 |
+| 定位 | Walking Whale is a selective systems partner. | Walking Whale 是慎選合作對象的系統夥伴 | 自我介紹的第一句、提案開頭、公司簡介 |
 | 業務說明 | Custom AI and software systems for ambitious teams who think in years, not quarters. | 為想走得長遠的團隊，打造客製化 AI 與軟體系統 | 說明我們做什麼：搜尋結果描述、社群簡介、名片背面 |
 | Tagline | Scientific in structure. Human in voice. Alive in motion. | 理性為骨，人性為聲，生命為動 | 品牌簽名：簡報結尾、頁尾、品牌相關文件 |
 | 工作原則 | Precise first. Warm second. | 精準為先，溫度隨後 | 內部判準：寫作與設計的取捨，見 [voice.md](voice.md) |
@@ -63,21 +63,25 @@ Walking Whale 取自 Pakicetus，一種會走路的鯨魚祖先。學名在中�
 
 ## 命名
 
+對外一律用英文名，中文內容也一樣。中文名只出現在法律文件（DR-020）。
+
 | 名稱 | 用在哪裡 |
 |---|---|
-| 走路鯨魚數位體驗有限公司 | 合約、發票、報價單、法律文件 |
-| Walking Whale Co., Ltd. | 英文合約、英文發票 |
-| 走路鯨魚 | 所有中文對外內容 |
-| Walking Whale | 所有英文對外內容 |
+| Walking Whale | 所有對外內容，中文與英文都是：網站、提案、報價頁、簡報、文件、社群、Email |
+| Walking Whale Ltd. | 需要公司型態時：頁尾版權列、英文合約與發票、公司簡介的公司欄 |
+| 走路鯨魚數位體驗有限公司 | 只用在中文的合約、發票、報價單等法律文件，依登記資料書寫 |
+| 走路鯨魚 | 不用在對外內容。只在法律文件需要簡稱時使用 |
 | WW | 只用於內部：檔名、程式碼、內部文件，不出現在對外內容 |
 
 規則：
 
-1. 中文內容的標題或頁首第一次出現時，可以寫「走路鯨魚 Walking Whale」；內文只寫「走路鯨魚」。
-2. 英文一律寫 Walking Whale。不寫 the Walking Whale、WalkingWhale、Walking Whales，內文也不寫成全大寫。全大寫只出現在 logo 與區塊標籤。
-3. 不另外翻譯或改寫名字，例如不寫「行走的鯨魚」。
-4. 官方網域是 walking-whales.com（DR-012）。網域是複數並加了連字號，但品牌名是單數的 Walking Whale，不要依網域改寫品牌名。
-5. 成立時間與地點寫成「2025 年 9 月，台北」或 Taipei, est. September 2025。
+1. 中文內容裡也寫 Walking Whale，前後依中英混排規則加半形空格，例如「Walking Whale 是慎選合作對象的系統夥伴」。文案 lint 會把對外內容裡的「走路鯨魚」標出來。
+2. 一律寫 Walking Whale。不寫 the Walking Whale、WalkingWhale、Walking Whales，內文也不寫成全大寫。全大寫只出現在 logo 與區塊標籤。
+3. 英文正式名稱是 Walking Whale Ltd.，不寫 Walking Whale Co., Ltd.。
+4. 頁尾版權列不分語言都寫「© 年份 Walking Whale Ltd.」。
+5. 不另外翻譯或改寫名字，例如不寫「行走的鯨魚」。
+6. 官方網域是 walking-whales.com（DR-012）。網域是複數並加了連字號，但品牌名是單數的 Walking Whale，不要依網域改寫品牌名。
+7. 成立時間與地點寫成「2025 年 9 月，台北」或 Taipei, est. September 2025。
 
 ## 聯絡方式
 
@@ -91,4 +95,4 @@ Walking Whale 取自 Pakicetus，一種會走路的鯨魚祖先。學名在中�
 
 ## 識別的使用範圍
 
-Walking Whale 的識別只在走路鯨魚代表自己說話時使用：官網、提案、簡報、案例介紹、公司自有的展示系統。客戶的系統一律使用客戶自己的識別，或為該專案另外設計的識別，不套用 Walking Whale 的視覺與語氣。
+Walking Whale 的識別只在 Walking Whale 代表自己說話時使用：官網、提案、簡報、案例介紹、公司自有的展示系統。客戶的系統一律使用客戶自己的識別，或為該專案另外設計的識別，不套用 Walking Whale 的視覺與語氣。

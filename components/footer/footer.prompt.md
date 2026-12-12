@@ -22,6 +22,7 @@
 
 ## 規則
 
-- 版權列寫法定名稱：「© 年份 走路鯨魚數位體驗有限公司」或「© 年份 Walking Whale Co., Ltd.」（DR-012）。
+- 版權列不分語言都寫「© 年份 Walking Whale Ltd.」（DR-020）。中文法定名稱只用在合約與發票。
+- Logo 用英文橫式 wordmark。連結 ww.css 的頁面用 `<img>` 加 `-abyss.svg`；獨立頁面用 `<svg class="ww-logo">` 加 `<use href="#ww-wordmark">`（見 logo 元件，DR-021）。
 - 品牌簽名用 tagline 原句，不改寫（content/brand.md）。
 - 官方聯絡信箱是 agiblida@gmail.com（content/brand.md）。

@@ -12,7 +12,15 @@
 //   contracts  brand and accessibility rules on the parsed page (DR-017): alt text, labels, captions,
 //              growth layers with text, one primary per section, sourced stats, cited quotes,
 //              logo files, kicker numbers, Chinese headings within 20 characters, one hero,
-//              no entrance motion on errors, warnings, toasts and alerts
+//              no entrance motion on errors, warnings, toasts and alerts;
+//              inline logos inside svg.ww-logo with a viewBox (DR-021); diagrams with a caption, a text version
+//              and no colors in the Mermaid source, no box-drawing ASCII art, keyboard-scrollable wide figures
+//              (DR-022); a drawer for every topbar with navigation, ww-topbar__progress on a topbar index (DR-023)
+//
+//   runtime    only static HTML is checked. The one allowed runtime exception is the <style> and style
+//              attributes Mermaid writes into the SVG that js/ww-mermaid.js renders inside a
+//              ww-diagram__canvas (DR-022). (The deck runtime sets its own scale variables, DR-019.)
+//              Page scripts written for an output do not add inline styles.
 //
 //   deck       for slides (DR-019): data-ww-use, one claim per slide, title length, the text budget,
 //              list, grid, table and flow sizes, dial assumptions, chart titles

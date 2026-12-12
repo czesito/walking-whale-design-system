@@ -2,7 +2,8 @@
 
 ## 何時使用
 
-- 860px 以下的主要導覽。
+- 860px 以下的主要導覽。只要 topbar 有 `ww-topbar__nav`，就一定要有 drawer（DR-023）。
+- 長文件的章節導覽：drawer 裡列出和 topbar 相同的章節錨點；點了錨點，drawer 會關閉並把焦點移到該章節。
 
 ## 何時不用
 
@@ -24,3 +25,8 @@
 
 - 使用原生 `<dialog>` 與 `showModal()`，焦點鎖定與 Esc 關閉由瀏覽器處理。
 - 關閉後焦點回到觸發按鈕；點了頁內錨點時，焦點移到該區塊（js/ww.js 已處理）。
+
+## 規則
+
+- `ww-drawer__head` 放英文橫式 wordmark：連結 ww.css 的頁面用 `<img>`，獨立頁面用 `<svg class="ww-logo"><use href="#ww-wordmark">`（DR-020、DR-021）。
+- 完整範例見 topbar 元件與 `dist/doc-zh.html`。

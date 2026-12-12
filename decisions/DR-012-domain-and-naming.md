@@ -1,6 +1,6 @@
 # DR-012 網域與命名
 
-- 狀態：已採納
+- 狀態：已採納（部分由 [DR-020](DR-020-english-name-everywhere.md) 修訂）
 - 日期：2026-10-07
 - 決策者：Czesio
 

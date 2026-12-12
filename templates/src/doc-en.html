@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample document: Rolling out a new system · Walking Whale</title>
+<!-- Fonts: the standard links, the same as the skeleton in SKILL.md -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<!-- @ww:css -->
+</head>
+<body>
+<a class="ww-skip-link" href="#main">Skip to main content</a>
+<!-- The logo symbol goes in once; the topbar, drawer and footer reference it with <use> (DR-021) -->
+<!-- @ww:logo-defs -->
+<header class="ww-topbar">
+  <div class="ww-container ww-topbar__inner">
+    <a class="ww-topbar__brand" href="#main"><svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg></a>
+    <nav class="ww-topbar__nav" aria-label="Sections"><a class="ww-topbar__link" href="#overview">Overview</a><a class="ww-topbar__link" href="#flow">Roles</a><a class="ww-topbar__link" href="#timeline">Timeline</a><a class="ww-topbar__link" href="#cost">Cost</a></nav>
+    <div class="ww-topbar__actions">
+      <p class="ww-index ww-topbar__progress"><span class="ww-layers ww-layers--sm" data-ww-progress="doc" data-ww-progress-label="doc-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ww-index__count" id="doc-progress">0%</span><span class="ww-visually-hidden">read</span></p>
+      <button class="ww-btn ww-btn--ghost ww-btn--icon ww-topbar__menu" type="button" data-ww-open="doc-drawer" aria-expanded="false" aria-label="Open the section menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- Long documents always carry a drawer: below 860px the topbar navigation folds away (DR-023) -->
+<dialog class="ww-drawer" id="doc-drawer" aria-label="Sections">
+  <div class="ww-drawer__head"><svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <nav class="ww-drawer__nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#flow">Roles</a><a href="#timeline">Timeline</a><a href="#cost">Cost</a></nav>
+</dialog>
+
+<main id="main">
+  <div class="ww-container ww-section" id="doc">
+    <div class="ww-split ww-split--aside">
+      <nav class="ww-toc" aria-label="Contents">
+        <p class="ww-toc__title">Contents</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#flow">Who does what</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#cost">Cost</a></li>
+        </ol>
+      </nav>
+      <article class="ww-stack ww-stack--lg">
+        <header class="ww-article-head">
+          <p class="ww-kicker">Sample document</p>
+          <h1>Rolling out a new system</h1>
+          <p class="ww-meta"><span>2026-12-12</span><span>10 min</span><span>Sample content</span></p>
+          <hr class="ww-rule">
+        </header>
+
+        <section class="ww-tldr" aria-label="Summary" id="overview">
+          <p class="ww-tldr__label">TL;DR</p>
+          <ul class="ww-tldr__list">
+            <li>This sample shows the layout; it describes no real project.</li>
+            <li>Every diagram is drawn with Mermaid and comes with a text version.</li>
+            <li>Wide figures scroll sideways on phones.</li>
+          </ul>
+        </section>
+
+        <div class="ww-prose">
+          <h2 id="flow">Who does what</h2>
+          <p>Rolling out a new system usually involves four roles: your team, us, outside partners, and the authorities that review or receive filings. The diagram tells them apart by color and border, and every node also names its role.</p>
+        </div>
+
+        <figure class="ww-figure ww-diagram">
+          <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas">
+<pre class="ww-diagram__src">flowchart LR
+  U[Your team<br>sets the goals]:::user --> W[Walking Whale<br>spec and build]:::ours
+  W --> P[Payment partner<br>integration tests]:::partner
+  W --> G[Regulator<br>data filing]:::official
+  P --> L[Launch]
+  G --> L</pre>
+          </div>
+          <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 01</span>The four roles in a rollout (sample)</figcaption>
+          <ul class="ww-diagram__legend">
+            <li class="ww-diagram__key ww-diagram__key--user">User</li>
+            <li class="ww-diagram__key ww-diagram__key--ours">Walking Whale</li>
+            <li class="ww-diagram__key ww-diagram__key--partner">Partner</li>
+            <li class="ww-diagram__key ww-diagram__key--official">Legal or official</li>
+          </ul>
+          <details class="ww-diagram__text">
+            <summary>Text version</summary>
+            <ol class="ww-list">
+              <li>Your team sets the goals and hands them to Walking Whale.</li>
+              <li>Walking Whale writes the spec and builds the system, runs integration tests with the payment partner and files data with the regulator.</li>
+              <li>Once the tests and the filing are done, the system launches.</li>
+            </ol>
+          </details>
+        </figure>
+
+        <div class="ww-prose">
+          <h2 id="timeline">Timeline</h2>
+          <p>The rollout has six stages. The diagram is wide; on a phone, swipe sideways to see all of it.</p>
+        </div>
+
+        <figure class="ww-figure ww-figure--scroll ww-diagram">
+          <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas" tabindex="0" role="region" aria-label="Timeline diagram, scrolls sideways">
+<pre class="ww-diagram__src">flowchart LR
+  A[Meet<br>week 1] --> B[Understand<br>weeks 2–3] --> C[Specify<br>weeks 4–5]:::ours --> D[Build<br>weeks 6–11]:::ours --> E[Accept<br>week 12]:::user --> F[Launch<br>week 13]</pre>
+          </div>
+          <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 02</span>Six stages and their weeks (sample)<span class="ww-figure__hint">Scrolls sideways</span></figcaption>
+          <details class="ww-diagram__text">
+            <summary>Text version</summary>
+            <ol class="ww-list">
+              <li>Meet, week 1.</li>
+              <li>Understand, weeks 2 to 3.</li>
+              <li>Specify, weeks 4 to 5, led by Walking Whale.</li>
+              <li>Build, weeks 6 to 11, led by Walking Whale.</li>
+              <li>Accept, week 12, led by your team.</li>
+              <li>Launch, week 13.</li>
+            </ol>
+          </details>
+        </figure>
+
+        <div class="ww-prose">
+          <h2 id="cost">Cost</h2>
+          <p>All amounts are illustrations, not a quote. On narrow screens the table scrolls sideways and amounts never break across lines.</p>
+        </div>
+        <div class="ww-table-wrap">
+          <table class="ww-table">
+            <caption>Table 01. Cost by stage (sample)</caption>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Scope</th><th scope="col" class="ww-num">Amount</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Specify</th><td>Interviews, flow diagrams, spec</td><td class="ww-num">NT$80,000</td></tr>
+              <tr><th scope="row">Build</th><td>Admin, storefront, payments</td><td class="ww-num">NT$550,000</td></tr>
+              <tr><th scope="row">Accept</th><td>Testing, training</td><td class="ww-num">NT$60,000</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Total</td><td class="ww-num">NT$690,000</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="ww-cluster ww-print-hide">
+          <button class="ww-btn ww-btn--secondary ww-btn--sm" type="button" data-doc-copy>Copy link to this page</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__grid">
+      <div class="ww-footer__brand"><svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg><p class="ww-footer__line">Scientific in structure. Human in voice. Alive in motion.</p></div>
+      <div><p class="ww-footer__title">Contact</p><ul class="ww-footer__links"><li><a href="mailto:agiblida@gmail.com">agiblida@gmail.com</a></li><li>Taipei</li></ul></div>
+    </div>
+    <div class="ww-footer__legal"><p>© 2026 Walking Whale Ltd.</p><p>walking-whales.com</p></div>
+  </div>
+</footer>
+<!-- @ww:js -->
+<!-- Needed only when the page has a ww-diagram; loads Mermaid v11 from jsDelivr (DR-022) -->
+<!-- @ww:mermaid-js -->
+<script>
+  // The page's own behavior: confirm success with WW.toast(); on failure, no toast, let the reader copy it
+  document.querySelector("[data-doc-copy]").addEventListener("click", function () {
+    navigator.clipboard.writeText(location.href).then(
+      function () { WW.toast("Link copied"); },
+      function () { window.prompt("Copy this address", location.href); }
+    );
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖解 · Walking Whale Design System</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../dist/ww.css">
+</head>
+<body>
+<main class="ww-container ww-section ww-stack ww-stack--xl">
+<section class="ww-stack" lang="zh-Hant">
+<p class="ww-lang-label">zh-Hant</p>
+<figure class="ww-figure ww-diagram">
+  <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas">
+<pre class="ww-diagram__src">flowchart LR
+  U[讀者<br>送出表單]:::user --> W[Walking Whale<br>訊息閘道]:::ours
+  W --> P[簡訊夥伴<br>發送通知]:::partner
+  W --> G[主管機關<br>個資申報]:::official</pre>
+  </div>
+  <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 01</span>四種角色（範例）</figcaption>
+  <ul class="ww-diagram__legend">
+    <li class="ww-diagram__key ww-diagram__key--user">使用者</li>
+    <li class="ww-diagram__key ww-diagram__key--ours">我方</li>
+    <li class="ww-diagram__key ww-diagram__key--partner">夥伴</li>
+    <li class="ww-diagram__key ww-diagram__key--official">法律／官方</li>
+  </ul>
+  <details class="ww-diagram__text">
+    <summary>文字版本</summary>
+    <ol class="ww-list">
+      <li>讀者送出表單，資料進到 Walking Whale 的訊息閘道。</li>
+      <li>閘道請簡訊夥伴發送通知，並向主管機關申報個資的處理方式。</li>
+    </ol>
+  </details>
+</figure>
+<figure class="ww-figure ww-figure--scroll ww-diagram">
+  <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas" tabindex="0" role="region" aria-label="流程圖，可左右捲動">
+<pre class="ww-diagram__src">flowchart LR
+  A[收件] --> B[分類] --> C[審核]:::ours --> D[通知]:::partner --> E[歸檔] --> F[年度申報]:::official</pre>
+  </div>
+  <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 02</span>寬的圖：手機上左右滑動（範例）<span class="ww-figure__hint">可左右捲動</span></figcaption>
+  <details class="ww-diagram__text">
+    <summary>文字版本</summary>
+    <p>收件、分類、審核（我方）、通知（夥伴）、歸檔，最後是年度申報（官方）。</p>
+  </details>
+</figure>
+</section>
+<section class="ww-stack" lang="en">
+<p class="ww-lang-label">en</p>
+<figure class="ww-figure ww-diagram">
+  <div class="ww-figure__media ww-figure__media--plain ww-diagram__canvas">
+<pre class="ww-diagram__src">flowchart LR
+  U[Reader<br>sends a form]:::user --> W[Walking Whale<br>message gateway]:::ours
+  W --> P[SMS partner<br>sends the notice]:::partner
+  W --> G[Regulator<br>privacy filing]:::official</pre>
+  </div>
+  <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 01</span>The four roles (sample)</figcaption>
+  <ul class="ww-diagram__legend">
+    <li class="ww-diagram__key ww-diagram__key--user">User</li>
+    <li class="ww-diagram__key ww-diagram__key--ours">Walking Whale</li>
+    <li class="ww-diagram__key ww-diagram__key--partner">Partner</li>
+    <li class="ww-diagram__key ww-diagram__key--official">Legal or official</li>
+  </ul>
+  <details class="ww-diagram__text">
+    <summary>Text version</summary>
+    <ol class="ww-list">
+      <li>A reader sends a form; the data reaches the Walking Whale message gateway.</li>
+      <li>The gateway asks the SMS partner to send a notice and files the privacy handling with the regulator.</li>
+    </ol>
+  </details>
+</figure>
+</section>
+</main>
+<script src="../../dist/ww.js"></script>
+<script src="../../dist/ww-mermaid.js"></script>
+</body>
+</html>

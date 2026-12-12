@@ -1,6 +1,6 @@
 # Trademarks and brand assets
 
-The names "Walking Whale" and "走路鯨魚", the Walking Whale logo, skeleton mark, curled icon, wordmark, and every file in the `assets/` directory are the property of Walking Whale Co., Ltd. (走路鯨魚數位體驗有限公司). All rights reserved.
+The names "Walking Whale" and "走路鯨魚", the Walking Whale logo, skeleton mark, curled icon, wordmark, and every file in the `assets/` directory are the property of Walking Whale Ltd. (走路鯨魚數位體驗有限公司). All rights reserved.
 
 They are **not** covered by the MIT License in `LICENSE`. You may not use them to identify your own products, services, or organization, or in any way that suggests endorsement by or affiliation with Walking Whale.
 

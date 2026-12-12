@@ -1,0 +1,66 @@
+/* Diagram: a Mermaid diagram inside ww-figure, themed from tokens by js/ww-mermaid.js (DR-022).
+   The source sits in a hidden <pre>; the helper replaces it with the SVG. Without the helper, or when
+   rendering fails, the canvas collapses and the caption and the text version carry the content. */
+.ww-diagram__canvas {
+  padding: var(--ww-space-5);
+  font-family: var(--ww-font-family-ui);
+  font-size: var(--ww-font-size-ui);
+  line-height: var(--ww-line-height-ui);
+  color: var(--ww-color-text-primary);
+}
+.ww-diagram__src { display: none; }
+.ww-diagram__canvas:not(.is-rendering):not(:has(> svg)) { display: none; }
+.ww-diagram__canvas.is-rendering { min-height: 12rem; }
+.ww-diagram.is-failed .ww-diagram__canvas { display: none; }
+.ww-diagram__svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+.ww-figure--scroll .ww-diagram__svg { max-width: none; }
+/* Set by ww-mermaid.js when fitting would shrink labels below 75%: natural size, sideways scroll. */
+.ww-diagram.is-wide .ww-diagram__canvas { overflow-x: auto; overscroll-behavior-x: contain; }
+.ww-diagram.is-wide .ww-diagram__svg { max-width: none; margin-inline: 0; }
+
+/* Legend for the four node roles. The node labels still say who is who; color is a second cue. */
+.ww-diagram__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ww-space-2) var(--ww-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ww-font-family-ui);
+  font-size: var(--ww-font-size-sm);
+  line-height: var(--ww-line-height-ui);
+  color: var(--ww-color-text-secondary);
+}
+.ww-diagram__key { display: inline-flex; align-items: center; gap: var(--ww-space-2); }
+.ww-diagram__key::before {
+  content: "";
+  width: 1.25rem;
+  height: 0.875rem;
+  flex: none;
+  border: 1px solid var(--_stroke, var(--ww-color-abyss));
+  border-radius: var(--ww-radius-xs);
+  background: var(--_fill, var(--ww-color-background-card));
+}
+.ww-diagram__key--ours { --_fill: var(--ww-color-abyss); --_stroke: var(--ww-color-abyss); }
+.ww-diagram__key--partner { --_fill: var(--ww-color-status-info-wash); --_stroke: var(--ww-color-status-info); }
+.ww-diagram__key--official { --_fill: var(--ww-color-background-warm); --_stroke: var(--ww-color-text-muted); }
+.ww-diagram__key--official::before { border-style: dashed; }
+.ww-diagram__key--user { --_fill: var(--ww-color-status-success-wash); --_stroke: var(--ww-color-status-success); }
+
+/* Text version: every diagram has one. Closed by default; opened by the helper when rendering fails. */
+.ww-diagram__text {
+  font-family: var(--ww-font-family-ui);
+  font-size: var(--ww-font-size-ui);
+  line-height: var(--ww-line-height-body);
+  color: var(--ww-color-text-primary);
+}
+.ww-diagram__text > summary {
+  width: fit-content;
+  cursor: pointer;
+  font-family: var(--ww-font-family-mono);
+  font-size: var(--ww-font-size-sm);
+  letter-spacing: 0;
+  color: var(--ww-color-text-secondary);
+}
+.ww-diagram__text > summary:hover { color: var(--ww-color-text-primary); }
+.ww-diagram__text[open] > summary { margin-bottom: var(--ww-space-3); }

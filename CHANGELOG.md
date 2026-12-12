@@ -2,6 +2,48 @@
 
 格式依 [Keep a Changelog](https://keepachangelog.com/)，版本依 [Semantic Versioning](https://semver.org/)。
 
+## 未發布
+
+依兩份獨立 HTML 頁面（互動報價頁、長篇說明文件）的實際使用回饋修正。決定見 DR-020 至 DR-023。
+
+### 品牌名稱（DR-020）
+
+- 對外內容一律用 Walking Whale，中文內容也一樣；英文正式名稱是 Walking Whale Ltd.；頁尾版權列不分語言寫「© 年份 Walking Whale Ltd.」。中文名只用在合約、發票等法律文件。
+- 定位句中文版改為「Walking Whale 是慎選合作對象的系統夥伴」。
+- Logo 一律用英文橫式 wordmark；中文橫式 wordmark 停用，檔案保留。中文範例簡報改用英文 wordmark。
+- 用字表加上「走路鯨魚 → Walking Whale」，文案 lint 會標出對外內容裡的中文名。
+- 中文標題 20 字上限改為一個英文單字算一個字。
+
+### 修正
+
+- 內嵌的 currentColor logo 放在連結裡會變綠：`.ww-logo` 現在自己設定顏色（Abyss，`ww-on-dark` 裡 Pearl），新增 `ww-logo--on-dark`（DR-021）。
+- `hidden` 屬性對帶 display 的 class 無效（`ww-field__error`、`ww-stack`、`ww-grid`、`ww-btn` 等）：加上全域 `[hidden] { display: none !important }`，`hidden="until-found"` 除外。
+- `ww-field`、`ww-fieldset` 放進 `ww-grid` 時內容被拉開：加上 `align-content: start`。
+- `ww-check`、`ww-switch` 在一般 div 裡排成同一行：改為 block（`display: flex` 加 `width: fit-content`），要排成一列時包 `ww-cluster`。
+- 英文 wordmark 在 400px 的 topbar 會被語言切換擠到最小尺寸以下：480px 以下 topbar 的語言切換改由 drawer 提供（DR-023）。
+
+### 新增
+
+- `diagram` 元件與 `dist/ww-mermaid.js`：Mermaid v11 圖解，主題從 token 產生，四種節點角色（我方、夥伴、法律／官方、使用者），附文字版本；太寬時自動改成左右捲動（DR-022）。
+- `ww-figure--scroll`、`ww-figure--scroll-wide`、`ww-figure__hint`：寬的圖在手機上左右捲動。
+- `WW.toast(message, { duration, id })`：從程式顯示動態訊息。
+- `ww-num`（表格外也可用）、`ww-nowrap`：金額不換行。`ww-print-hide`：列印時隱藏。
+- `ww-topbar__progress`：topbar 裡的閱讀進度永遠單行，860px 以下只留數字（DR-023）。
+- `dist/ww-logo.svg`：currentColor 的 wordmark 與骨架標誌 symbol；`ww-defs` 放 symbol 的隱藏容器（DR-021）。
+- 長文件範本 `dist/doc-zh.html`、`dist/doc-en.html`（來源 `templates/src/`）：字體、樣式、程式與 logo 都已內嵌，可以直接複製（DR-023）。
+
+### 給 Claude
+
+- `SKILL.md` 新增「獨立頁面與 artifact」的完整步驟、「長文件」、「圖解」與「程式」各節。
+- 驗證器新增檢查：logo `<use>` 必須在 `svg.ww-logo` 裡；圖解的結構、圖說與文字版本，原始碼不能有顏色；`<pre>` 裡的 ASCII 框線圖；可捲動的圖要能用鍵盤捲動；有導覽的 topbar 一定要有 drawer；topbar 裡的閱讀進度要加 `ww-topbar__progress`。
+- 驗證器只檢查靜態 HTML。Mermaid 執行時寫進 SVG 的 style 是唯一允許的例外，範圍見 DR-022。
+
+### 已知事項
+
+- 報價與選配頁的頁面模式、收合元件、分段選擇器與可選卡片尚未加入。
+- `ww-mermaid.js` 預設從 jsDelivr 載入 Mermaid；對隱私敏感的頁面請用 `data-ww-mermaid-src` 指向自己的主機。
+- Mermaid 原始碼在 `<pre>` 裡，文案 lint 不檢查節點文字。
+
 ## v0.2.0（2026-10-07）
 
 3:2 簡報系統，所有設計決定見 [DR-019](decisions/DR-019-slides.md)。

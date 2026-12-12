@@ -7,9 +7,9 @@
 
 | 版本 | 檔案 | 長寬比 | 用途 |
 |---|---|---|---|
-| 直式 wordmark | `assets/wordmark/walking-whale-wordmark-stacked*.svg` | 2.44 : 1 | 主要版本：封面、名片、提案首頁。v0.1 只有英文，所以網頁頁尾改用該頁語言的橫式 |
-| 橫式英文 | `assets/wordmark/walking-whale-wordmark-horizontal-en*.svg` | 8.43 : 1 | 英文頁面的導覽列、頁首、簡報頁角 |
-| 橫式中文 | `assets/wordmark/walking-whale-wordmark-horizontal-zh*.svg` | 5.55 : 1 | 中文頁面的導覽列、頁首、簡報頁角 |
+| 直式 wordmark | `assets/wordmark/walking-whale-wordmark-stacked*.svg` | 2.44 : 1 | 主要版本：封面、名片、提案首頁。網頁的頁尾用橫式英文 |
+| 橫式英文 | `assets/wordmark/walking-whale-wordmark-horizontal-en*.svg` | 8.43 : 1 | 所有頁面的導覽列、頁首、頁尾、簡報封面與頁角，不分語言（DR-020） |
+| 橫式中文 | `assets/wordmark/walking-whale-wordmark-horizontal-zh*.svg` | 5.55 : 1 | **已停用**（DR-020）。檔案保留作為紀錄，不用在任何新的輸出 |
 | 骨架標誌 | `assets/mark/walking-whale-mark*.svg` | 2.70 : 1 | 不需要名稱的場合，或名稱已經以文字出現在旁邊 |
 | Icon | `assets/icon/walking-whale-icon*.svg` | 1.38 : 1 | 方形空間：社群頭像、app、favicon 的來源 |
 | 小尺寸點陣 | `assets/icon/walking-whale-favicon-16.png`、`-32.png`、`walking-whale-icon-128/256/512.png` | 1 : 1 | 32px 以下一律用這些檔案，不要縮小向量 icon |
@@ -55,8 +55,20 @@ wordmark 另外有 PNG 匯出（`@1600w`、`@2400w`），給無法使用 SVG 的
 
 ## 語言
 
-- 中文頁面用橫式中文版，英文頁面用橫式英文版。網站切換語言時，導覽列的 logo 跟著切換。兩者的視覺份量相當，切換時不會忽大忽小。
-- v0.1 的直式只有英文版本。
+- 一律用英文橫式 wordmark，中文頁面也一樣（DR-020）。網站切換語言時，logo 不變。
+- 中文橫式 wordmark 已停用，檔案保留在 `assets/wordmark/` 作為紀錄。
+- 直式只有英文版本。
+
+## 在網頁上放 logo
+
+| 頁面 | 寫法 |
+|---|---|
+| 連結 `ww.css` 的頁面 | `<img class="ww-logo" src="…-abyss.svg" alt="Walking Whale">`；Abyss 底用 `-pearl.svg`。瀏覽器只下載一次 |
+| 獨立頁面、claude.ai artifact | 把 `dist/ww-logo.svg` 裡用到的 `<symbol>` 放進頁首的 `<svg class="ww-defs" aria-hidden="true">`，只放一次；每個位置寫 `<svg class="ww-logo ww-logo--sm" viewBox="0 0 3387.19 401.78" role="img" aria-label="Walking Whale"><use href="#ww-wordmark"></use></svg>`。完整範例見 `dist/doc-zh.html` |
+
+`.ww-logo` 自己設定顏色：淺色底是 Abyss，在 `ww-on-dark` 裡是 Pearl，其他深色表面加 `ww-logo--on-dark`。所以 currentColor 版放在連結（全域 `a` 是綠色）或任何元素裡，顏色都正確（DR-021）。驗證器會擋下沒有包在 `svg.ww-logo` 裡的 logo `<use>`。
+
+不要把 currentColor 的 SVG 轉成 base64 `<img>`：在 img 裡它會變成黑色，而且每一處都多一份 100 KB 以上的資料。
 
 ## 禁止事項
 

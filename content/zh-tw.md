@@ -1,7 +1,7 @@
 # 中文寫作規範
 
-> 適用所有走路鯨魚對外的繁體中文內容：官網、提案、簡報、文件、社群、Email。
-> 基準是教育部《重訂標點符號手冊》，本文件只記錄走路鯨魚的選擇與例外（DR-008）。語氣見 [voice.md](voice.md)，用字對照見 [glossary.csv](glossary.csv)。
+> 適用所有 Walking Whale 對外的繁體中文內容：官網、提案、簡報、文件、社群、Email。
+> 基準是教育部《重訂標點符號手冊》，本文件只記錄 Walking Whale 的選擇與例外（DR-008）。語氣見 [voice.md](voice.md)，用字對照見 [glossary.csv](glossary.csv)。
 
 ## 語系與用字
 

@@ -20,7 +20,6 @@
   line-height: var(--ww-line-height-ui);
   animation: ww-toast-in var(--ww-motion-duration-base) var(--ww-motion-ease) both;
 }
-.ww-toast[hidden] { display: none; }
 .ww-toast--static { position: static; transform: none; animation: none; }
 .ww-toast__icon { color: var(--ww-color-biolum); }
 .ww-toast__text { margin: 0; }

@@ -41,6 +41,7 @@
 
 - 層的形狀與寬度每 7 層循環一次，同樣的數量永遠長得一樣。
 - 形狀由 tools/layers/generate.mjs 產生，不要手改 CSS 裡的遮罩。
+- 閱讀進度放進 topbar 時，在 `ww-index` 加 `ww-topbar__progress`：永遠單行，860px 以下只顯示百分比數字。20 層的年層在 400px 的頂欄放不下，不要用一般的 `ww-index`，它會換行並撐破頂欄（DR-023）。
 
 ## 最小範例
 

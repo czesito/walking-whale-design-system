@@ -18,6 +18,9 @@
 | `ww-figure__media` | 圖片外框，Sediment 底；`--plain` 改為白底 |
 | `ww-figure__caption` | 圖說，用 `<figcaption>` |
 | `ww-figure__no` | 圖號，例如 `Fig. 01` |
+| `ww-figure--scroll` | 寬的圖：保持可讀的尺寸，窄螢幕上左右捲動。圖片最小寬 45rem |
+| `ww-figure--scroll-wide` | 同上，最小寬 64rem |
+| `ww-figure__hint` | 圖說裡的捲動提示，例如「可左右捲動」 |
 | `ww-figure--annotated` | 引線標註的圖 |
 | `ww-annot` | 標註用的 SVG，viewBox 寬度固定為 1200 |
 | `ww-annot__item` | 一個標註；標籤在左側時加 `ww-annot__item--end` |
@@ -37,3 +40,5 @@
 
 - 位置全部用 SVG 座標表達，不使用 style 屬性（DR-016）。
 - 托線長度要蓋過說明文字：中文約每字 25 單位，英文約每字 14 單位。
+- 寬的圖（流程、架構、時程）用 `ww-figure--scroll`，不要借用 `ww-table-wrap`。`ww-figure__media` 是捲動容器，要加 `tabindex="0"`、`role="region"` 與 `aria-label`，鍵盤才能捲動；驗證器會檢查。圖說加上 `ww-figure__hint`。
+- 流程圖與架構圖用 Mermaid，見 diagram 元件（DR-022）。

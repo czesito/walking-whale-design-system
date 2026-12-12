@@ -1,7 +1,8 @@
 /* Form controls. 16px input text avoids iOS zoom; borders use border.control for 3:1 (DR-011). */
 
-.ww-form { display: grid; gap: var(--ww-space-5); max-width: 36rem; }
-.ww-field { display: grid; gap: var(--ww-space-2); min-width: 0; }
+.ww-form { display: grid; align-content: start; gap: var(--ww-space-5); max-width: 36rem; }
+/* align-content: start keeps a field's rows packed when a grid row stretches it to a taller neighbor. */
+.ww-field { display: grid; align-content: start; gap: var(--ww-space-2); min-width: 0; }
 .ww-field__label {
   font-family: var(--ww-font-family-ui);
   font-size: var(--ww-font-size-sm);
@@ -58,7 +59,7 @@
   pointer-events: none;
 }
 
-.ww-fieldset { display: grid; gap: var(--ww-space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.ww-fieldset { display: grid; align-content: start; gap: var(--ww-space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
 .ww-fieldset > legend {
   padding: 0;
   margin-bottom: var(--ww-space-2);
@@ -68,9 +69,12 @@
   color: var(--ww-color-text-primary);
 }
 
-/* Checkbox and radio: native inputs, tinted. The label wraps the input. */
+/* Checkbox and radio: native inputs, tinted. The label wraps the input.
+   Block-level and only as wide as its text, so options stack in any parent; put them in a ww-cluster to set them in a row. */
 .ww-check {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: flex-start;
   gap: var(--ww-space-2);
   min-height: 24px;
@@ -86,7 +90,9 @@
 /* Switch: <label class="ww-switch"><input type="checkbox" role="switch" class="ww-switch__input"><span class="ww-switch__track"></span>Label</label> */
 .ww-switch {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: var(--ww-space-3);
   min-height: 24px;

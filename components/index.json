@@ -110,6 +110,12 @@
       "use": "有圖說的圖；需要指出局部時用引線標註"
     },
     {
+      "name": "diagram",
+      "zh": "圖解（Mermaid）",
+      "en": "Diagram",
+      "use": "流程、架構、角色關係圖：一律用 Mermaid，放在 figure 裡，附文字版本；不用 ASCII 圖"
+    },
+    {
       "name": "prose",
       "zh": "文章排版",
       "en": "Article typography",
