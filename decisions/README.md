@@ -21,6 +21,7 @@
 | [DR-017](DR-017-component-contracts.md) | 元件契約：品牌與無障礙規則改為機器檢查 | 已採納 |
 | [DR-018](DR-018-public-site.md) | 公開的設計系統網站：GitHub Pages | 已採納 |
 | [DR-019](DR-019-slides.md) | 3:2 簡報系統：固定舞台、依用途分兩種密度、文字預算 | 已採納 |
-| [DR-020](DR-020-primary-logo.md) | Walking Whale 英文主標誌，弧顎、輕抬與踏步 | 已採納 |
+| [DR-020](DR-020-primary-logo.md) | Walking Whale 英文主標誌，弧顎、輕抬與踏步 | 第一版 |
+| [DR-021](DR-021-b5-g3.md) | 英文主標誌第二版，Marcellus 字標與齊平尾線 | 已採納 |
 
 新增決策時沿用同一格式：狀態、日期、決策者、背景、決策、理由、影響、不採用的選項。

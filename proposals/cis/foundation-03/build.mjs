@@ -13,7 +13,7 @@ const css=read(root+"dist/ww.css");
 const definitions=read("questions.js"), art=read("plates.js");
 const items=runInNewContext(definitions+"\nitems");
 const choice=JSON.parse(read(prev+"choices.json"));
-const source=read(root+"assets/wordmark/walking-whale-wordmark-stacked.svg");
+const source=read("../../logo/ww-logo-reference-v1.svg");
 const whale=source.match(/<g transform="[^"]+"><path fill-rule="evenodd" d="[^"]+"\s*\/><\/g>/)?.[0];
 if(!whale)throw Error("Check current skeleton");
 const {trial,outlines,samples}=JSON.parse(read(prev+"outlines.json"));

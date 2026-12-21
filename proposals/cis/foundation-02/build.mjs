@@ -16,7 +16,7 @@ const evaluate=runInNewContext(read(shared+"review/engine.js")+"\ncreateQuestion
   selected.map(q=>({...q,options:q.options.map(([id])=>id)})));
 const applied=evaluate(Object.fromEntries(selected.map(q=>[q.id,choice[q.id].option])));
 if(applied.answered.length!==9)throw new Error("Check inherited survey choices");
-const source=read(root+"assets/wordmark/walking-whale-wordmark-stacked.svg");
+const source=read("../../logo/ww-logo-reference-v1.svg");
 const box=source.match(/viewBox="([^"]+)"/)[1];
 const groups=source.slice(source.indexOf("<g "),source.lastIndexOf("</svg>"));
 const split=groups.lastIndexOf("<path ");

@@ -4,7 +4,7 @@
 
 > 狀態：v0.1.0（2026-10-07）。變更見 [CHANGELOG.md](CHANGELOG.md)。
 
-[下載 Walking Whale 主標誌](assets/downloads/Walking-Whale-Logo-v1.zip) · [離線下載頁](proposals/logo/ww-logo-final-v1.html) · [配色與使用規格](foundations/logo.md)
+[下載 Walking Whale 主標誌 v2](assets/downloads/Walking-Whale-Logo-v2.zip) · [離線下載頁](proposals/logo/ww-logo-final-v2.html) · [配色與使用規格](foundations/logo.md)
 
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 

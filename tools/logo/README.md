@@ -1,6 +1,6 @@
 # Logo 產生工具
 
-[DR-020](../../decisions/DR-020-primary-logo.md) 的唯一母檔為 [walking-whale-logo.svg](../../assets/source/walking-whale-logo.svg)。核准的檔案已包含英文字樣外框，由同一份圖稿產生各色版與骨架圖版。
+[DR-021](../../decisions/DR-021-b5-g3.md) 的唯一母檔為 [walking-whale-logo.svg](../../assets/source/walking-whale-logo.svg)。核准的檔案已包含英文字樣外框，由同一份圖稿產生各色版與骨架圖版。
 
 ## 一般更新
 
@@ -9,6 +9,7 @@
 ```sh
 python tools/logo/build_logo.py
 python tools/logo/build_logo.py --check
+python tools/logo/approval_v2.py
 ```
 
 需要透明 PNG 時，另裝下列套件。交付版使用相同版本，方便重現輸出。
@@ -31,7 +32,19 @@ npm run check
 
 ## 定稿交付
 
-[離線下載頁](../../proposals/logo/ww-logo-final-v1.html) 和 [完整 ZIP](../../assets/downloads/Walking-Whale-Logo-v1.zip) 記錄同一次定稿。兩份交付檔保留原樣，日常建置不會覆寫。下載頁內的 ZIP 與獨立檔案相同。包內 SVG 與對應的正式 SVG 相同，PNG 寬 3200px，印刷版 PDF 的圖文寬 76 mm，只使用黑版。
+[離線下載頁](../../proposals/logo/ww-logo-final-v2.html) 和 [完整 ZIP](../../assets/downloads/Walking-Whale-Logo-v2.zip) 記錄同一次定稿。兩份交付檔保留原樣，日常建置不會覆寫。下載頁內的 ZIP 與獨立檔案相同。包內 SVG 與對應的正式 SVG 相同，PNG 寬 3200px，印刷版 PDF 的圖文寬 76 mm，只使用黑版。另附 76 和 88 mm 兩種尺寸的 A4 試印頁。
+
+`approval_v2.py` 核對確認頁的 SHA-256、鯨骨路徑與每個字的精確座標。歷史校樣 01 至 03 改讀[封存的第一版](../../proposals/logo/ww-logo-reference-v1.svg)，避免以新版反覆套用放大及放平的調整。
+
+若需重建第二版交付包，先完成一般更新，再執行以下命令。所有圖稿來自固定的第二版母檔，A4 試印頁的說明文字使用庫內的授權字型。
+
+```sh
+python -m pip install resvg-py==0.5.0 fonttools==4.61.1 brotli pypdf==6.12.2 reportlab==5.1.3
+python tools/logo/release_v2.py
+python tools/logo/release_v2.py --check
+node scripts/validate-output.mjs proposals/logo/ww-logo-final-v2.html
+node scripts/copy-lint.mjs proposals/logo/ww-logo-final-v2.html
+```
 
 ## 舊檔相容
 

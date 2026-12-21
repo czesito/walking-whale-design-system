@@ -11,7 +11,7 @@ const b64=name=>readFileSync(resolve(here,name)).toString("base64");
 const root="../../../",base="../digital-01/",prior=base+"fonts/";
 const css=read(root+"dist/ww.css"),definitions=read("questions.js");
 const items=runInNewContext(definitions+"\nitems");
-const mark=read(root+"assets/wordmark/walking-whale-wordmark-stacked.svg");
+const mark=read("../../logo/ww-logo-reference-v1.svg");
 const box=mark.match(/viewBox="([^"]+)"/)[1];
 const logo=`<svg class="ww-visually-hidden" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <symbol id="master" viewBox="${box}">${mark.slice(mark.indexOf("<g "),mark.lastIndexOf("</svg>"))}</symbol>

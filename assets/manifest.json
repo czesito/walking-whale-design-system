@@ -6,8 +6,15 @@
     "tracking_em": 0.0902,
     "stacked": {
       "source": "source/walking-whale-logo.svg",
-      "sha256": "851f5ca1e286cb5b5c1ed9c1f0af73ddac8357cfd0db6627e92e3ba9f3aef34f",
-      "decision": "DR-020",
+      "sha256": "1f49fbab43a9852e71014b436ad351e53dee259b9be48007b564c704f3578483",
+      "decision": "DR-021",
+      "version": 2,
+      "lettering": "Marcellus",
+      "spacing": "B5 × G3",
+      "lettering_width_to_skeleton_width": 1.24,
+      "clear_space_in_skeleton_heights": 0.5,
+      "skeleton_height": 371.349668,
+      "ink_width": 1736.358849,
       "print_sample_width_mm": 76
     },
     "horizontal_en": {
@@ -50,21 +57,21 @@
     },
     "wordmark/walking-whale-wordmark-stacked": {
       "viewBox": [
-        -2.0,
-        14.0,
-        1524.52,
-        610.84
+        -92.48,
+        47.38,
+        1740.36,
+        585.32
       ],
-      "aspect": 2.4958
+      "aspect": 2.9733
     },
     "mark/walking-whale-mark": {
       "viewBox": [
         0,
         0,
-        1646,
-        486
+        1670,
+        446
       ],
-      "aspect": 3.3868
+      "aspect": 3.7444
     }
   }
 }

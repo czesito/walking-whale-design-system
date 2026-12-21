@@ -11,7 +11,8 @@
 
 ### Logo
 
-- [DR-020](decisions/DR-020-primary-logo.md) 確立 Walking Whale 英文主標誌。深藍、珍珠白與純黑印刷版有 SVG 和透明 PNG。
+- [DR-021](decisions/DR-021-b5-g3.md) 採用 B5 × G3 作為新版英文主標誌。尾尖與頭頂齊高，Marcellus 字標放大 8%。
+- [第二版下載包](assets/downloads/Walking-Whale-Logo-v2.zip)提供深藍、珍珠白與純黑 SVG、透明 PNG、K100 向量 PDF 和 A4 試印頁。
 - [圖稿與使用規格](foundations/logo.md) 涵蓋淺底、深底、黑白表頭和留白。頁首、頁尾與中英文簡報範例共用完整英文標誌。
 - 產生工具直接讀取已轉外框的母檔。舊橫式檔案仍可載入。Icon 和 favicon 維持原樣。
 

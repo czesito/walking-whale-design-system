@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the signed-off Walking Whale outlines. See DR-020 and README.md."""
+"""Export the signed-off Walking Whale outlines. See DR-021 and README.md."""
 
 import argparse
 import hashlib
@@ -12,16 +12,23 @@ ASSETS = ROOT / "assets"
 PRIMARY = "wordmark/walking-whale-wordmark-stacked"
 MARK = "mark/walking-whale-mark"
 MASTER = "source/walking-whale-logo.svg"
-# Exact SVG embedded in the approval proof. A different outline requires a new decision.
-APPROVED = "851f5ca1e286cb5b5c1ed9c1f0af73ddac8357cfd0db6627e92e3ba9f3aef34f"
+# The proof uses 12 SVG references. approval_v2.py verifies their expanded paths.
+APPROVED = "1f49fbab43a9852e71014b436ad351e53dee259b9be48007b564c704f3578483"
 SPEC = {
     "wordmark_text": "WALKING WHALE",
     "wordmark_zh_text": "走路鯨魚",
-    "tracking_em": 0.0902,
+    "tracking_em": 0.0902,  # Compatibility field for the DR-010 horizontal layout only.
     "stacked": {
         "source": MASTER,
         "sha256": APPROVED,
-        "decision": "DR-020",
+        "decision": "DR-021",
+        "version": 2,
+        "lettering": "Marcellus",
+        "spacing": "B5 × G3",
+        "lettering_width_to_skeleton_width": 1.24,
+        "clear_space_in_skeleton_heights": 0.5,
+        "skeleton_height": 371.349668,
+        "ink_width": 1736.358849,
         "print_sample_width_mm": 76,
     },
     # Kept for older documents using DR-010. Neither determines the primary logo.
@@ -39,7 +46,7 @@ EXISTING = {
 def approved():
     data = (ASSETS / MASTER).read_bytes()
     if hashlib.sha256(data).hexdigest() != APPROVED:
-        raise SystemExit(f"{MASTER} does not match the approved artwork (DR-020)")
+        raise SystemExit(f"{MASTER} does not match the approved artwork (DR-021)")
     root = ElementTree.fromstring(data)
     ink = root.find("{*}g")
     box = [float(n) for n in root.attrib["viewBox"].split()]
@@ -47,14 +54,14 @@ def approved():
     yield PRIMARY, template, box
 
     # Reuse the first path verbatim for existing skeletal illustrations. Its native
-    # bounds are (-275.886, -52.340) to (1365.990, 429.032). Only the crop changes.
+    # bounds are (-275.886, -12.587) to (1389.376, 429.032). Only the crop changes.
     skeleton = ink.find("{*}g/{*}path").attrib["d"]
     mark = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1646 486" role="img" '
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 446" role="img" '
         'aria-label="Walking Whale"><title>Walking Whale</title><g fill="currentColor" '
-        f'transform="translate(278 54.5)"><path fill-rule="evenodd" d="{skeleton}"/></g></svg>\n'
+        f'transform="translate(278 14.75)"><path fill-rule="evenodd" d="{skeleton}"/></g></svg>\n'
     )
-    yield MARK, mark, [0, 0, 1646, 486]
+    yield MARK, mark, [0, 0, 1670, 446]
 
 
 def metadata(box):

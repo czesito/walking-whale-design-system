@@ -1,0 +1,24 @@
+WALKING WHALE
+English primary logo  /  Edition 02  /  B5 × G3
+
+The skeleton and lettering form one signature. Scale them together.
+All letters are outlines. No font installation is required.
+
+Abyss   #0D1F3C     White or light backgrounds
+Pearl   #FBFAF6     Deep navy backgrounds
+Black   #000000     Monochrome documents
+
+Use the transparent SVGs for scalable artwork. The transparent PNGs
+are 3,200 pixels wide for documents and presentations. Pearl may
+appear blank in a file viewer with a white background.
+
+For print, use the vector PDF. It uses only the black plate at 100%.
+Walking-Whale-Black-K100.pdf has a visible width of 76 mm at actual size.
+Print Walking-Whale-Print-Check.pdf on A4 at 100% to compare 76 and 88 mm.
+Check the 50 mm rule and the spaces between ribs, tail joints and letters.
+
+Keep at least half the skeleton's height clear on all four sides.
+Allow 18 px per side at the 160 px screen minimum, 24 px at 220 px,
+or 8.2 mm at 76 mm. Place other content outside this space.
+
+Walking Whale Co., Ltd. All rights reserved.

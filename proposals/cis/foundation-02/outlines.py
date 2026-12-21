@@ -16,7 +16,7 @@ import uharfbuzz as hb
 HERE = Path(__file__).resolve().parent
 FONTS = HERE.parent / "foundation-01/fonts"
 STOCK = HERE.parent / "digital-01/fonts"
-MASTER = HERE.parents[2] / "assets/wordmark/walking-whale-wordmark-stacked.svg"
+MASTER = HERE.parents[1] / "logo/ww-logo-reference-v1.svg"
 output = HERE / "outlines.json"
 
 

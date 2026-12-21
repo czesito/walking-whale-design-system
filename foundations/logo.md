@@ -1,6 +1,6 @@
 # Walking Whale Logo
 
-對外使用鯨骨在上、WALKING WHALE 在下的完整標誌。中英文頁面共用這份英文圖稿，替代文字依頁面語言撰寫。
+對外使用鯨骨在上、WALKING WHALE 在下的完整標誌。第二版採用 [B5 × G3 定稿](../decisions/DR-021-b5-g3.md)。中英文頁面共用這份英文圖稿，替代文字依頁面語言撰寫。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/wordmark/walking-whale-wordmark-stacked-pearl.svg">
@@ -9,7 +9,7 @@
 
 ## 選檔
 
-[定稿下載頁](../proposals/logo/ww-logo-final-v1.html) 可離線開啟。[完整 ZIP](../assets/downloads/Walking-Whale-Logo-v1.zip) 內含三色 SVG、寬 3200px 的透明 PNG、單黑 K100 向量 PDF 與使用說明。
+[定稿下載頁](../proposals/logo/ww-logo-final-v2.html)可離線開啟。手機可下載[單檔 HTML 壓縮包](../proposals/logo/ww-logo-final-v2.zip)。[完整素材 ZIP](../assets/downloads/Walking-Whale-Logo-v2.zip) 內含三色 SVG、寬 3200 px 的透明 PNG、單黑 K100 向量 PDF、A4 試印頁與使用說明。
 
 | 使用情境 | SVG 向量檔 | 透明 PNG，寬 1600px |
 |---|---|---|
@@ -23,10 +23,18 @@
 
 ## 比例與留白
 
-- [定稿母檔](../assets/source/walking-whale-logo.svg) 保留完整的骨架和英文外框。畫布的 `viewBox` 為 `-2 14 1524.52 610.84`，寬約為高的 2.496 倍。
-- 骨架從上緣到腳尖高約 405 個圖稿單位，英文字樣寬約 1521 個單位。骨架和字樣之間相隔約 95 個單位。這些數字可用來核對，排版時直接置入整份檔案。
-- 四周各留至少半個骨架高度，約為整份檔案寬度的 13.3%。寬 160px 時四周各留 22px，寬 76 mm 時各留 10.2 mm。檔案外部由版面預留這段空間。
+- [定稿母檔](../assets/source/walking-whale-logo.svg)的 `viewBox` 為 `-92.48 47.38 1740.36 585.32`，含邊緣保護空間的寬高比約 2.973。可見圖文的寬高比約 2.987。
+- 頭骨最高點和尾尖齊高。從頭頂到腳尖高約 371.35 個圖稿單位，鯨骨寬約 1400.29，字標寬約 1736.36，兩者上下相隔約 94.59。字母已逐對校正間距。
+- 四周各留至少半個骨架高度。這段空間由版面在圖稿外預留，約為可見圖文寬度的 10.7%。下表依實際比例向上取整。
 - 請等比例縮放，保留骨緣、肋骨和尾椎的空隙。不要重排或重打英文、改動步姿、加粗輪廓，也不要加漸層、陰影或外光暈。
+
+| 標誌寬度 | 每邊最少留白 |
+|---|---|
+| 160 px | 18 px |
+| 220 px | 24 px |
+| 431 px | 47 px |
+| 76 mm | 8.2 mm |
+| 88 mm | 9.5 mm |
 
 ## 螢幕與紙本
 
@@ -35,9 +43,9 @@
 | 導覽列與頁尾 | 沿用直式標誌最小寬 160px。使用 `ww-logo ww-logo--stacked ww-logo--sm` |
 | 一般網頁 | `ww-logo ww-logo--stacked` 預設寬 220px |
 | 3∶2 簡報 | 寬 1500px 的範例封面放置約 431px 寬的完整標誌 |
-| 黑白表頭 | [確認樣張](../proposals/logo/ww-logo-proof-v1.html) 中的標誌印刷寬度為 76 mm。這是試印尺寸，實際可用大小取決於紙張與設備 |
+| 黑白表頭 | [單黑向量 PDF](../assets/downloads/Walking-Whale-Black-K100-v2.pdf) 的圖文寬度為 76 mm。這是試印尺寸，實際可用大小取決於紙張與設備 |
 
-表頭空間不足時，先加高表頭。用原尺寸試印後，逐一檢查肋骨之間有無黏合、尾椎的兩道細縫是否清楚、尾尖和英文襯線是否完整。
+表頭空間不足時，先加高表頭。將 [A4 試印頁](../assets/downloads/Walking-Whale-Print-Check-v2.pdf)以 100% 列印，確認底部的 50 mm 刻度。檢查肋骨與脊椎間的空白、尾椎的兩道細縫、尾尖與英文筆畫。若 76 mm 的細節黏合，可比較同頁的 88 mm 樣張。
 
 ## 圖版與相容性
 
@@ -47,4 +55,4 @@
 
 ## 維護
 
-見 [DR-020](../decisions/DR-020-primary-logo.md)、[產生工具](../tools/logo/README.md) 與 [檔案清單](../assets/manifest.json)。品牌資產的使用範圍見 [TRADEMARKS.md](../TRADEMARKS.md)。
+見 [DR-021](../decisions/DR-021-b5-g3.md)、[產生工具](../tools/logo/README.md) 與 [檔案清單](../assets/manifest.json)。品牌資產的使用範圍見 [TRADEMARKS.md](../TRADEMARKS.md)。
