@@ -39,8 +39,7 @@ export function surface({ src = "", animate = false, opening = false } = {}) {
   const wipe = animate ? crest.map(([ink, points]) =>
     `<path class="ww-waterline__${ink}" data-wipe data-tide="${points} -124 -330 -125 -410 1240 -445" d="M-40 947C-124 -330 -125 -410 1240 -445V-470H-40Z"/>`).join("\n  ") : "";
   return `${plate}<svg class="ww-waterline__current" viewBox="0 0 1200 940" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  ${animate ? '<g data-crest>'+wipe+'</g>' : ''}
-  ${beds.map(row => path(row, false)).join('\n  ')}
+  ${animate ? '<g data-crest>'+wipe+'</g>\n  ' : ''}${beds.map(row => path(row, false)).join('\n  ')}
   ${hairs.map(row => path(row, true)).join('\n  ')}
 </svg>`;
 }

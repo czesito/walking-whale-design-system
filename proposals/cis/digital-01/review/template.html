@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Walking Whale · 官網與數位識別回看 01</title>
+<style data-ww-system>
+@@CSS@@
+</style>
+</head>
+<body class="ww-folio__review">
+<a href="#main" class="ww-skip-link">跳到問題</a>
+<header id="bar" class="ww-topbar" data-js hidden>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="answered"></span></span>
+        <span class="ww-field__hint" data-q-savings role="status" aria-live="polite" aria-atomic="true">依回答自動精簡</span>
+      </div>
+      <div class="ww-cluster ww-cluster--sm">
+        <button type="button" class="ww-btn ww-btn--ghost" data-launch="chosen">看網站</button>
+        <button type="button" class="ww-btn ww-btn--secondary" id="jump-review">回覆</button>
+      </div>
+    </div>
+    <div class="ww-stack" data-q-meter role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true"><rect fill="currentColor" opacity=".14" width="100%" height="10"/><rect data-q-fill fill="currentColor" width="0%" height="10"/></svg>
+    </div>
+  </div>
+</header>
+<main id="main" class="ww-container ww-stack" tabindex="-1">
+  <div id="welcome">
+    <div class="ww-stack ww-stack--xs">
+      <span class="ww-kicker" lang="en">Walking Whale　/　Digital 01</span>
+      <h1>官網與數位識別回看</h1>
+      <p class="ww-sm">樣稿已放在這份檔案裡，離線也能看。看完按「回到填答」，最後把回覆複製回對話。</p>
+    </div>
+  </div>
+  <noscript><p class="ww-ui">這個預覽器只能看靜態圖。請用可執行 JavaScript 的瀏覽器開啟檔案，即可播放開場、勾選並複製回覆。也可以直接記下偏好的選項。</p></noscript>
+  <div id="flow">
+    <div class="ww-stack">
+      <div hidden data-js>
+        <div class="ww-cluster ww-cluster--between">
+          <span class="ww-kicker" id="position"></span>
+          <button class="ww-btn ww-btn--ghost ww-btn--sm" type="button" id="clear-one" disabled>清除本題</button>
+        </div>
+        <hr class="ww-divider">
+      </div>
+      <div class="ww-stack ww-stack--lg">@@QUESTIONS@@</div>
+      <div class="ww-sm" aria-live="polite" role="status" id="notice"></div>
+      <div hidden data-js>
+        <div class="ww-stack ww-stack--sm">
+          <hr class="ww-divider">
+          <div class="ww-cluster ww-cluster--between">
+            <button id="prev" type="button" class="ww-btn ww-btn--secondary">上一題</button>
+            <button id="next" type="button" class="ww-btn ww-btn--primary">下一題</button>
+          </div>
+          <span class="ww-field__hint">每題都能略過。答案只留在本次頁面，關閉或重新整理前請先複製。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="review" hidden aria-labelledby="review-title">
+    <div class="ww-stack">
+      <div class="ww-cluster ww-cluster--between">
+        <h2 id="review-title" tabindex="-1">核對回覆</h2>
+        <button type="button" class="ww-btn ww-btn--secondary ww-btn--sm" id="resume">回到填答</button>
+      </div>
+      <div class="ww-split">
+        <div class="ww-stack ww-stack--sm">
+          <p class="ww-ui">點題名可以改答。略過、未答或已收起的內容不會放進回覆。</p>
+          <nav class="ww-stack ww-stack--xs" id="list" aria-label="回到任一題"></nav>
+        </div>
+        <div class="ww-stack ww-stack--sm">
+          <label class="ww-field"><span class="ww-field__label">回貼文字</span><textarea id="response" class="ww-textarea" readonly rows="14" spellcheck="false" wrap="soft"></textarea></label>
+          <div class="ww-cluster">
+            <button id="copy" type="button" class="ww-btn ww-btn--primary">複製回覆</button>
+            <button id="select" type="button" class="ww-btn ww-btn--secondary">手動全選</button>
+          </div>
+          <p id="copied" role="status" aria-live="polite" class="ww-ui">複製後，貼回原本的對話即可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog class="ww-folio__viewer" id="viewer" aria-labelledby="scene">
+  <div class="ww-folio__bar"><span id="scene" class="ww-field__label">官網樣稿</span><button class="ww-btn ww-btn--secondary" type="button" id="close-frame" autofocus>回到填答</button></div>
+  <iframe title="Walking Whale 英文官網互動樣稿" id="frame" referrerpolicy="no-referrer"></iframe>
+</dialog>
+<script type="application/octet-stream" id="site-bytes">@@SITE@@</script>
+<script type="application/octet-stream" id="signature-bytes">@@SIGN@@</script>
+<script>
+@@ENGINE@@
+</script>
+<script>
+@@SPEC@@
+@@CLIENT@@
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 [下載 Walking Whale 主標誌](assets/downloads/Walking-Whale-Logo-v1.zip) · [離線下載頁](proposals/logo/ww-logo-final-v1.html) · [配色與使用規格](foundations/logo.md)
 
+[官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
+
 ## 內容
 
 | 位置 | 內容 |
@@ -14,7 +16,7 @@
 | [`css/`](css/) | 手寫的基礎樣式、文字樣式、字體載入，只使用 token |
 | [`dist/`](dist/) | 產生物，不要手改：`tokens.css`、`ww.css`（tokens、基礎樣式、所有元件與模式）、`tokens.ts`、`ww.js`；簡報用的 `ww-deck.css`、`ww-deck.js`，以及自帶樣式的範例簡報 `deck-zh.html`、`deck-en.html` |
 | [`components/`](components/) | 元件：每個目錄有 `.css`、中英範例 `.html`、給 Claude 的 `.prompt.md`；順序見 `index.json` |
-| [`patterns/`](patterns/) | 頁面模式：Hero、區塊開頭、服務、流程步驟、案例、團隊、CTA、聯絡 |
+| [`patterns/`](patterns/) | 頁面模式包含 Hero、水面留白、案例圖版、區塊開頭、服務、流程步驟、案例、團隊、CTA 與聯絡 |
 | [`slides/`](slides/) | 3:2 簡報：引擎、16 種版型與頁內互動，各有 `.css` 與 `.prompt.md`；`src/` 是中英範例簡報的原始檔（DR-019） |
 | [`js/`](js/) | 選用的小型互動：浮現動畫、Drawer、篩選、閱讀進度、通知。沒有它頁面也能正常使用 |
 | [`assets/`](assets/) | [英文主標誌](assets/wordmark/walking-whale-wordmark-stacked-abyss.svg)、[反白版](assets/wordmark/walking-whale-wordmark-stacked-pearl.svg)、[黑白印刷版](assets/wordmark/walking-whale-wordmark-stacked-black.svg)、骨架圖版與 icon。見 [Logo 規格](foundations/logo.md) |

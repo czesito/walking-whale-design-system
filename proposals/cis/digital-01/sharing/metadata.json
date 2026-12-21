@@ -1,0 +1,50 @@
+[
+  {
+    "id": "walking-whale",
+    "title": "We work with people before we work on systems",
+    "description": "Custom software & AI",
+    "alt": "Walking Whale. A blue whale surfaces from navy curves in a conceptual AI illustration.",
+    "landscape": "walking-whale-1200x630.png",
+    "square": "walking-whale-1080x1080.png"
+  },
+  {
+    "id": "waterline",
+    "title": "Custom software and AI",
+    "description": "Built with the people who use it.",
+    "alt": "Walking Whale. Custom software and AI, built with the people who use it. A pearl opening in dark blue waterlines.",
+    "landscape": "waterline-1200x630.png",
+    "square": "waterline-1080x1080.png"
+  },
+  {
+    "id": "ee-source",
+    "title": "EE Source",
+    "description": "A parts catalog, stock records and customer inquiries.",
+    "alt": "EE Source. A parts catalog, stock records and customer inquiries. AI illustration. A cutaway drawing of a chip with fine wires leading to its central die.",
+    "landscape": "ee-source-1200x630.png",
+    "square": "ee-source-1080x1080.png"
+  },
+  {
+    "id": "tisdc",
+    "title": "TISDC 2026",
+    "description": "Screening student design submissions for review.",
+    "alt": "TISDC 2026. Screening student design submissions for review. AI illustration. A pleated paper form that twists in a continuous loop.",
+    "landscape": "tisdc-1200x630.png",
+    "square": "tisdc-1080x1080.png"
+  },
+  {
+    "id": "wucheng-tang",
+    "title": "Wucheng Tang",
+    "description": "A digital ancestral hall for a family across generations.",
+    "alt": "Wucheng Tang. A digital ancestral hall for a family across generations. AI illustration. An indigo thread-bound register with a lifting cover and unprinted leaves.",
+    "landscape": "wucheng-tang-1200x630.png",
+    "square": "wucheng-tang-1080x1080.png"
+  },
+  {
+    "id": "a-table-for-six",
+    "title": "A table for six",
+    "description": "When does a booking assistant need a host?",
+    "alt": "A table for six. An illustrated fictional example about handing a booking from AI to a person.",
+    "landscape": "a-table-for-six-1200x630.png",
+    "square": "a-table-for-six-1080x1080.png"
+  }
+]

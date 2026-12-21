@@ -1,0 +1,69 @@
+<article class="ww-folio__story" id="handoff" data-story data-title="A table for six" aria-labelledby="note-title">
+  <div class="ww-folio__wrap">
+    <header class="ww-folio__storytop">
+      <div class="ww-folio__bar">
+        <a class="ww-folio__back" href="#notes">{{left}} Field notes</a>
+        <span class="ww-kicker">Service design · Fictional example</span>
+      </div>
+      <div class="ww-folio__spread">
+        <div>
+          <p class="ww-kicker">Field note 01</p>
+          <h1 class="ww-folio__heading" id="note-title">A table for six</h1>
+          <hr class="ww-rule">
+          <p class="ww-folio__standfirst">One short message changes what it means to confirm a booking. How should an AI assistant bring the host into the conversation?</p>
+        </div>
+        <figure class="ww-figure ww-folio__diagram">
+          {{plan-seats}}
+          <figcaption class="ww-figure__caption"><span class="ww-figure__no">Fig. 01</span><span>Six place settings in an imagined dining room.</span></figcaption>
+        </figure>
+      </div>
+    </header>
+    <div class="ww-folio__spread ww-folio__band ww-folio__reader">
+      <nav aria-label="In this note" class="ww-folio__toc">
+        <p class="ww-kicker">In this note</p>
+        <a href="#message">01　The message</a>
+        <a href="#room">02　The room</a>
+        <a href="#promise">03　The reply</a>
+      </nav>
+      <div class="ww-folio__prose">
+        <section id="message">
+          <h2>The message</h2>
+          <p>Imagine a restaurant on a Friday afternoon. Someone writes to ask for a table for six at seven. The booking calendar has space. A moment later, a second message arrives.</p>
+          <p class="ww-folio__quotation">“One of us uses a wheelchair. Will that work?”</p>
+          <p>The calendar still has space. The host, though, can picture a part of the room that the calendar leaves out. There’s a turn between the entrance and the long table. On busy nights, a service cart sometimes ends up there.</p>
+          <p>It takes a few seconds to walk over and look. For the person making the booking, the difference between an assumption and an answer might mean a second trip across town.</p>
+        </section>
+        <section id="room">
+          <h2>The room</h2>
+          <p>We’d sit down with the host, open a recent message and ask them to show us what they do before they answer. At what point do they look up from the screen?</p>
+          <figure class="ww-figure ww-folio__diagram" data-example>
+            <div class="ww-folio__switch" role="group" aria-label="Compare two views" hidden>
+              <button class="ww-btn ww-btn--secondary" type="button" aria-pressed="true" data-view="seats">Booking record</button>
+              <button class="ww-btn ww-btn--secondary" type="button" aria-pressed="false" data-view="room">Room check</button>
+            </div>
+            {{plan-room}}
+            <figcaption class="ww-figure__caption" aria-live="polite"><span class="ww-figure__no">Fig. 02</span><span data-explain>The host checks the route and where a chair can be moved. The sketch is illustrative and has no scale.</span></figcaption>
+          </figure>
+          <p>Moving one chair changes what’s possible. So does moving the cart. A host can check both. Once we’ve seen that small piece of work, we can design a place for it in the software.</p>
+          <p>In this example, the assistant holds the request open and passes the original message to the host along with the date, time and party size. The host can reply without asking the guest to start again.</p>
+        </section>
+        <section id="promise">
+          <h2>The reply</h2>
+          <p>The guest deserves a clear answer while the host checks. Here’s one way an assistant could respond.</p>
+          <p class="ww-folio__quotation">“We have a table for six at seven. I’ve asked our host to check the route to the table. We’ll confirm here once they’ve had a look.”</p>
+          <p>That last line creates a small obligation. Someone has to see the open request, check the room and send the confirmation. We’d walk through a shift change with the team, too. What does the next host see if the first one goes home before replying?</p>
+          <p>A conversation about automating a booking has led us to design a record of an unfinished promise. That is a useful thing to discover together.</p>
+        </section>
+        <aside class="ww-folio__question">
+          <p class="ww-kicker">Try this with your team</p>
+          <p>Find the last message that made someone get up from their desk. Where did they go, and what did they need to see?</p>
+        </aside>
+        <p class="ww-folio__source">A fictional service scenario written for this edition. All dialogue is illustrative.</p>
+      </div>
+    </div>
+    <nav class="ww-folio__bar ww-folio__end" aria-label="Continue reading">
+      <a class="ww-folio__back" href="#notes">{{left}} Field notes</a>
+      <a class="ww-folio__link" href="#services">Explore services {{right}}</a>
+    </nav>
+  </div>
+</article>

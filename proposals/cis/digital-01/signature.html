@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Walking Whale · End signature</title>
+<!--@system-->
+</head>
+<body class="ww-waterline__slate">
+<button class="ww-waterline__film" type="button" aria-label="Walking Whale · Replay signature">
+  {{pearl}}
+  <!--@curtain-->
+</button>
+<script>
+(() => {
+  const film = document.querySelector(".ww-waterline__film");
+  const layers = [...film.querySelectorAll("path")];
+  const media = matchMedia("(prefers-reduced-motion: reduce)");
+  let animation;
+  function still(){
+    cancelAnimationFrame(animation);
+    layers.forEach(layer=>layer.removeAttribute("transform"));
+    film.disabled=media.matches;
+    film.setAttribute("aria-label",media.matches?"Walking Whale":"Walking Whale · Replay signature");
+  }
+  function replay() {
+    still();
+    if (film.disabled) return;
+    const start = performance.now();
+    function step(timestamp) {
+      const ms=timestamp-start;
+      layers.forEach((layer,i) => {
+        const p=Math.max(0,Math.min(1,(ms+205-(layers.length-1-i)*17)/1770));
+        const travel = (1-p)**3 * (1 + 3*p + 6*p*p);
+        layer.setAttribute("transform","translate("+(-1770*travel).toFixed(2)+" 0)");
+      });
+      if(ms<1900) animation=requestAnimationFrame(step);
+      else still();
+    }
+    step(start);
+  }
+  film.addEventListener("click",replay);
+  media.addEventListener("change",still);
+  replay();
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,11 @@
 
 ## 尚未發布
 
+### 數位識別打樣
+
+- 新增可選用的[水面留白](patterns/waterline/waterline.prompt.md)與[案例圖版](patterns/folio/folio.prompt.md)版型。開場腳本由使用該版型的頁面另行載入。
+- [官網打樣](proposals/cis/digital-01/README.md)包含三份案例、互動文章、橫式與方形分享圖、影片署名和離線回看單。正式標誌、色票與 icon 沿用原檔。
+
 ### Logo
 
 - [DR-020](decisions/DR-020-primary-logo.md) 確立 Walking Whale 英文主標誌。深藍、珍珠白與純黑印刷版有 SVG 和透明 PNG。
