@@ -2185,7 +2185,7 @@ html:has(body.ww-folio .ww-topbar .ww-logo--stacked) { scroll-padding-top: 0; }
 }
 .ww-folio__switch button { white-space: normal; padding-inline: var(--ww-space-2); font-size: var(--ww-font-size-sm); }
 .ww-folio__switch [aria-pressed="true"] { background: var(--ww-color-abyss); color: var(--ww-color-pearl); }
-.ww-table { display: block; width: 100%; height: auto; background: var(--ww-color-abyss); fill: none; }
+svg.ww-table { display: block; width: 100%; height: auto; background: var(--ww-color-abyss); fill: none; }
 .ww-table__arc, .ww-table__chair { fill: var(--ww-color-abyss-raised); }
 .ww-table__wave { fill: var(--ww-color-tidal); }
 .ww-table__line { stroke: var(--ww-color-surface); stroke-width: 1.6; }
