@@ -20,9 +20,9 @@
 
 ## 名字的由來
 
-Walking Whale 取自 Pakicetus，一種會走路的鯨魚祖先。學名在中文裡不用斜體（DR-007）。所有大型系統都從一個早期的形態開始；我們陪團隊從那個早期形態走起，走成能長期使用的系統。
+先有英文名 Walking Whale，才有中文名「走路鯨魚」。創辦人喜歡藍鯨，也喜歡把「走路」這個平常的動作，放在一頭鯨魚身上。標誌描繪的是鯨魚前腳剛好踏上地面的瞬間。
 
-英文：Walking Whale is named after *Pakicetus*, the walking ancestor of whales. Every large system begins as an early form, and we walk with teams from that early form to a system they can live with for years.
+The English name came first. Our founder loves blue whales and liked the idea of a whale doing something as ordinary as walking. Our logo catches the moment its front foot touches the ground.
 
 ## 個性
 
