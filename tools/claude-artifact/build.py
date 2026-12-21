@@ -127,7 +127,7 @@ NAMES = {"layout": "Layout", "type": "Type", "logo": "Logo", "kicker": "Kicker",
  "button": "Button", "card": "Card", "chip": "Chip", "status-badge": "StatusBadge", "pull-quote": "PullQuote", "callout": "Callout", "tldr": "Tldr",
  "stat": "Stat", "table": "Table", "code": "Code", "figure": "Figure", "prose": "Prose", "toc": "Toc", "article-list": "ArticleList", "filter": "Filter",
  "form": "Form", "loading": "Loading", "empty": "EmptyState", "error": "ErrorState", "toast": "Toast", "topbar": "Topbar", "drawer": "Drawer", "footer": "Footer",
- "hero": "Hero", "section-opener": "SectionOpener", "services": "Services", "steps": "Steps", "case-list": "CaseList", "team": "Team", "cta": "Cta", "contact": "Contact"}
+ "hero": "Hero", "waterline": "Waterline", "folio": "Folio", "section-opener": "SectionOpener", "services": "Services", "steps": "Steps", "case-list": "CaseList", "team": "Team", "cta": "Cta", "contact": "Contact"}
 GROUP = {**{k: "Foundations" for k in ["layout", "type", "motion"]}, **{k: "Brand" for k in ["logo", "kicker", "rule-accent", "layers"]}, "button": "Actions",
  **{k: "Content" for k in ["card", "chip", "status-badge", "pull-quote", "callout", "tldr", "stat", "table", "code", "figure"]},
  **{k: "Article" for k in ["prose", "toc", "article-list", "filter"]}, "form": "Forms", **{k: "Feedback" for k in ["loading", "empty", "error", "toast"]},
@@ -135,7 +135,7 @@ GROUP = {**{k: "Foundations" for k in ["layout", "type", "motion"]}, **{k: "Bran
 HEIGHT = {"layout": 520, "type": 520, "logo": 360, "kicker": 220, "rule-accent": 200, "motion": 420, "layers": 520, "button": 360, "card": 300, "chip": 140,
  "status-badge": 100, "pull-quote": 260, "callout": 360, "tldr": 240, "stat": 220, "table": 320, "code": 260, "figure": 900, "prose": 640, "toc": 260,
  "article-list": 480, "filter": 120, "form": 980, "loading": 220, "empty": 260, "error": 260, "toast": 160, "topbar": 120, "drawer": 560, "footer": 320,
- "hero": 560, "section-opener": 420, "services": 420, "steps": 360, "case-list": 560, "team": 520, "cta": 300, "contact": 560}
+ "hero": 560, "waterline": 600, "folio": 480, "section-opener": 420, "services": 420, "steps": 360, "case-list": 560, "team": 520, "cta": 300, "contact": 560}
 
 def blobify(html):
     def rep(m):

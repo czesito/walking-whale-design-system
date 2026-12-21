@@ -8,6 +8,18 @@
       "use": "首頁與重要頁面的開頭，放在 ww-container 裡，不包 ww-section"
     },
     {
+      "name": "waterline",
+      "zh": "水面留白",
+      "en": "Waterline",
+      "use": "以水面開展圖像的首頁、分享圖與影片署名"
+    },
+    {
+      "name": "folio",
+      "zh": "案例圖版",
+      "en": "Folio",
+      "use": "可翻閱的案例、服務索引、圖說與長文閱讀"
+    },
+    {
       "name": "section-opener",
       "zh": "區塊開頭",
       "en": "Section opener",

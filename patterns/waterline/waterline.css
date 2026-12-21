@@ -1,0 +1,198 @@
+/* Waterline. A bounded text measure with an illustration that meets the trim.
+   The text is never part of the animated SVG. */
+.ww-waterline {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ww-color-pearl);
+  color: var(--ww-color-abyss);
+  container: waterline / inline-size;
+}
+.ww-waterline__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: clamp(34rem, 45cqw, 51rem);
+  padding-block: clamp(var(--ww-space-8), 5cqw, var(--ww-space-10)) clamp(var(--ww-space-9), 6cqw, var(--ww-space-10));
+  margin-inline-start: max(6cqw, (100cqw - 86rem) / 2);
+  width: 47%;
+}
+.ww-waterline__title {
+  font-family: var(--ww-font-family-display);
+  font-size: clamp(3.15rem,5.88cqw,6.55rem);
+  line-height: 0.99;
+  letter-spacing: var(--ww-letter-spacing-display);
+  font-weight: var(--ww-font-weight-display);
+  text-wrap: initial;
+  margin: var(--ww-space-5) 0 0;
+}
+.ww-waterline__title:lang(zh) { line-height: 1.25; font-size: clamp(2rem,4.5cqw,5rem); }
+.ww-waterline__line { display: block; }
+.ww-waterline__intro {
+  margin: var(--ww-space-5) 0 0;
+  max-width: min(39cqw, 30rem);
+  color: var(--ww-color-text-primary);
+  font: var(--ww-font-weight-regular) clamp(1.0625rem,1.4cqw,1.375rem)/1.5 var(--ww-font-family-body);
+  text-wrap: pretty;
+}
+.ww-waterline__body .ww-rule { margin: var(--ww-space-6) 0 0; }
+.ww-waterline__art {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: min(60%,66rem);
+  aspect-ratio: 1200 / 940;
+  max-height: 100%;
+  margin: 0;
+  z-index: -1;
+  display: grid;
+  align-items: end;
+}
+.ww-waterline__current { display: block; width: 100%; height: 100%; overflow: hidden; }
+.ww-waterline__art .ww-waterline__current { position: absolute; inset: 0; }
+.ww-waterline__art:has(.ww-waterline__plate) { background: var(--ww-color-pearl); }
+.ww-waterline[data-ww-tide] .ww-waterline__art { height: 100%; }
+.ww-waterline__plate {
+  position: absolute;
+  left: 14.25%;
+  top: max(4.89%,92.1% - min(41cqw,45.1rem));
+  width: 102.5%;
+  max-width: none;
+  height: auto;
+  filter: contrast(1.13);
+  mix-blend-mode: multiply;
+}
+.ww-waterline__surface { color: var(--ww-color-surface); fill: currentColor; }
+.ww-waterline__tidal { color: var(--ww-color-tidal); fill: currentColor; }
+.ww-waterline__paper { color: var(--ww-color-pearl); fill: currentColor; }
+.ww-waterline__abyss { color: var(--ww-color-abyss); fill: currentColor; }
+.ww-waterline__deep { color: var(--ww-color-abyss-raised); fill: currentColor; }
+.ww-waterline__signal { color: var(--ww-color-biolum); fill: currentColor; }
+.ww-waterline__hair {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ww-waterline__actions { display: flex; flex-wrap: wrap; margin-top: var(--ww-space-6); gap: var(--ww-space-5); align-items: center; }
+.ww-waterline__actions .ww-btn { gap: var(--ww-space-5); min-height: var(--ww-space-8); font-weight: var(--ww-font-weight-semibold); }
+.ww-waterline__play:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ww-space-2);
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ww-color-tidal);
+  cursor: pointer;
+  font: var(--ww-font-size-sm)/1.4 var(--ww-font-family-ui);
+}
+.ww-waterline__play:hover { color: var(--ww-color-abyss); text-decoration: underline; text-underline-offset: .3em; }
+.ww-waterline__play svg { width: 1.25rem; height: 1.25rem; }
+.ww-waterline__play path { display: none; }
+[data-ww-tide="still"] [data-replay-symbol],
+[data-ww-tide="playing"] [data-pause-symbol],
+[data-ww-tide="paused"] [data-play-symbol] { display: block; }
+@container waterline (min-width: 112rem) {
+  .ww-waterline__art { width: 67rem; }
+}
+@container waterline (max-width: 64rem) {
+  .ww-waterline__body { min-height: 30rem; width: 49%; }
+  .ww-waterline__actions { gap: var(--ww-space-4); }
+  .ww-waterline__art { width: 58%; }
+  .ww-waterline__plate { top: max(4.89%,92.1% - 39.63cqw); }
+  .ww-waterline__intro { max-width: 42cqw; }
+}
+@container waterline (max-width: 48rem) {
+  .ww-waterline__body {
+    width: auto;
+    margin-inline: max(6cqw, var(--ww-space-5));
+    padding-block: clamp(1.75rem, 7cqw, 3.25rem) 0;
+    min-height: 0;
+  }
+  .ww-waterline__title { font-size: clamp(2.375rem,11.95cqw,4.65rem); margin-top: var(--ww-space-4); }
+  .ww-waterline__title:lang(zh) { font-size: 8cqw; }
+  .ww-waterline__body .ww-rule { margin-top: var(--ww-space-5); }
+  .ww-waterline__intro { margin-top: var(--ww-space-4); max-width: 28rem; font-size: clamp(1rem, 4.1cqw, 1.15rem); }
+  .ww-waterline__art { width: min(99%, 35rem); position: relative; margin: var(--ww-space-2) 0 0 auto; }
+  .ww-waterline__plate { top: 4.89%; }
+  .ww-waterline__actions { margin-top: var(--ww-space-5); gap: 0 var(--ww-space-5); }
+}
+@container waterline (max-width: 23rem) {
+  .ww-waterline__actions { column-gap: var(--ww-space-3); }
+  .ww-waterline__actions .ww-btn { padding-inline: var(--ww-space-3); gap: var(--ww-space-2); font-size: var(--ww-font-size-sm); }
+  .ww-waterline__play:not([hidden]) { font-size: var(--ww-font-size-sm); gap: var(--ww-space-1); }
+}
+
+/* A static spread for link images and thumbnails. Renders independently of viewport size. */
+.ww-waterline--share { width: 1200px; height: 630px; }
+.ww-waterline--square { width: 1080px; height: 1080px; }
+.ww-waterline__imprint { position: absolute; inset: 6cqw auto auto 6cqw; width: 43%; }
+.ww-waterline__imprint .ww-logo { display: block; margin-block-end: 5cqw; }
+.ww-waterline__imprint h1 { margin-block: 1.6cqw; font-size: 6.2cqw; line-height: 1; letter-spacing: var(--ww-letter-spacing-display); }
+.ww-waterline__imprint .ww-kicker { font-size: 1.85cqw; }
+.ww-waterline__imprint .ww-lede { color: var(--ww-color-tidal); font-size: 2.55cqw; text-wrap: balance; }
+.ww-waterline--square .ww-waterline__imprint { width: 85%; }
+.ww-waterline--square .ww-waterline__imprint h1 { font-size: 7.25cqw; }
+.ww-waterline--square .ww-waterline__art { width: 79%; }
+.ww-waterline--square .ww-waterline__imprint .ww-kicker { font-size: 2.2cqw; }
+.ww-waterline--square .ww-waterline__imprint .ww-logo { margin-bottom: 5.5cqw; }
+.ww-waterline--square .ww-waterline__imprint .ww-lede { font-size: 3.1cqw; }
+.ww-waterline--night { color: var(--ww-color-pearl); background: var(--ww-color-abyss); }
+.ww-waterline--night .ww-waterline__imprint h1 { color: inherit; }
+.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-biolum); }
+.ww-waterline--night .ww-waterline__imprint .ww-lede { color: var(--ww-color-surface); }
+.ww-waterline--night .ww-waterline__art { height: 100%; width: 65%; }
+.ww-waterline--night.ww-waterline--square .ww-waterline__art { height: 83%; width: 94%; }
+.ww-waterline--square[data-cover="night"] .ww-waterline__imprint { width: 62%; }
+.ww-waterline--square[data-cover="night"] .ww-waterline__imprint h1 { font-size: 8.45cqw; text-wrap: initial; }
+.ww-waterline--square[data-cover="night"] .ww-waterline__imprint .ww-lede { max-width: 63%; }
+.ww-waterline[data-cover="home"] .ww-waterline__imprint h1 { text-wrap: initial; }
+.ww-waterline--square[data-cover="home"] .ww-waterline__imprint h1 { width: 86%; }
+.ww-waterline[data-cover="project"] .ww-waterline__art {
+  width: 56%; height: 92%; background: var(--ww-color-pearl);
+}
+.ww-waterline[data-cover="project"] .ww-waterline__art .ww-waterline__current {
+  height: 31%; top: auto; bottom: 0;
+}
+.ww-waterline__object {
+  position: absolute;
+  width: 88%; height: auto; top: 5%; right: 7%;
+  mix-blend-mode: multiply;
+  filter: contrast(1.14);
+}
+.ww-waterline--square[data-cover="project"] .ww-waterline__art { width: 82%; height: 56%; }
+.ww-waterline--square[data-cover="project"] .ww-waterline__object { width: 81%; right: 10%; }
+.ww-waterline[data-cover="note"] .ww-waterline__art { width: 54%; height: auto; }
+.ww-waterline--square[data-cover="note"] .ww-waterline__art { width: 83%; right: 0; height: auto; }
+.ww-waterline[data-cover="note"] .ww-table { margin-bottom: -1px; }
+.ww-waterline--share[data-cover="night"] .ww-waterline__art { width: 58%; }
+.ww-waterline--share[data-cover="night"] h1 { text-wrap: initial; }
+.ww-waterline--share[data-cover="night"] .ww-lede { max-width: 96%; }
+
+/* The full signature stays still behind the moving water. */
+.ww-waterline__slate { display: grid; min-height: 100svh; place-items: center; background: var(--ww-color-abyss); }
+.ww-waterline__film {
+  display: block; position: relative; isolation: isolate; overflow: hidden;
+  border: 0; background: var(--ww-color-abyss); padding: 0;
+  width: min(100vw,177.77778svh); aspect-ratio: 16/9;
+  cursor: pointer;
+}
+.ww-waterline__film:focus-visible { outline-color: var(--ww-color-biolum); outline-offset: -4px; }
+.ww-waterline__film .ww-logo {
+  position: absolute;
+  width: 32%;
+  inset: 50% auto auto 35%;
+  transform: translate(-50%,-50%);
+}
+.ww-waterline__curtain { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 32rem) {
+  .ww-waterline__film .ww-logo { left: 36%; }
+  .ww-waterline__curtain { width: 125%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ww-waterline__film { cursor: auto; }
+}

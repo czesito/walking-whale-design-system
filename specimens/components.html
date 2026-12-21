@@ -1682,6 +1682,611 @@ html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var
 .ww-plate__caption > :first-child { flex: none; }
 .ww-plate__caption > :last-child { text-align: right; }
 
+/* ---- patterns/waterline ---- */
+/* Waterline. A bounded text measure with an illustration that meets the trim.
+   The text is never part of the animated SVG. */
+.ww-waterline {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ww-color-pearl);
+  color: var(--ww-color-abyss);
+  container: waterline / inline-size;
+}
+.ww-waterline__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: clamp(34rem, 45cqw, 51rem);
+  padding-block: clamp(var(--ww-space-8), 5cqw, var(--ww-space-10)) clamp(var(--ww-space-9), 6cqw, var(--ww-space-10));
+  margin-inline-start: max(6cqw, (100cqw - 86rem) / 2);
+  width: 47%;
+}
+.ww-waterline__title {
+  font-family: var(--ww-font-family-display);
+  font-size: clamp(3.15rem,5.88cqw,6.55rem);
+  line-height: 0.99;
+  letter-spacing: var(--ww-letter-spacing-display);
+  font-weight: var(--ww-font-weight-display);
+  text-wrap: initial;
+  margin: var(--ww-space-5) 0 0;
+}
+.ww-waterline__title:lang(zh) { line-height: 1.25; font-size: clamp(2rem,4.5cqw,5rem); }
+.ww-waterline__line { display: block; }
+.ww-waterline__intro {
+  margin: var(--ww-space-5) 0 0;
+  max-width: min(39cqw, 30rem);
+  color: var(--ww-color-text-primary);
+  font: var(--ww-font-weight-regular) clamp(1.0625rem,1.4cqw,1.375rem)/1.5 var(--ww-font-family-body);
+  text-wrap: pretty;
+}
+.ww-waterline__body .ww-rule { margin: var(--ww-space-6) 0 0; }
+.ww-waterline__art {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: min(60%,66rem);
+  aspect-ratio: 1200 / 940;
+  max-height: 100%;
+  margin: 0;
+  z-index: -1;
+  display: grid;
+  align-items: end;
+}
+.ww-waterline__current { display: block; width: 100%; height: 100%; overflow: hidden; }
+.ww-waterline__art .ww-waterline__current { position: absolute; inset: 0; }
+.ww-waterline__art:has(.ww-waterline__plate) { background: var(--ww-color-pearl); }
+.ww-waterline[data-ww-tide] .ww-waterline__art { height: 100%; }
+.ww-waterline__plate {
+  position: absolute;
+  left: 14.25%;
+  top: max(4.89%,92.1% - min(41cqw,45.1rem));
+  width: 102.5%;
+  max-width: none;
+  height: auto;
+  filter: contrast(1.13);
+  mix-blend-mode: multiply;
+}
+.ww-waterline__surface { color: var(--ww-color-surface); fill: currentColor; }
+.ww-waterline__tidal { color: var(--ww-color-tidal); fill: currentColor; }
+.ww-waterline__paper { color: var(--ww-color-pearl); fill: currentColor; }
+.ww-waterline__abyss { color: var(--ww-color-abyss); fill: currentColor; }
+.ww-waterline__deep { color: var(--ww-color-abyss-raised); fill: currentColor; }
+.ww-waterline__signal { color: var(--ww-color-biolum); fill: currentColor; }
+.ww-waterline__hair {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ww-waterline__actions { display: flex; flex-wrap: wrap; margin-top: var(--ww-space-6); gap: var(--ww-space-5); align-items: center; }
+.ww-waterline__actions .ww-btn { gap: var(--ww-space-5); min-height: var(--ww-space-8); font-weight: var(--ww-font-weight-semibold); }
+.ww-waterline__play:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ww-space-2);
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ww-color-tidal);
+  cursor: pointer;
+  font: var(--ww-font-size-sm)/1.4 var(--ww-font-family-ui);
+}
+.ww-waterline__play:hover { color: var(--ww-color-abyss); text-decoration: underline; text-underline-offset: .3em; }
+.ww-waterline__play svg { width: 1.25rem; height: 1.25rem; }
+.ww-waterline__play path { display: none; }
+[data-ww-tide="still"] [data-replay-symbol],
+[data-ww-tide="playing"] [data-pause-symbol],
+[data-ww-tide="paused"] [data-play-symbol] { display: block; }
+@container waterline (min-width: 112rem) {
+  .ww-waterline__art { width: 67rem; }
+}
+@container waterline (max-width: 64rem) {
+  .ww-waterline__body { min-height: 30rem; width: 49%; }
+  .ww-waterline__actions { gap: var(--ww-space-4); }
+  .ww-waterline__art { width: 58%; }
+  .ww-waterline__plate { top: max(4.89%,92.1% - 39.63cqw); }
+  .ww-waterline__intro { max-width: 42cqw; }
+}
+@container waterline (max-width: 48rem) {
+  .ww-waterline__body {
+    width: auto;
+    margin-inline: max(6cqw, var(--ww-space-5));
+    padding-block: clamp(1.75rem, 7cqw, 3.25rem) 0;
+    min-height: 0;
+  }
+  .ww-waterline__title { font-size: clamp(2.375rem,11.95cqw,4.65rem); margin-top: var(--ww-space-4); }
+  .ww-waterline__title:lang(zh) { font-size: 8cqw; }
+  .ww-waterline__body .ww-rule { margin-top: var(--ww-space-5); }
+  .ww-waterline__intro { margin-top: var(--ww-space-4); max-width: 28rem; font-size: clamp(1rem, 4.1cqw, 1.15rem); }
+  .ww-waterline__art { width: min(99%, 35rem); position: relative; margin: var(--ww-space-2) 0 0 auto; }
+  .ww-waterline__plate { top: 4.89%; }
+  .ww-waterline__actions { margin-top: var(--ww-space-5); gap: 0 var(--ww-space-5); }
+}
+@container waterline (max-width: 23rem) {
+  .ww-waterline__actions { column-gap: var(--ww-space-3); }
+  .ww-waterline__actions .ww-btn { padding-inline: var(--ww-space-3); gap: var(--ww-space-2); font-size: var(--ww-font-size-sm); }
+  .ww-waterline__play:not([hidden]) { font-size: var(--ww-font-size-sm); gap: var(--ww-space-1); }
+}
+
+/* A static spread for link images and thumbnails. Renders independently of viewport size. */
+.ww-waterline--share { width: 1200px; height: 630px; }
+.ww-waterline--square { width: 1080px; height: 1080px; }
+.ww-waterline__imprint { position: absolute; inset: 6cqw auto auto 6cqw; width: 43%; }
+.ww-waterline__imprint .ww-logo { display: block; margin-block-end: 5cqw; }
+.ww-waterline__imprint h1 { margin-block: 1.6cqw; font-size: 6.2cqw; line-height: 1; letter-spacing: var(--ww-letter-spacing-display); }
+.ww-waterline__imprint .ww-kicker { font-size: 1.85cqw; }
+.ww-waterline__imprint .ww-lede { color: var(--ww-color-tidal); font-size: 2.55cqw; text-wrap: balance; }
+.ww-waterline--square .ww-waterline__imprint { width: 85%; }
+.ww-waterline--square .ww-waterline__imprint h1 { font-size: 7.25cqw; }
+.ww-waterline--square .ww-waterline__art { width: 79%; }
+.ww-waterline--square .ww-waterline__imprint .ww-kicker { font-size: 2.2cqw; }
+.ww-waterline--square .ww-waterline__imprint .ww-logo { margin-bottom: 5.5cqw; }
+.ww-waterline--square .ww-waterline__imprint .ww-lede { font-size: 3.1cqw; }
+.ww-waterline--night { color: var(--ww-color-pearl); background: var(--ww-color-abyss); }
+.ww-waterline--night .ww-waterline__imprint h1 { color: inherit; }
+.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-biolum); }
+.ww-waterline--night .ww-waterline__imprint .ww-lede { color: var(--ww-color-surface); }
+.ww-waterline--night .ww-waterline__art { height: 100%; width: 65%; }
+.ww-waterline--night.ww-waterline--square .ww-waterline__art { height: 83%; width: 94%; }
+.ww-waterline--square[data-cover="night"] .ww-waterline__imprint { width: 62%; }
+.ww-waterline--square[data-cover="night"] .ww-waterline__imprint h1 { font-size: 8.45cqw; text-wrap: initial; }
+.ww-waterline--square[data-cover="night"] .ww-waterline__imprint .ww-lede { max-width: 63%; }
+.ww-waterline[data-cover="home"] .ww-waterline__imprint h1 { text-wrap: initial; }
+.ww-waterline--square[data-cover="home"] .ww-waterline__imprint h1 { width: 86%; }
+.ww-waterline[data-cover="project"] .ww-waterline__art {
+  width: 56%; height: 92%; background: var(--ww-color-pearl);
+}
+.ww-waterline[data-cover="project"] .ww-waterline__art .ww-waterline__current {
+  height: 31%; top: auto; bottom: 0;
+}
+.ww-waterline__object {
+  position: absolute;
+  width: 88%; height: auto; top: 5%; right: 7%;
+  mix-blend-mode: multiply;
+  filter: contrast(1.14);
+}
+.ww-waterline--square[data-cover="project"] .ww-waterline__art { width: 82%; height: 56%; }
+.ww-waterline--square[data-cover="project"] .ww-waterline__object { width: 81%; right: 10%; }
+.ww-waterline[data-cover="note"] .ww-waterline__art { width: 54%; height: auto; }
+.ww-waterline--square[data-cover="note"] .ww-waterline__art { width: 83%; right: 0; height: auto; }
+.ww-waterline[data-cover="note"] .ww-table { margin-bottom: -1px; }
+.ww-waterline--share[data-cover="night"] .ww-waterline__art { width: 58%; }
+.ww-waterline--share[data-cover="night"] h1 { text-wrap: initial; }
+.ww-waterline--share[data-cover="night"] .ww-lede { max-width: 96%; }
+
+/* The full signature stays still behind the moving water. */
+.ww-waterline__slate { display: grid; min-height: 100svh; place-items: center; background: var(--ww-color-abyss); }
+.ww-waterline__film {
+  display: block; position: relative; isolation: isolate; overflow: hidden;
+  border: 0; background: var(--ww-color-abyss); padding: 0;
+  width: min(100vw,177.77778svh); aspect-ratio: 16/9;
+  cursor: pointer;
+}
+.ww-waterline__film:focus-visible { outline-color: var(--ww-color-biolum); outline-offset: -4px; }
+.ww-waterline__film .ww-logo {
+  position: absolute;
+  width: 32%;
+  inset: 50% auto auto 35%;
+  transform: translate(-50%,-50%);
+}
+.ww-waterline__curtain { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 32rem) {
+  .ww-waterline__film .ww-logo { left: 36%; }
+  .ww-waterline__curtain { width: 125%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ww-waterline__film { cursor: auto; }
+}
+
+/* ---- patterns/folio ---- */
+/* Folio is opt-in. Navigation, hero, stories and footer share one margin. */
+.ww-folio { --_folio-margin: max(var(--ww-space-5), 6vw, (100vw - 86rem) / 2); }
+.ww-folio [hidden] { display: none !important; }
+.ww-folio__wrap { margin-inline: var(--_folio-margin); }
+.ww-folio .ww-topbar { position: relative; border: 0; }
+.ww-folio .ww-topbar__inner { border-bottom: 1px solid var(--ww-color-bone); }
+.ww-folio .ww-topbar__nav { gap: clamp(1.6rem,3vw,3.5rem); }
+.ww-folio .ww-topbar__link {
+  display: flex; align-items: center; min-height: 44px;
+  color: var(--ww-color-abyss);
+  font-weight: var(--ww-font-weight-semibold);
+}
+.ww-folio .ww-topbar__actions { margin-left: clamp(1rem,2.3vw,3rem); }
+.ww-folio .ww-topbar__cta { font-weight: var(--ww-font-weight-semibold); gap: var(--ww-space-3); }
+.ww-folio .ww-topbar__menu { font-size: var(--ww-font-size-ui); font-weight: var(--ww-font-weight-semibold); padding: 0; }
+html:has(body.ww-folio .ww-topbar .ww-logo--stacked) { scroll-padding-top: 0; }
+.ww-folio__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(var(--ww-space-6), 6vw, var(--ww-space-10));
+}
+.ww-folio__heading {
+  font-size: clamp(2.5rem,4.25vw,4.8rem);
+  font-weight: var(--ww-font-weight-display);
+  letter-spacing: var(--ww-letter-spacing-display);
+  line-height: 1.04;
+}
+.ww-folio__heading:lang(zh) { font-size: var(--ww-font-size-h1); line-height: 1.25; }
+.ww-kicker + .ww-folio__heading { margin-top: var(--ww-space-4); }
+.ww-folio__heading + .ww-rule { margin: var(--ww-space-6) 0; }
+.ww-folio__prose { max-width: 39rem; font-size: clamp(1.0625rem,1.4vw,1.25rem); line-height: 1.65; }
+.ww-folio__prose p { margin: 0 0 1.2em; }
+.ww-folio__standfirst { color: var(--ww-color-tidal); font-size: 1.2em; line-height: 1.45; text-wrap: pretty; }
+.ww-folio__band { padding-block: clamp(var(--ww-space-8),6vw,6.5rem); border-top: 1px solid var(--ww-color-bone); }
+.ww-folio__bar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--ww-space-4); }
+@media (max-width: 48rem) {
+  .ww-folio__spread { grid-template-columns: minmax(0,1fr); }
+  .ww-folio .ww-topbar__inner { gap: var(--ww-space-2); }
+  .ww-folio .ww-topbar__actions { margin-left: 0; }
+}
+
+/* An index and one full-size plate. No timed carousel. */
+.ww-folio__collection { padding-block: clamp(2.25rem,4vw,4.5rem) clamp(3rem,5vw,5rem); }
+.ww-folio__browse { display: flex; align-items: center; gap: var(--ww-space-2); }
+.ww-folio__browse .ww-index { margin: 0 var(--ww-space-4) 0 0; }
+.ww-folio__browse .ww-btn { border-color: var(--ww-color-tidal); }
+.ww-folio__browse .ww-btn:hover { background: var(--ww-color-abyss); color: var(--ww-color-pearl); }
+.ww-folio__picks {
+  display: flex;
+  margin-top: var(--ww-space-6);
+  column-gap: clamp(var(--ww-space-4),4vw,5rem);
+  border-bottom: 1px solid var(--ww-color-bone);
+}
+.ww-folio__picks button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ww-color-tidal);
+  font: var(--ww-font-weight-semibold) var(--ww-font-size-ui)/1.4 var(--ww-font-family-ui);
+  gap: var(--ww-space-3);
+  background: none;
+  border: 0;
+  padding: 0 0 var(--ww-space-2);
+  border-bottom: 3px solid transparent;
+  min-height: var(--ww-space-8);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.ww-folio__picks span { font: var(--ww-font-size-sm) var(--ww-font-family-mono); }
+.ww-folio__picks button[aria-pressed="true"] { color: var(--ww-color-abyss); border-bottom-color: currentColor; }
+.ww-folio__picks button:hover { color: var(--ww-color-abyss); }
+.ww-folio__binder { display: grid; grid-template-columns: minmax(0,1fr); }
+.ww-folio__sheet {
+  display: grid;
+  grid-template-columns: minmax(0,1.27fr) minmax(0,1fr);
+  gap: clamp(var(--ww-space-6),5.5vw,6.5rem);
+  align-items: center;
+  padding-top: var(--ww-space-7);
+}
+.ww-folio__binder[data-bound] > .ww-folio__sheet { grid-area: 1/1; }
+.ww-folio__binder [aria-hidden="true"].ww-folio__sheet { opacity: 0; pointer-events: none; }
+.ww-folio__abstract { max-width: 31rem; }
+.ww-folio__abstract h3 {
+  font-weight: var(--ww-font-weight-display);
+  font-size: clamp(2.15rem,4.05vw,4.3rem);
+  letter-spacing: var(--ww-letter-spacing-display);
+  margin-top: var(--ww-space-3);
+  line-height: 1.05;
+}
+.ww-folio__premise {
+  font-size: clamp(1.25rem,1.7vw,1.8rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+  margin: var(--ww-space-5) 0 var(--ww-space-4);
+}
+.ww-folio__synopsis {
+  font: var(--ww-font-size-ui)/1.65 var(--ww-font-family-ui);
+  color: var(--ww-color-tidal);
+  margin: var(--ww-space-4) 0 var(--ww-space-6);
+  text-wrap: pretty;
+}
+.ww-folio__link, .ww-folio__back {
+  display: inline-flex;
+  gap: var(--ww-space-3);
+  align-items: center;
+  color: var(--ww-color-abyss);
+  min-height: 44px;
+  border-bottom: 1px solid currentColor;
+  font: var(--ww-font-weight-semibold) var(--ww-font-size-ui)/1.45 var(--ww-font-family-ui);
+  text-decoration: none;
+}
+.ww-folio__back { border: 0; color: var(--ww-color-tidal); }
+.ww-folio__back:hover { text-decoration: underline; }
+.ww-folio__link:hover { color: var(--ww-color-tidal); }
+.ww-folio__link .ww-icon { width: 1.55em; height: 1.55em; stroke-width: 1.3; }
+.ww-folio__plate { margin: 0; }
+.ww-folio__print {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background-color: var(--ww-color-pearl);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ww-folio__print img {
+  position: absolute;
+  width: 78%;
+  height: auto;
+  left: 14%;
+  top: 11%;
+  display: block;
+  filter: contrast(1.14);
+  mix-blend-mode: multiply;
+}
+.ww-folio__leaders { position: absolute; inset: 0; }
+.ww-folio__leaders .ww-annot__line, .ww-folio__leaders .ww-annot__dot { display: inline; }
+.ww-folio__halo {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: var(--ww-color-pearl);
+  stroke-width: 3;
+}
+.ww-folio__leaders text {
+  fill: var(--ww-color-abyss);
+  stroke: var(--ww-color-pearl);
+  stroke-width: 8;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font: 30px var(--ww-font-family-mono);
+}
+.ww-folio__plate .ww-figure__caption { justify-content: center; text-align: left; }
+.ww-folio__plate .ww-figure__no { color: var(--ww-color-tidal); }
+@container (max-width: 32rem) {
+  .ww-folio__leaders text { font-size: 40px; }
+  .ww-folio__leaders .ww-annot__dot { r: 14px; }
+}
+@container (max-width: 24rem) {
+  .ww-folio__leaders text { font-size: 55px; }
+}
+@container (max-width: 18rem) {
+  .ww-folio__leaders text { font-size: 58px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ww-folio__plate[data-reveal] .ww-folio__print img {
+    animation: ww-ink-in var(--ww-motion-duration-reveal) var(--ww-motion-ease) both;
+  }
+  .ww-folio__plate[data-reveal] .ww-annot__dot { animation: ww-ink-in .25s .36s both; }
+  .ww-folio__plate[data-reveal] .ww-folio__leaders path {
+    stroke-dasharray: 1;
+    animation: ww-trace .68s var(--ww-motion-ease) .44s both;
+  }
+  .ww-folio__plate[data-reveal] .ww-folio__leaders text { animation: ww-ink-in .36s .94s both; }
+}
+@keyframes ww-ink-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ww-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 48rem) {
+  .ww-folio__collection .ww-folio__heading { font-size: clamp(2rem,7vw,2.75rem); }
+  .ww-folio__collection .ww-folio__bar { gap: var(--ww-space-2); }
+  .ww-folio__browse { gap: var(--ww-space-1); }
+  .ww-folio__browse .ww-index { margin-right: var(--ww-space-1); gap: var(--ww-space-2); }
+  .ww-folio__browse .ww-index__count { font-size: var(--ww-font-size-sm); }
+  .ww-folio__picks { margin-top: var(--ww-space-4); justify-content: space-between; flex-wrap: wrap; }
+  .ww-folio__picks span { display: none; }
+  .ww-folio__picks button { font-size: var(--ww-font-size-sm); padding-bottom: 0; }
+  .ww-folio__sheet { grid-template-columns: minmax(0,1fr); align-items: start; align-content: start; gap: var(--ww-space-6); padding-top: var(--ww-space-4); }
+  .ww-folio__abstract { margin-inline: auto; width: 100%; }
+  .ww-folio__abstract .ww-kicker { display: none; }
+  .ww-folio__abstract h3 { margin: 0; font-size: 2.3rem; }
+  .ww-folio__premise { font-size: 1.16rem; margin-top: var(--ww-space-3); }
+  .ww-folio__synopsis { margin: var(--ww-space-3) 0; }
+  .ww-folio__plate { max-width: 32rem; width: 100%; margin-inline: auto; gap: var(--ww-space-2); }
+  .ww-folio__plate .ww-figure__caption { font-size: var(--ww-font-size-sm); }
+}
+@media (max-width: 26rem) {
+  .ww-folio__browse .ww-layers { display: none; }
+  .ww-folio__browse .ww-index__count { font-size: var(--ww-font-size-kicker); }
+  .ww-folio__collection .ww-folio__heading { font-size: 7.5vw; }
+}
+@media (max-width: 22rem) {
+  .ww-folio__collection .ww-folio__heading { font-size: 1.85rem; }
+  .ww-folio__browse { width: 100%; }
+  .ww-folio__browse .ww-index { margin-right: auto; }
+  .ww-folio__browse .ww-layers { display: inline-flex; }
+}
+
+/* Case reading view, service directory and coda. */
+.ww-folio__storytop { padding: var(--ww-space-6) 0 var(--ww-space-9); }
+.ww-folio__storytop .ww-folio__bar { margin-bottom: var(--ww-space-8); }
+.ww-folio__storytop .ww-folio__spread { align-items: center; }
+.ww-folio__storytop .ww-folio__heading { font-size: clamp(2.7rem, 5vw, 5.5rem); }
+.ww-folio__storytop .ww-folio__standfirst { margin-bottom: 0; }
+.ww-folio__prose h2 { margin: 1.4em 0 .55em; line-height: 1.1; letter-spacing: var(--ww-letter-spacing-display); font-size: clamp(2rem,3vw,2.8rem); }
+.ww-folio__prose > :first-child { margin-top: 0; }
+.ww-folio__scope ul { list-style: none; margin: var(--ww-space-6) 0 0; padding: 0; border-bottom: 1px solid var(--ww-color-bone); }
+.ww-folio__scope li { padding-block: var(--ww-space-3); border-top: 1px solid var(--ww-color-bone); }
+.ww-folio__question { border-left: 2px solid var(--ww-color-tidal); padding-left: var(--ww-space-5); margin: var(--ww-space-8) 0; }
+.ww-folio__question p:last-child { font-size: 1.18em; color: var(--ww-color-tidal); line-height: 1.42; }
+.ww-folio__source { font: var(--ww-font-size-sm)/1.6 var(--ww-font-family-ui); color: var(--ww-color-slate); }
+.ww-folio__source a { color: var(--ww-color-tidal); }
+.ww-folio__end { border-top: 1px solid var(--ww-color-bone); padding-block: var(--ww-space-7); }
+.ww-folio__services { background: var(--ww-color-mist); }
+.ww-folio__subjects { border-bottom: 1px solid var(--ww-color-bone); }
+.ww-folio__subjects details { border-top: 1px solid var(--ww-color-bone); }
+.ww-folio__subjects summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ww-space-2);
+  padding-block: var(--ww-space-5);
+  color: var(--ww-color-abyss);
+  font: var(--ww-font-weight-heading) clamp(1.5rem,2.5vw,2.45rem)/1.2 var(--ww-font-family-display);
+  letter-spacing: var(--ww-letter-spacing-heading);
+  cursor: pointer;
+  list-style: none;
+}
+.ww-folio__subjects summary::-webkit-details-marker { display: none; }
+.ww-folio__subjects summary:hover { color: var(--ww-color-tidal); }
+.ww-folio__subjects details .ww-icon { width: 1.375rem; height: 1.375rem; }
+.ww-folio__subjects summary .ww-icon {
+  margin-left: auto;
+  stroke-width: 1.4;
+  transition: transform var(--ww-motion-duration-base) var(--ww-motion-ease);
+}
+.ww-folio__subjects details[open] summary .ww-icon { transform: rotate(45deg); }
+.ww-folio__subjects details > p { margin: 0 var(--ww-space-6) var(--ww-space-3) 4.2rem; }
+.ww-folio__subjects .ww-folio__link { margin-left: 4.2rem; margin-bottom: var(--ww-space-6); }
+.ww-folio__contact { background: var(--ww-color-abyss); color: var(--ww-color-pearl); }
+.ww-folio__contact .ww-folio__heading { color: inherit; font-size: clamp(2.9rem,6vw,6.25rem); }
+.ww-folio__contact .ww-kicker { color: var(--ww-color-surface); }
+.ww-folio__contact .ww-folio__bar { padding-block: var(--ww-space-8); border-top: 1px solid var(--ww-color-tidal); }
+.ww-folio__contact .ww-folio__spread {
+  padding-block: clamp(3rem,7vw,7.5rem);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.ww-folio__invite { max-width: 29rem; align-self: end; }
+.ww-folio__invite p { color: var(--ww-color-pearl); font: 1.25rem/1.55 var(--ww-font-family-body); margin: 0 0 var(--ww-space-6); }
+.ww-folio__email { color: inherit; display: inline-flex; align-items: center; gap: var(--ww-space-3); text-decoration-thickness: 1px; font-size: clamp(1.18rem,1.6vw,1.65rem); }
+.ww-folio__invite .ww-btn { color: var(--ww-color-pearl); font-size: var(--ww-font-size-sm); gap: var(--ww-space-2); }
+.ww-folio__invite .ww-btn:hover { background: var(--ww-color-abyss-raised); }
+.ww-folio__fine { font: var(--ww-font-size-sm)/1.6 var(--ww-font-family-ui); margin: 0; color: var(--ww-color-surface); }
+.ww-folio__contact .ww-folio__back { color: var(--ww-color-pearl); }
+.ww-folio__contact :focus-visible { outline-color: var(--ww-color-biolum); }
+.ww-folio__contact .ww-logo { display: block; }
+@media (max-width: 48rem) {
+  .ww-folio__storytop { padding: var(--ww-space-4) 0 var(--ww-space-7); }
+  .ww-folio__storytop .ww-folio__bar { gap: var(--ww-space-2); margin-bottom: var(--ww-space-6); }
+  .ww-folio__storytop .ww-kicker { font-size: var(--ww-font-size-kicker); }
+  .ww-folio__back, .ww-folio__end .ww-folio__link { font-size: var(--ww-font-size-sm); gap: var(--ww-space-2); }
+  .ww-folio__scope ul { display: flex; flex-wrap: wrap; border: none; margin-top: var(--ww-space-3); gap: var(--ww-space-2) var(--ww-space-4); }
+  .ww-folio__scope li { font: var(--ww-font-size-sm)/1.4 var(--ww-font-family-ui); border: none; padding: 0; }
+  .ww-folio__subjects details > p, .ww-folio__subjects .ww-folio__link { margin-inline: 0; }
+  .ww-folio__services .ww-folio__standfirst { margin-bottom: 0; }
+  .ww-folio__contact .ww-folio__spread { grid-template-columns: minmax(0,1fr); }
+  .ww-folio__contact .ww-folio__bar { padding-block: var(--ww-space-7); gap: var(--ww-space-6); }
+  .ww-folio__invite p { font-size: 1.1rem; }
+  .ww-folio__invite .ww-btn { padding-inline: 0; }
+  .ww-folio__fine { order: 3; width: 100%; }
+}
+
+.ww-folio__story { overflow-wrap: anywhere; }
+.ww-folio__diagram { margin: 0; min-width: 0; }
+.ww-folio__media { display: block; width: 100%; height: auto; }
+.ww-folio__subjects .ww-kicker__no { white-space: nowrap; }
+.ww-folio .ww-drawer__head { min-height: 110px; padding: var(--ww-space-5); }
+.ww-folio .ww-drawer__nav a { font-size: 1.65rem; }
+.ww-folio .ww-drawer__foot .ww-link { color: var(--ww-color-tidal); }
+
+/* Field note. The alternate view is requested by the reader. */
+.ww-folio__reader section { scroll-margin-top: var(--ww-space-7); }
+.ww-folio__reader section:first-child h2 { margin-top: 0; }
+.ww-folio__toc { align-self: start; display: grid; position: sticky; top: var(--ww-space-7); max-width: 19rem; }
+.ww-folio__toc .ww-kicker { margin-bottom: var(--ww-space-5); }
+.ww-folio__toc a {
+  color: var(--ww-color-tidal);
+  padding: var(--ww-space-4) 0;
+  border-block-start: 1px solid var(--ww-color-bone);
+  font: var(--ww-font-size-ui)/1.4 var(--ww-font-family-ui);
+  text-decoration: none;
+}
+.ww-folio__toc a:hover, .ww-folio__toc a[aria-current] { color: var(--ww-color-abyss); text-decoration: underline; }
+.ww-folio__quotation {
+  font: var(--ww-font-style-emphasis) var(--ww-font-weight-medium) clamp(1.7rem,2.4vw,2.5rem)/1.15 var(--ww-font-family-display);
+  letter-spacing: var(--ww-letter-spacing-heading);
+  color: var(--ww-color-tidal);
+  padding-block: var(--ww-space-3);
+}
+.ww-folio__prose .ww-folio__diagram { margin-block: var(--ww-space-7); }
+.ww-folio__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ww-space-2);
+}
+.ww-folio__switch button { white-space: normal; padding-inline: var(--ww-space-2); font-size: var(--ww-font-size-sm); }
+.ww-folio__switch [aria-pressed="true"] { background: var(--ww-color-abyss); color: var(--ww-color-pearl); }
+.ww-table { display: block; width: 100%; height: auto; background: var(--ww-color-abyss); fill: none; }
+.ww-table__arc, .ww-table__chair { fill: var(--ww-color-abyss-raised); }
+.ww-table__wave { fill: var(--ww-color-tidal); }
+.ww-table__line { stroke: var(--ww-color-surface); stroke-width: 1.6; }
+.ww-table__settings { stroke-width: 2.4; stroke: var(--ww-color-surface); stroke-linejoin: round; }
+.ww-table__wood { fill: var(--ww-color-surface); }
+.ww-table__edge { fill: var(--ww-color-pearl); stroke: var(--ww-color-bone); }
+.ww-table__grain { stroke: var(--ww-color-bone); stroke-width: 1.5; }
+.ww-table__rim { fill: var(--ww-color-mist); stroke: var(--ww-color-tidal); }
+.ww-table__dish, .ww-table__glass { fill: var(--ww-color-pearl); stroke: var(--ww-color-bone); }
+.ww-table__steel { stroke: var(--ww-color-tidal); stroke-linecap: round; stroke-width: 3; }
+.ww-table__route, .ww-table__trace { stroke: var(--ww-color-biolum); stroke-width: 5; stroke-linecap: round; }
+.ww-table__trace { stroke: var(--ww-color-pearl); stroke-width: 2; }
+.ww-table__trace circle { fill: var(--ww-color-biolum); }
+.ww-table[data-state="seats"] .ww-table__route,
+.ww-table[data-state="room"] .ww-table__trace,
+.ww-table[data-state="room"] .ww-table__move { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-example] .ww-table[data-state="room"] .ww-table__route path:first-child {
+    stroke-dasharray: 1;
+    animation: ww-trace var(--ww-motion-duration-rise) var(--ww-motion-ease) both;
+  }
+  [data-example] .ww-table[data-state="room"] .ww-table__route path + path {
+    animation: ww-ink-in var(--ww-motion-duration-base) .5s both;
+  }
+}
+@media (max-width: 48rem) {
+  .ww-folio__toc { position: static; max-width: none; }
+  .ww-folio__toc a { padding-block: var(--ww-space-3); }
+  .ww-folio__quotation { font-size: 1.78rem; }
+  .ww-folio__diagram .ww-figure__caption { gap: var(--ww-space-2); }
+}
+@media (scripting: none) {
+  .ww-folio .ww-topbar__inner { flex-wrap: wrap; }
+  .ww-folio .ww-topbar .ww-topbar__nav { display: flex; flex-wrap: wrap; gap: var(--ww-space-4); }
+  .ww-folio .ww-topbar .ww-topbar__menu, .ww-folio__storytop [data-portrait]:empty { display: none; }
+  .ww-folio .ww-topbar .ww-topbar__cta { display: inline-flex; }
+}
+
+/* Optional side-by-side proofs. A full-size specimen opens inside a dialog. */
+.ww-folio__viewer {
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none;
+  inset: 0; padding: 0; border: 0; margin: 0;
+  background: var(--ww-color-pearl); color: var(--ww-color-abyss);
+}
+.ww-folio__viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+.ww-folio__viewer .ww-folio__bar { padding: var(--ww-space-2) var(--ww-space-4); border-bottom: 1px solid var(--ww-color-bone); }
+.ww-folio__viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ww-folio__viewer::backdrop { background: var(--ww-color-pearl); }
+html:has(.ww-folio__viewer[open]) { overflow: hidden; }
+.ww-folio__review [hidden] { display: none !important; }
+.ww-folio__review .ww-topbar__inner { justify-content: space-between; gap: var(--ww-space-2); padding-block: var(--ww-space-2); }
+.ww-folio__review .ww-topbar__inner .ww-btn { padding-inline: var(--ww-space-2); font-size: var(--ww-font-size-sm); }
+.ww-folio__review .ww-topbar__inner .ww-cluster { gap: var(--ww-space-1); }
+.ww-folio__review .ww-topbar__inner .ww-field__hint { font-size: var(--ww-font-size-sm); }
+.ww-folio__review .ww-check { display: flex; align-items: start; min-height: 44px; padding-block: var(--ww-space-2); }
+.ww-folio__review .ww-check + .ww-check { border-top: 1px solid var(--ww-color-border-decorative-soft); }
+.ww-folio__review .ww-check .ww-field__hint { display: block; }
+.ww-folio__review .ww-stack > p { margin-block: 0; }
+.ww-folio__review .ww-stack .ww-fieldset { gap: var(--ww-space-2); }
+.ww-folio__review [data-question] > .ww-split { row-gap: var(--ww-space-4); }
+.ww-folio__review #notice:empty { display: none; }
+.ww-folio__review .ww-check:has(input:checked) { color: var(--ww-color-tidal); }
+.ww-folio__review .ww-check input { margin-top: .15em; }
+.ww-folio__review .ww-check strong { display: block; line-height: 1.5; }
+.ww-folio__review .ww-textarea { font-size: 1rem; }
+.ww-folio__review .ww-topbar { background: var(--ww-color-pearl); }
+.ww-folio__review .ww-topbar .ww-btn { min-width: 44px; }
+.ww-folio__review .ww-topbar .ww-field__label { white-space: nowrap; }
+.ww-folio__review .ww-stack--sm .ww-fieldset { min-width: 0; }
+.ww-folio__review main { padding-block: var(--ww-space-6) var(--ww-space-9); }
+.ww-folio__review h1 { font-size: clamp(1.6rem,3vw,2.6rem); }
+.ww-folio__review h2 { font-size: clamp(1.375rem,2.1vw,2rem); }
+.ww-folio__review summary { min-height: 44px; cursor: pointer; }
+.ww-folio__review .ww-figure__media { border-color: var(--ww-color-bone); }
+.ww-folio__review .ww-stack:has(> [data-q-meter]) { gap: var(--ww-space-1); }
+.ww-folio__review .ww-folio__preview { display: block; padding: 0; border: 1px solid var(--ww-color-bone); background: var(--ww-color-pearl); width: 100%; cursor: pointer; }
+.ww-folio__preview img { display: block; width: 100%; height: auto; }
+.ww-folio__swatches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--ww-space-2); }
+.ww-folio__review .ww-btn { min-height: 44px; white-space: normal; }
+.ww-folio__review [data-jump] { justify-content: flex-start; text-align: start; gap: var(--ww-space-4); }
+.ww-folio__review .ww-figure__caption { justify-content: space-between; align-items: center; }
+.ww-folio__review .ww-figure__caption .ww-btn { min-height: 40px; }
+.ww-folio__review .ww-topbar .ww-field__label { line-height: 1.25; }
+.ww-folio__review .ww-folio__viewer .ww-folio__bar { gap: var(--ww-space-2); }
+@media (max-width: 25rem) {
+  .ww-folio__review .ww-topbar__inner .ww-btn { padding-inline: var(--ww-space-1); }
+  .ww-folio__review .ww-topbar__inner .ww-field__label { font-size: var(--ww-font-size-sm); }
+  .ww-folio__review .ww-folio__viewer .ww-btn { padding-inline: var(--ww-space-3); font-size: var(--ww-font-size-sm); }
+}
+
 /* ---- patterns/section-opener ---- */
 /* Section opener: numbered kicker, heading, rule, lede. */
 .ww-opener { display: grid; gap: var(--ww-space-3); max-width: 46rem; margin-bottom: var(--ww-space-7); }
@@ -1808,7 +2413,7 @@ html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var
 </head>
 <body>
 <div class="g-page">
-  <nav class="g-nav" aria-label="元件目錄"><p class="g-nav-k">元件</p><ul><li><a href="#components-layout">版面</a></li><li><a href="#components-type">文字樣式</a></li><li><a href="#components-logo">標誌</a></li><li><a href="#components-kicker">區塊標籤</a></li><li><a href="#components-rule-accent">標題短線</a></li><li><a href="#components-motion">動態</a></li><li><a href="#components-layers">耳塞年層</a></li><li><a href="#components-button">按鈕與連結</a></li><li><a href="#components-card">卡片</a></li><li><a href="#components-chip">標籤</a></li><li><a href="#components-status-badge">狀態標記</a></li><li><a href="#components-pull-quote">引言</a></li><li><a href="#components-callout">提示框</a></li><li><a href="#components-tldr">重點摘要</a></li><li><a href="#components-stat">數據</a></li><li><a href="#components-table">表格</a></li><li><a href="#components-code">程式碼</a></li><li><a href="#components-figure">圖與引線標註</a></li><li><a href="#components-prose">文章排版</a></li><li><a href="#components-toc">目錄</a></li><li><a href="#components-article-list">文章列表</a></li><li><a href="#components-filter">標籤篩選</a></li><li><a href="#components-form">表單</a></li><li><a href="#components-loading">載入中</a></li><li><a href="#components-empty">空狀態</a></li><li><a href="#components-error">錯誤</a></li><li><a href="#components-toast">通知</a></li><li><a href="#components-topbar">頂部導覽</a></li><li><a href="#components-drawer">行動版選單</a></li><li><a href="#components-footer">頁尾</a></li></ul><p class="g-nav-k">頁面模式</p><ul><li><a href="#patterns-hero">主視覺</a></li><li><a href="#patterns-section-opener">區塊開頭</a></li><li><a href="#patterns-services">服務卡片區</a></li><li><a href="#patterns-steps">流程步驟</a></li><li><a href="#patterns-case-list">案例列表</a></li><li><a href="#patterns-team">團隊</a></li><li><a href="#patterns-cta">行動呼籲</a></li><li><a href="#patterns-contact">聯絡</a></li></ul></nav>
+  <nav class="g-nav" aria-label="元件目錄"><p class="g-nav-k">元件</p><ul><li><a href="#components-layout">版面</a></li><li><a href="#components-type">文字樣式</a></li><li><a href="#components-logo">標誌</a></li><li><a href="#components-kicker">區塊標籤</a></li><li><a href="#components-rule-accent">標題短線</a></li><li><a href="#components-motion">動態</a></li><li><a href="#components-layers">耳塞年層</a></li><li><a href="#components-button">按鈕與連結</a></li><li><a href="#components-card">卡片</a></li><li><a href="#components-chip">標籤</a></li><li><a href="#components-status-badge">狀態標記</a></li><li><a href="#components-pull-quote">引言</a></li><li><a href="#components-callout">提示框</a></li><li><a href="#components-tldr">重點摘要</a></li><li><a href="#components-stat">數據</a></li><li><a href="#components-table">表格</a></li><li><a href="#components-code">程式碼</a></li><li><a href="#components-figure">圖與引線標註</a></li><li><a href="#components-prose">文章排版</a></li><li><a href="#components-toc">目錄</a></li><li><a href="#components-article-list">文章列表</a></li><li><a href="#components-filter">標籤篩選</a></li><li><a href="#components-form">表單</a></li><li><a href="#components-loading">載入中</a></li><li><a href="#components-empty">空狀態</a></li><li><a href="#components-error">錯誤</a></li><li><a href="#components-toast">通知</a></li><li><a href="#components-topbar">頂部導覽</a></li><li><a href="#components-drawer">行動版選單</a></li><li><a href="#components-footer">頁尾</a></li></ul><p class="g-nav-k">頁面模式</p><ul><li><a href="#patterns-hero">主視覺</a></li><li><a href="#patterns-waterline">水面留白</a></li><li><a href="#patterns-folio">案例圖版</a></li><li><a href="#patterns-section-opener">區塊開頭</a></li><li><a href="#patterns-services">服務卡片區</a></li><li><a href="#patterns-steps">流程步驟</a></li><li><a href="#patterns-case-list">案例列表</a></li><li><a href="#patterns-team">團隊</a></li><li><a href="#patterns-cta">行動呼籲</a></li><li><a href="#patterns-contact">聯絡</a></li></ul></nav>
   <main class="g-main">
     <header class="g-intro">
       <p class="ww-kicker">Walking Whale Design System</p>
@@ -2879,6 +3484,90 @@ html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var
     <figcaption class="ww-plate__caption"><span>Fig. 01</span><span><i>Pakicetus</i>, the walking ancestor of whales</span></figcaption>
   </figure>
 </section>
+</section>
+</div>
+</section>
+<section class="g-item" id="patterns-waterline">
+<header class="g-head"><h2>水面留白<span lang="en">Waterline</span></h2><code>patterns/waterline</code><p class="g-use">以水面開展圖像的首頁、分享圖與影片署名</p></header>
+<div class="g-body">
+<section class="ww-stack" lang="zh-Hant">
+<p class="ww-lang-label">zh-Hant</p>
+<section class="ww-waterline">
+  <div class="ww-waterline__body">
+    <p class="ww-kicker">系統開發</p>
+    <h2 class="ww-waterline__title">先與人<span class="ww-em">同行</span>，<br>再著手系統</h2>
+    <hr class="ww-rule">
+    <p class="ww-waterline__intro">一起看一次工作的現場，再決定從哪裡開始。</p>
+  </div>
+  <div class="ww-waterline__art">
+    <svg class="ww-waterline__current" viewBox="0 0 1200 940" aria-hidden="true">
+      <path class="ww-waterline__surface" d="M-40 947C510 820 158 -375 1240 -330V980H-40Z"/>
+      <path class="ww-waterline__tidal" d="M-40 947C545 825 242 -290 1240 -222V980H-40Z"/>
+      <path class="ww-waterline__deep" d="M-40 947C625 803 389 -217 1240 -179V980H-40Z"/>
+      <path class="ww-waterline__paper" d="M-40 947C710 880 580 -40 1240 -20V980H-40Z"/>
+      <path class="ww-waterline__abyss" d="M-40 947C735 928 721 64 1240 88V980H-40Z"/>
+      <path class="ww-waterline__signal" d="M-40 947C742 945 757 140 1240 175V980H-40Z"/>
+      <path class="ww-waterline__deep" d="M-40 947C775 965 775 175 1240 215V980H-40Z"/>
+      <path class="ww-waterline__signal ww-waterline__hair" d="M-40 947C634 794 350 -254 1240 -122"/>
+    </svg>
+  </div>
+</section>
+</section>
+<section class="ww-stack" lang="en">
+<p class="ww-lang-label">en</p>
+<section class="ww-waterline">
+  <div class="ww-waterline__body">
+    <p class="ww-kicker">Custom software and AI</p>
+    <h2 class="ww-waterline__title">We work with <em class="ww-em">people</em> before we work on systems</h2>
+    <hr class="ww-rule">
+    <p class="ww-waterline__intro">Show us one part of your day. We’ll sit with your team and work out what to build together.</p>
+  </div>
+  <div class="ww-waterline__art">
+    <svg class="ww-waterline__current" viewBox="0 0 1200 940" aria-hidden="true">
+      <path class="ww-waterline__surface" d="M-40 947C510 820 158 -375 1240 -330V980H-40Z"/>
+      <path class="ww-waterline__tidal" d="M-40 947C545 825 242 -290 1240 -222V980H-40Z"/>
+      <path class="ww-waterline__deep" d="M-40 947C625 803 389 -217 1240 -179V980H-40Z"/>
+      <path class="ww-waterline__paper" d="M-40 947C710 880 580 -40 1240 -20V980H-40Z"/>
+      <path class="ww-waterline__abyss" d="M-40 947C735 928 721 64 1240 88V980H-40Z"/>
+      <path class="ww-waterline__signal" d="M-40 947C742 945 757 140 1240 175V980H-40Z"/>
+      <path class="ww-waterline__deep" d="M-40 947C775 965 775 175 1240 215V980H-40Z"/>
+      <path class="ww-waterline__signal ww-waterline__hair" d="M-40 947C634 794 350 -254 1240 -122"/>
+    </svg>
+  </div>
+</section>
+</section>
+</div>
+</section>
+<section class="g-item" id="patterns-folio">
+<header class="g-head"><h2>案例圖版<span lang="en">Folio</span></h2><code>patterns/folio</code><p class="g-use">可翻閱的案例、服務索引、圖說與長文閱讀</p></header>
+<div class="g-body">
+<section class="ww-stack" lang="zh-Hant">
+<p class="ww-lang-label">zh-Hant</p>
+<article class="ww-folio__spread">
+  <div>
+    <p class="ww-kicker"><span class="ww-kicker__no">No. 01</span>實作筆記範例</p>
+    <h2 class="ww-folio__heading">預約裡的一行字</h2>
+    <hr class="ww-rule">
+  </div>
+  <div class="ww-folio__prose">
+    <p class="ww-folio__standfirst">客人訂了六個人的座位，又補了一句，其中一位坐輪椅。</p>
+    <p>從入口到餐桌得經過哪些地方？先和現場的人走一次這條路，再回頭看哪些事可以交給系統處理。</p>
+  </div>
+</article>
+</section>
+<section class="ww-stack" lang="en">
+<p class="ww-lang-label">en</p>
+<article class="ww-folio__spread">
+  <div>
+    <p class="ww-kicker"><span class="ww-kicker__no">No. 01</span>Sample field note</p>
+    <h2 class="ww-folio__heading">One line in a booking</h2>
+    <hr class="ww-rule">
+  </div>
+  <div class="ww-folio__prose">
+    <p class="ww-folio__standfirst">A party of six needs a table. One guest uses a wheelchair.</p>
+    <p>Can they get from the door to the table? Walk the route with someone who works there before deciding which parts of the booking to automate.</p>
+  </div>
+</article>
 </section>
 </div>
 </section>
