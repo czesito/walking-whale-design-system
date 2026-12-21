@@ -1,12 +1,14 @@
 {
+  "primary": "wordmark/walking-whale-wordmark-stacked",
   "spec": {
     "wordmark_text": "WALKING WHALE",
     "wordmark_zh_text": "走路鯨魚",
     "tracking_em": 0.0902,
     "stacked": {
-      "text_width_to_mark_width": 1.4,
-      "gap_to_cap_height": 1.1290322580645162,
-      "text_center_offset_to_mark_width": -0.007731958762886598
+      "source": "source/walking-whale-logo.svg",
+      "sha256": "851f5ca1e286cb5b5c1ed9c1f0af73ddac8357cfd0db6627e92e3ba9f3aef34f",
+      "decision": "DR-020",
+      "print_sample_width_mm": 76
     },
     "horizontal_en": {
       "cap_height_to_mark_height": 0.36,
@@ -19,15 +21,6 @@
     }
   },
   "files": {
-    "mark/walking-whale-mark": {
-      "viewBox": [
-        0,
-        0,
-        1086.09,
-        401.78
-      ],
-      "aspect": 2.7032
-    },
     "icon/walking-whale-icon": {
       "viewBox": [
         0,
@@ -36,16 +29,6 @@
         472.47
       ],
       "aspect": 1.3826
-    },
-    "wordmark/walking-whale-wordmark-stacked": {
-      "viewBox": [
-        0,
-        0,
-        1520.52,
-        622.83
-      ],
-      "aspect": 2.4413,
-      "cap_height_to_mark_height": 0.255
     },
     "wordmark/walking-whale-wordmark-horizontal-en": {
       "viewBox": [
@@ -64,6 +47,24 @@
         401.78
       ],
       "aspect": 5.5451
+    },
+    "wordmark/walking-whale-wordmark-stacked": {
+      "viewBox": [
+        -2.0,
+        14.0,
+        1524.52,
+        610.84
+      ],
+      "aspect": 2.4958
+    },
+    "mark/walking-whale-mark": {
+      "viewBox": [
+        0,
+        0,
+        1646,
+        486
+      ],
+      "aspect": 3.3868
     }
   }
 }

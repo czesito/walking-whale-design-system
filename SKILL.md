@@ -59,7 +59,7 @@ Artifact 無法連到 repo 的檔案：
 
 - 把 `dist/ww.css` 原封不動放進 `<style data-ww-system>`，一個字都不改。
 - 需要互動時，把 `dist/ww.js` 放進頁尾的 `<script>`。
-- Logo 用 currentColor 版本的 SVG 直接寫進頁面，加上 `class="ww-logo ww-logo--sm"`、`role="img"` 與 `aria-label`。顏色跟著文字色走，Abyss 底上自動變成 Pearl。
+- 各語言共用 Walking Whale 英文主標誌。用 `ww-logo ww-logo--stacked`，頁首與頁尾再加 `ww-logo--sm`。在 `<img>` 或連結裡使用固定色 SVG。直接內嵌 currentColor 版本時，確認繼承色，並加上 `role="img"` 和 `aria-label`。
 
 ### 組頁面的方式
 
@@ -92,7 +92,7 @@ node scripts/copy-lint.mjs page.html
 - 標題下方用 38×4 的 Bone 短線 `ww-rule`，它不是招牌元素（DR-014）。
 - 一個畫面最多一個 `ww-btn--primary`，第一個畫面的 primary 屬於 Hero，所以 topbar 的按鈕用 secondary。`ww-btn--signal` 一頁最多一次。
 - 引線標註用 L2 斜引線加托線，寫成一個 viewBox 寬 1200 的 SVG（DR-015）。
-- Logo 不重排、不拉伸、不改色、不加效果。淺色底用 `-abyss`，Abyss 底用 `-pearl`（foundations/logo.md）。
+- Logo 不重排、不拉伸、不加效果。淺色底用 `-abyss`，Abyss 底用 `-pearl`，黑白印刷用 `-black`。見 [Logo 規格](foundations/logo.md)。
 - 中文強調用字重加 Tidal 色，絕不用斜體（DR-007）。`<em>` 與 `ww-em` 會自動處理。
 
 ### 文字

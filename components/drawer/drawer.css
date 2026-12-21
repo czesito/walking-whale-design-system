@@ -27,6 +27,7 @@
   padding: var(--ww-space-3) var(--ww-space-3) var(--ww-space-3) var(--ww-space-5);
   border-bottom: 1px solid var(--ww-color-border-decorative);
 }
+.ww-drawer__head:has(.ww-logo--stacked) { padding-block: var(--ww-space-5); }
 .ww-drawer__nav { display: grid; align-content: start; padding: var(--ww-space-3) var(--ww-space-5); }
 .ww-drawer__nav a {
   display: flex;

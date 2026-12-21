@@ -173,7 +173,7 @@
   position: absolute;
   left: var(--_pad-x);
   right: var(--_pad-x);
-  bottom: 40px;
+  bottom: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -182,7 +182,7 @@
   pointer-events: none;
 }
 .ww-on-dark .ww-slide__chrome { color: var(--ww-color-text-on-dark); }
-.ww-slide__brand { display: block; height: 26px; width: auto; flex: none; }
+.ww-slide__brand { display: block; width: 160px; height: auto; flex: none; }
 .ww-slide__chrome .ww-index { font-size: var(--ww-font-size-sm); flex-wrap: nowrap; }
 .ww-slide__chrome .ww-index__count { font-size: var(--ww-font-size-sm); }
 .ww-slide__chrome .ww-index__label { font-size: var(--ww-font-size-sm); white-space: nowrap; }

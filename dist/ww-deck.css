@@ -470,13 +470,14 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 }
 
 /* ---- components/logo ---- */
-/* Logo files are used as <img>. Height drives the size; minimums follow foundations/logo.md. */
+/* DR-020: size the primary English lockup by width. Keep height utilities for older files. */
 .ww-logo { display: block; height: var(--_h, 32px); width: auto; max-width: 100%; flex: none; }
-.ww-logo--sm { --_h: 28px; }  /* horizontal minimum: mark 28px tall */
+.ww-logo--sm { --_h: 28px; }
 .ww-logo--md { --_h: 36px; }
 .ww-logo--lg { --_h: 56px; }
 .ww-logo--xl { --_h: 96px; }
-.ww-logo--stacked { height: auto; width: 220px; min-width: 160px; }  /* stacked minimum: 160px wide */
+.ww-logo--stacked { height: auto; width: 220px; min-width: 160px; }
+.ww-logo--stacked.ww-logo--sm { width: 160px; }
 
 /* ---- components/kicker ---- */
 /* .ww-kicker itself lives in css/type.css. This adds the B1 number (DR-013). */
@@ -1506,6 +1507,13 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   .ww-topbar .ww-topbar__menu { display: inline-flex; }
 }
 
+/* The approved lockup needs a taller header. Keep the old height for text-only bars. */
+html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var(--ww-space-5) + var(--ww-space-4)); }
+.ww-topbar__brand:has(.ww-logo--stacked) { padding-block: var(--ww-space-5); }
+@media (max-width: 860px) {
+  .ww-topbar__inner:has(.ww-logo--stacked) .ww-topbar__actions { flex-wrap: wrap-reverse; justify-content: flex-end; }
+}
+
 /* Language toggle: two links, the current one marked with aria-current. */
 .ww-lang {
   display: inline-flex;
@@ -1560,6 +1568,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   padding: var(--ww-space-3) var(--ww-space-3) var(--ww-space-3) var(--ww-space-5);
   border-bottom: 1px solid var(--ww-color-border-decorative);
 }
+.ww-drawer__head:has(.ww-logo--stacked) { padding-block: var(--ww-space-5); }
 .ww-drawer__nav { display: grid; align-content: start; padding: var(--ww-space-3) var(--ww-space-5); }
 .ww-drawer__nav a {
   display: flex;
@@ -1593,6 +1602,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 }
 .ww-footer__grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--ww-space-6); }
 .ww-footer__brand { display: grid; gap: var(--ww-space-3); align-content: start; }
+.ww-footer__brand:has(.ww-logo--stacked) { gap: var(--ww-space-5); }
 .ww-footer__line { margin: 0; font-family: var(--ww-font-family-body); font-size: var(--ww-font-size-ui); line-height: var(--ww-line-height-body); color: var(--ww-color-text-secondary); max-width: 22rem; }
 .ww-footer__title {
   margin: 0 0 var(--ww-space-3);
@@ -1936,7 +1946,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   position: absolute;
   left: var(--_pad-x);
   right: var(--_pad-x);
-  bottom: 40px;
+  bottom: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1945,7 +1955,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   pointer-events: none;
 }
 .ww-on-dark .ww-slide__chrome { color: var(--ww-color-text-on-dark); }
-.ww-slide__brand { display: block; height: 26px; width: auto; flex: none; }
+.ww-slide__brand { display: block; width: 160px; height: auto; flex: none; }
 .ww-slide__chrome .ww-index { font-size: var(--ww-font-size-sm); flex-wrap: nowrap; }
 .ww-slide__chrome .ww-index__count { font-size: var(--ww-font-size-sm); }
 .ww-slide__chrome .ww-index__label { font-size: var(--ww-font-size-sm); white-space: nowrap; }
@@ -2230,7 +2240,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 /* Cover: the wordmark, one display line, the rule, a lede, and who and when. */
 .ww-slide--cover { grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--ww-space-7); padding-bottom: 84px; }
 .ww-slide--cover > .ww-slide__head { align-content: end; gap: var(--ww-space-5); max-width: 1240px; }
-.ww-cover__brand { display: block; height: 40px; width: auto; color: var(--ww-color-text-primary); }
+.ww-cover__brand { display: block; width: 431px; height: auto; color: var(--ww-color-text-primary); }
 .ww-on-dark .ww-cover__brand { color: var(--ww-color-text-on-dark); }
 .ww-cover__meta {
   display: flex;
@@ -2589,7 +2599,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 .ww-end__contact dt { font-family: var(--ww-font-family-mono); font-size: var(--ww-font-size-sm); letter-spacing: 0; color: var(--ww-color-text-muted); }
 .ww-end__contact dd { margin: 0; }
 .ww-on-dark .ww-end__contact dt { color: var(--ww-color-text-on-dark-label); }
-.ww-end__brand { display: block; height: 44px; width: auto; color: var(--ww-color-text-primary); }
+.ww-end__brand { display: block; width: 300px; height: auto; color: var(--ww-color-text-primary); }
 .ww-on-dark .ww-end__brand { color: var(--ww-color-text-on-dark); }
 
 /* ---- slides/interact ---- */

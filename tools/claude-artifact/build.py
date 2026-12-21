@@ -2,11 +2,12 @@
 
     python3 tools/claude-artifact/build.py <out-dir>
 
-Writes <out-dir>/project/… in the layout the Design System artifact type expects. Logos must already be
-uploaded to the artifact; their asset ids are listed in BLOBS. Publish the folder with the Artifact tool
+Writes <out-dir>/project/… in the layout the Design System artifact type expects. Local logo previews use the
+current SVGs. Only registered uploads are listed in BLOBS. Publish the folder with the Artifact tool
 (root = <out-dir>, file_path = <out-dir>/project/design-system.json, files = every other path).
 """
-import json, os, re, datetime, shutil, sys
+import base64, json, os, re, datetime, shutil, sys
+from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.normpath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(sys.argv[1], "project")
@@ -16,16 +17,16 @@ VERSION = json.load(open(os.path.join(R, "package.json"), encoding="utf-8"))["ve
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
 
+# DR-020. Never resolve a new logo through an earlier upload with the same name.
+LOGOS = (
+    "wordmark/walking-whale-wordmark-stacked-abyss.svg",
+    "wordmark/walking-whale-wordmark-stacked-pearl.svg",
+    "wordmark/walking-whale-wordmark-stacked-black.svg",
+    "mark/walking-whale-mark-abyss.svg",
+    "mark/walking-whale-mark-pearl.svg",
+    "mark/walking-whale-mark-bone.svg",
+)
 BLOBS = {
- "wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg": ("ebf877238ce0915a09b0a306407e0c12", 73841),
- "wordmark/walking-whale-wordmark-horizontal-zh-pearl.svg": ("c2ae1024441ea5139564790e2fe4645a", 73841),
- "wordmark/walking-whale-wordmark-horizontal-en-abyss.svg": ("96cc3c532200eb3257a33a5c1295832b", 80034),
- "wordmark/walking-whale-wordmark-horizontal-en-pearl.svg": ("8a742f03563d0dbc9eba9c0388826d2f", 80034),
- "wordmark/walking-whale-wordmark-stacked-abyss.svg": ("1939542447b972bd1d1484d553ba517a", 80718),
- "wordmark/walking-whale-wordmark-stacked-pearl.svg": ("721ff644b9f8326a28fd9957d5376bc8", 80718),
- "mark/walking-whale-mark-abyss.svg": ("87f347dbd633ee03ee5750e2250c40b7", 64176),
- "mark/walking-whale-mark-pearl.svg": ("d332aad6fcec56d2131740987146b95a", 64176),
- "mark/walking-whale-mark-bone.svg": ("7c4a5bd9fe3f752b67844d39b33a4247", 64176),
  "icon/walking-whale-icon-abyss.svg": ("104d6aa0f0aa0119981ddd5f19301964", 26437),
  "icon/walking-whale-icon-pearl.svg": ("d64b8e8659edfb58d04289e687fc322e", 26437),
 }
@@ -138,9 +139,13 @@ HEIGHT = {"layout": 520, "type": 520, "logo": 360, "kicker": 220, "rule-accent":
 
 def blobify(html):
     def rep(m):
-        b = BLOBS.get(m.group(1))
-        if not b: raise SystemExit(f"no upload for {m.group(1)}")
-        return f"/_blob/{b[0]}"
+        rel = m.group(1)
+        if rel in LOGOS:
+            svg = (Path(R) / "assets" / rel).read_bytes()
+            return "data:image/svg+xml;base64," + base64.b64encode(svg).decode("ascii")
+        if rel not in BLOBS:
+            raise SystemExit(f"no upload for {rel}")
+        return f"/_blob/{BLOBS[rel][0]}"
     return re.sub(r"\.\./\.\./assets/([\w./-]+\.svg)", rep, html)
 
 def zh_part(html):
@@ -183,6 +188,8 @@ SECTIONS = [("01-brand.md", "content/brand.md"), ("02-services.md", "content/ser
 for dst, src in SECTIONS:
     md = open(f"{R}/{src}", encoding="utf-8").read()
     md = re.sub(r"^<!--.*?-->\s*", "", md, flags=re.S)
+    if src == "foundations/logo.md":
+        md = md.replace('"../assets/wordmark/', '"assets/Logos/')
     w(dst, relink(md, src))
 
 # Slides (DR-019): not in bundle.css. The section points at the self-contained sample decks in the repo.
@@ -210,21 +217,21 @@ w("assets/Logos/README.md", """# Logos
 
 | 檔案 | 墨色 | 用在哪裡 |
 |---|---|---|
-| walking-whale-wordmark-horizontal-zh-abyss.svg | Abyss（ww-color-abyss） | 中文頁的 topbar、頁尾，淺色底 |
-| walking-whale-wordmark-horizontal-zh-pearl.svg | Pearl（ww-color-pearl） | 中文頁，Abyss 底 |
-| walking-whale-wordmark-horizontal-en-abyss.svg | Abyss | 英文頁的 topbar、頁尾，淺色底 |
-| walking-whale-wordmark-horizontal-en-pearl.svg | Pearl | 英文頁，Abyss 底 |
-| walking-whale-wordmark-stacked-abyss.svg | Abyss | 封面、名片、提案首頁，淺色底；只有英文 |
-| walking-whale-wordmark-stacked-pearl.svg | Pearl | 同上，Abyss 底 |
+| walking-whale-wordmark-stacked-abyss.svg | Abyss | 頁首、頁尾、封面與提案，淺色底 |
+| walking-whale-wordmark-stacked-pearl.svg | Pearl | 深藍底 |
+| walking-whale-wordmark-stacked-black.svg | 純黑 | 報價單與合約 |
 | walking-whale-mark-abyss.svg | Abyss | 骨架標誌單獨使用、案例圖版 |
 | walking-whale-mark-pearl.svg | Pearl | 骨架標誌，Abyss 底 |
 | walking-whale-mark-bone.svg | Bone（ww-color-bone） | 引線標註的底圖等低調用途；不可當主要標誌 |
 | walking-whale-icon-abyss.svg | Abyss | 方形空間：App 圖示、社群頭像 |
 | walking-whale-icon-pearl.svg | Pearl | 同上，Abyss 底 |
 
-- 橫式的最小尺寸是標誌高 28px（`ww-logo--sm`），直式最小寬 160px，icon 最小寬 32px；更小用 favicon PNG（見 repo 的 assets/icon/）。
+- 各語言共用完整英文標誌，最小寬 160px。Icon 最小寬 32px，更小時使用 favicon PNG。
 - 四周留白至少 0.5 倍標誌高度。不重排、不拉伸、不改色、不加效果。
 """)
+
+for rel in LOGOS:
+    shutil.copyfile(Path(R) / "assets" / rel, Path(OUT) / "assets" / "Logos" / Path(rel).name)
 
 # ---------------- README (brand book)
 readme = open(os.path.join(HERE, "readme.template.md"), encoding="utf-8").read()

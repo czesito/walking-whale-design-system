@@ -121,7 +121,7 @@ export function contracts(html) {
     if (has(n, "ww-kicker__no") && !/^(No\. \d{2,}|Fig\. \d{2,})$/.test(clean(text(n)))) add(n, "brand", `kicker number "${clean(text(n))}" must read like "No. 01"`);
     if (n.tag === "img" && has(n, "ww-logo")) {
       const src = n.attrs.get("src") ?? "";
-      if (/walking-whale-(wordmark|mark|icon)[\w-]*\.svg$/.test(src) && !/-(abyss|pearl|bone)\.svg$/.test(src)) add(n, "brand", "the currentColor logo renders black inside <img>; use the -abyss or -pearl file");
+      if (/walking-whale-(wordmark|mark|icon)[\w-]*\.svg$/.test(src) && !/-(abyss|pearl|bone|black)\.svg$/.test(src)) add(n, "brand", "use a fixed-color SVG in <img> (-abyss, -pearl or the -black print file)");
     }
     if (has(n, "ww-figure--annotated")) {
       const items = find(n, (c) => has(c, "ww-annot__item")).length;

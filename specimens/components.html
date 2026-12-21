@@ -481,13 +481,14 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 }
 
 /* ---- components/logo ---- */
-/* Logo files are used as <img>. Height drives the size; minimums follow foundations/logo.md. */
+/* DR-020: size the primary English lockup by width. Keep height utilities for older files. */
 .ww-logo { display: block; height: var(--_h, 32px); width: auto; max-width: 100%; flex: none; }
-.ww-logo--sm { --_h: 28px; }  /* horizontal minimum: mark 28px tall */
+.ww-logo--sm { --_h: 28px; }
 .ww-logo--md { --_h: 36px; }
 .ww-logo--lg { --_h: 56px; }
 .ww-logo--xl { --_h: 96px; }
-.ww-logo--stacked { height: auto; width: 220px; min-width: 160px; }  /* stacked minimum: 160px wide */
+.ww-logo--stacked { height: auto; width: 220px; min-width: 160px; }
+.ww-logo--stacked.ww-logo--sm { width: 160px; }
 
 /* ---- components/kicker ---- */
 /* .ww-kicker itself lives in css/type.css. This adds the B1 number (DR-013). */
@@ -1517,6 +1518,13 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   .ww-topbar .ww-topbar__menu { display: inline-flex; }
 }
 
+/* The approved lockup needs a taller header. Keep the old height for text-only bars. */
+html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var(--ww-space-5) + var(--ww-space-4)); }
+.ww-topbar__brand:has(.ww-logo--stacked) { padding-block: var(--ww-space-5); }
+@media (max-width: 860px) {
+  .ww-topbar__inner:has(.ww-logo--stacked) .ww-topbar__actions { flex-wrap: wrap-reverse; justify-content: flex-end; }
+}
+
 /* Language toggle: two links, the current one marked with aria-current. */
 .ww-lang {
   display: inline-flex;
@@ -1571,6 +1579,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   padding: var(--ww-space-3) var(--ww-space-3) var(--ww-space-3) var(--ww-space-5);
   border-bottom: 1px solid var(--ww-color-border-decorative);
 }
+.ww-drawer__head:has(.ww-logo--stacked) { padding-block: var(--ww-space-5); }
 .ww-drawer__nav { display: grid; align-content: start; padding: var(--ww-space-3) var(--ww-space-5); }
 .ww-drawer__nav a {
   display: flex;
@@ -1604,6 +1613,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 }
 .ww-footer__grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--ww-space-6); }
 .ww-footer__brand { display: grid; gap: var(--ww-space-3); align-content: start; }
+.ww-footer__brand:has(.ww-logo--stacked) { gap: var(--ww-space-5); }
 .ww-footer__line { margin: 0; font-family: var(--ww-font-family-body); font-size: var(--ww-font-size-ui); line-height: var(--ww-line-height-body); color: var(--ww-color-text-secondary); max-width: 22rem; }
 .ww-footer__title {
   margin: 0 0 var(--ww-space-3);
@@ -1898,23 +1908,21 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <section class="ww-stack" lang="zh-Hant">
 <p class="ww-lang-label">zh-Hant</p>
 <div class="ww-cluster ww-cluster--lg">
-  <img class="ww-logo ww-logo--md" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚">
-  <img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚">
+  <img class="ww-logo ww-logo--stacked" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚">
+  <img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚">
 </div>
 <div class="ww-on-dark ww-section">
-  <div class="ww-container"><img class="ww-logo ww-logo--md" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-pearl.svg" alt="走路鯨魚"></div>
+  <div class="ww-container"><img class="ww-logo ww-logo--stacked" src="../assets/wordmark/walking-whale-wordmark-stacked-pearl.svg" alt="走路鯨魚"></div>
 </div>
-<img class="ww-logo ww-logo--stacked" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale 走路鯨魚">
 </section>
 <section class="ww-stack" lang="en">
 <p class="ww-lang-label">en</p>
 <div class="ww-cluster ww-cluster--lg">
-  <img class="ww-logo ww-logo--md" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale">
-  <img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale">
-  <img class="ww-logo ww-logo--md" src="../assets/mark/walking-whale-mark-abyss.svg" alt="Walking Whale">
+  <img class="ww-logo ww-logo--stacked" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale">
+  <img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale">
 </div>
 <div class="ww-on-dark ww-section">
-  <div class="ww-container"><img class="ww-logo ww-logo--md" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-pearl.svg" alt="Walking Whale"></div>
+  <div class="ww-container"><img class="ww-logo ww-logo--stacked" src="../assets/wordmark/walking-whale-wordmark-stacked-pearl.svg" alt="Walking Whale"></div>
 </div>
 </section>
 </div>
@@ -2380,21 +2388,21 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   <div class="ww-figure__media">
     <svg class="ww-annot" viewBox="0 0 1200 680" role="img" aria-labelledby="annot-title-zh annot-desc-zh">
       <title id="annot-title-zh">走路鯨魚標誌的引線標註</title><desc id="annot-desc-zh">鯨魚骨架上的三個標註：頭部、脊椎與尾部</desc>
-      <image href="../assets/mark/walking-whale-mark-bone.svg" x="160" y="200" width="890.6" height="329.5"/>
+      <image href="../assets/mark/walking-whale-mark-bone.svg" x="160" y="233.27" width="890.6" height="262.96"/>
       <g class="ww-annot__item ww-annot__item--end">
-        <path class="ww-annot__line" d="M467 283 L400 130 H150"/><circle class="ww-annot__dot" cx="467" cy="283" r="6"/>
+        <path class="ww-annot__line" d="M430 314 L400 130 H150"/><circle class="ww-annot__dot" cx="430" cy="314" r="6"/>
         <text class="ww-annot__title" x="400" y="118">人性為聲</text><text class="ww-annot__sub" x="400" y="160">頭部：鯨歌從這裡發出</text>
-        <g class="ww-annot__marker"><circle cx="467" cy="283" r="34"/><text x="467" y="285">1</text></g>
+        <g class="ww-annot__marker"><circle cx="430" cy="314" r="34"/><text x="430" y="316">1</text></g>
       </g>
       <g class="ww-annot__item">
-        <path class="ww-annot__line" d="M703 228 L770 110 H1070"/><circle class="ww-annot__dot" cx="703" cy="228" r="6"/>
+        <path class="ww-annot__line" d="M714 321 L770 110 H1070"/><circle class="ww-annot__dot" cx="714" cy="321" r="6"/>
         <text class="ww-annot__title" x="770" y="98">理性為骨</text><text class="ww-annot__sub" x="770" y="140">脊椎：撐起整個身體的結構</text>
-        <g class="ww-annot__marker"><circle cx="703" cy="228" r="34"/><text x="703" y="230">2</text></g>
+        <g class="ww-annot__marker"><circle cx="714" cy="321" r="34"/><text x="714" y="323">2</text></g>
       </g>
       <g class="ww-annot__item ww-annot__item--end">
-        <path class="ww-annot__line" d="M996 464 L940 590 H690"/><circle class="ww-annot__dot" cx="996" cy="464" r="6"/>
-        <text class="ww-annot__title" x="940" y="578">生命為動</text><text class="ww-annot__sub" x="940" y="620">尾部：推進與轉向</text>
-        <g class="ww-annot__marker"><circle cx="996" cy="464" r="34"/><text x="996" y="466">3</text></g>
+        <path class="ww-annot__line" d="M943 317 L838 590 H588"/><circle class="ww-annot__dot" cx="943" cy="317" r="6"/>
+        <text class="ww-annot__title" x="838" y="578">生命為動</text><text class="ww-annot__sub" x="838" y="620">尾部：推進與轉向</text>
+        <g class="ww-annot__marker"><circle cx="943" cy="317" r="34"/><text x="943" y="319">3</text></g>
       </g>
     </svg>
   </div>
@@ -2413,21 +2421,21 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   <div class="ww-figure__media">
     <svg class="ww-annot" viewBox="0 0 1200 680" role="img" aria-labelledby="annot-title-en annot-desc-en">
       <title id="annot-title-en">Annotated Walking Whale mark</title><desc id="annot-desc-en">Three labels on the whale skeleton: head, spine and tail</desc>
-      <image href="../assets/mark/walking-whale-mark-bone.svg" x="160" y="200" width="890.6" height="329.5"/>
+      <image href="../assets/mark/walking-whale-mark-bone.svg" x="160" y="233.27" width="890.6" height="262.96"/>
       <g class="ww-annot__item ww-annot__item--end">
-        <path class="ww-annot__line" d="M467 283 L400 130 H84"/><circle class="ww-annot__dot" cx="467" cy="283" r="6"/>
+        <path class="ww-annot__line" d="M430 314 L400 130 H84"/><circle class="ww-annot__dot" cx="430" cy="314" r="6"/>
         <text class="ww-annot__title" x="400" y="118">Human in voice</text><text class="ww-annot__sub" x="400" y="160">Head: where song begins</text>
-        <g class="ww-annot__marker"><circle cx="467" cy="283" r="34"/><text x="467" y="285">1</text></g>
+        <g class="ww-annot__marker"><circle cx="430" cy="314" r="34"/><text x="430" y="316">1</text></g>
       </g>
       <g class="ww-annot__item">
-        <path class="ww-annot__line" d="M703 228 L770 110 H1110"/><circle class="ww-annot__dot" cx="703" cy="228" r="6"/>
+        <path class="ww-annot__line" d="M714 321 L770 110 H1110"/><circle class="ww-annot__dot" cx="714" cy="321" r="6"/>
         <text class="ww-annot__title" x="770" y="98">Scientific in structure</text><text class="ww-annot__sub" x="770" y="140">Spine: what holds it up</text>
-        <g class="ww-annot__marker"><circle cx="703" cy="228" r="34"/><text x="703" y="230">2</text></g>
+        <g class="ww-annot__marker"><circle cx="714" cy="321" r="34"/><text x="714" y="323">2</text></g>
       </g>
       <g class="ww-annot__item ww-annot__item--end">
-        <path class="ww-annot__line" d="M996 464 L940 590 H660"/><circle class="ww-annot__dot" cx="996" cy="464" r="6"/>
-        <text class="ww-annot__title" x="940" y="578">Alive in motion</text><text class="ww-annot__sub" x="940" y="620">Tail: drive and turn</text>
-        <g class="ww-annot__marker"><circle cx="996" cy="464" r="34"/><text x="996" y="466">3</text></g>
+        <path class="ww-annot__line" d="M943 317 L838 590 H558"/><circle class="ww-annot__dot" cx="943" cy="317" r="6"/>
+        <text class="ww-annot__title" x="838" y="578">Alive in motion</text><text class="ww-annot__sub" x="838" y="620">Tail: drive and turn</text>
+        <g class="ww-annot__marker"><circle cx="943" cy="317" r="34"/><text x="943" y="319">3</text></g>
       </g>
     </svg>
   </div>
@@ -2735,7 +2743,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <p class="ww-lang-label">zh-Hant</p>
 <header class="ww-topbar">
   <div class="ww-container ww-topbar__inner">
-    <a class="ww-topbar__brand" href="#"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚"></a>
+    <a class="ww-topbar__brand" href="#"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"></a>
     <nav class="ww-topbar__nav" aria-label="主要導覽"><a class="ww-topbar__link" href="#" aria-current="page">作品</a><a class="ww-topbar__link" href="#">團隊</a><a class="ww-topbar__link" href="#">文章</a></nav>
     <div class="ww-topbar__actions">
       <div class="ww-lang"><a href="#" aria-current="true" lang="zh-Hant" aria-label="中文">中</a><a href="#" aria-current="false" lang="en" aria-label="English">EN</a></div>
@@ -2745,7 +2753,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   </div>
 </header>
 <dialog class="ww-drawer" id="topbar-drawer-zh" aria-label="選單">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <nav class="ww-drawer__nav" aria-label="主要導覽"><a href="#" aria-current="page">作品</a><a href="#">團隊</a><a href="#">文章</a></nav>
   <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="#">聯絡我們</a><div class="ww-lang"><a href="#" aria-current="true" lang="zh-Hant">中</a><a href="#" aria-current="false" lang="en">EN</a></div></div>
 </dialog>
@@ -2754,7 +2762,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <p class="ww-lang-label">en</p>
 <header class="ww-topbar">
   <div class="ww-container ww-topbar__inner">
-    <a class="ww-topbar__brand" href="#"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale"></a>
+    <a class="ww-topbar__brand" href="#"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"></a>
     <nav class="ww-topbar__nav" aria-label="Main"><a class="ww-topbar__link" href="#" aria-current="page">Work</a><a class="ww-topbar__link" href="#">Team</a><a class="ww-topbar__link" href="#">Articles</a></nav>
     <div class="ww-topbar__actions">
       <div class="ww-lang"><a href="#" aria-current="false" lang="zh-Hant" aria-label="中文">中</a><a href="#" aria-current="true" lang="en" aria-label="English">EN</a></div>
@@ -2764,7 +2772,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   </div>
 </header>
 <dialog class="ww-drawer" id="topbar-drawer-en" aria-label="Menu">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <nav class="ww-drawer__nav" aria-label="Main"><a href="#" aria-current="page">Work</a><a href="#">Team</a><a href="#">Articles</a></nav>
   <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="#">Contact us</a><div class="ww-lang"><a href="#" aria-current="false" lang="zh-Hant">中</a><a href="#" aria-current="true" lang="en">EN</a></div></div>
 </dialog>
@@ -2777,13 +2785,13 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <section class="ww-stack" lang="zh-Hant">
 <p class="ww-lang-label">zh-Hant</p>
 <dialog open class="ww-drawer ww-drawer--preview" id="drawer-preview-zh" aria-label="選單">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <nav class="ww-drawer__nav" aria-label="主要導覽"><a href="#" aria-current="page">作品</a><a href="#">團隊</a><a href="#">文章</a></nav>
   <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="#">聯絡我們</a><div class="ww-lang"><a href="#" aria-current="true" lang="zh-Hant">中</a><a href="#" aria-current="false" lang="en">EN</a></div></div>
 </dialog>
 <div class="ww-cluster"><button class="ww-btn ww-btn--secondary" type="button" data-ww-open="drawer-zh" aria-expanded="false">開啟選單</button></div>
 <dialog class="ww-drawer" id="drawer-zh" aria-label="選單">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <nav class="ww-drawer__nav" aria-label="主要導覽"><a href="#" aria-current="page">作品</a><a href="#">團隊</a><a href="#">文章</a></nav>
   <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="#">聯絡我們</a><div class="ww-lang"><a href="#" aria-current="true" lang="zh-Hant">中</a><a href="#" aria-current="false" lang="en">EN</a></div></div>
 </dialog>
@@ -2791,13 +2799,13 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <section class="ww-stack" lang="en">
 <p class="ww-lang-label">en</p>
 <dialog open class="ww-drawer ww-drawer--preview" id="drawer-preview-en" aria-label="Menu">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <nav class="ww-drawer__nav" aria-label="Main"><a href="#" aria-current="page">Work</a><a href="#">Team</a><a href="#">Articles</a></nav>
   <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="#">Contact us</a><div class="ww-lang"><a href="#" aria-current="false" lang="zh-Hant">中</a><a href="#" aria-current="true" lang="en">EN</a></div></div>
 </dialog>
 <div class="ww-cluster"><button class="ww-btn ww-btn--secondary" type="button" data-ww-open="drawer-en" aria-expanded="false">Open menu</button></div>
 <dialog class="ww-drawer" id="drawer-en" aria-label="Menu">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <nav class="ww-drawer__nav" aria-label="Main"><a href="#" aria-current="page">Work</a><a href="#">Team</a><a href="#">Articles</a></nav>
   <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="#">Contact us</a><div class="ww-lang"><a href="#" aria-current="false" lang="zh-Hant">中</a><a href="#" aria-current="true" lang="en">EN</a></div></div>
 </dialog>
@@ -2812,7 +2820,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <footer class="ww-footer">
   <div class="ww-container">
     <div class="ww-footer__grid">
-      <div class="ww-footer__brand"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚"><p class="ww-footer__line">理性為骨，人性為聲，生命為動</p></div>
+      <div class="ww-footer__brand"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"><p class="ww-footer__line">理性為骨，人性為聲，生命為動</p></div>
       <nav aria-label="公司"><p class="ww-footer__title">公司</p><ul class="ww-footer__links"><li><a href="#">團隊</a></li><li><a href="#">我們怎麼開始</a></li></ul></nav>
       <nav aria-label="作品"><p class="ww-footer__title">作品</p><ul class="ww-footer__links"><li><a href="#">案例</a></li><li><a href="#">文章</a></li></ul></nav>
       <div><p class="ww-footer__title">聯絡</p><ul class="ww-footer__links"><li><a href="mailto:agiblida@gmail.com">agiblida@gmail.com</a></li><li>台北</li></ul></div>
@@ -2826,7 +2834,7 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
 <footer class="ww-footer">
   <div class="ww-container">
     <div class="ww-footer__grid">
-      <div class="ww-footer__brand"><img class="ww-logo ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-horizontal-en-abyss.svg" alt="Walking Whale"><p class="ww-footer__line">Scientific in structure. Human in voice. Alive in motion.</p></div>
+      <div class="ww-footer__brand"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="../assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><p class="ww-footer__line">Scientific in structure. Human in voice. Alive in motion.</p></div>
       <nav aria-label="Company"><p class="ww-footer__title">Company</p><ul class="ww-footer__links"><li><a href="#">Team</a></li><li><a href="#">How we begin</a></li></ul></nav>
       <nav aria-label="Work"><p class="ww-footer__title">Work</p><ul class="ww-footer__links"><li><a href="#">Cases</a></li><li><a href="#">Articles</a></li></ul></nav>
       <div><p class="ww-footer__title">Contact</p><ul class="ww-footer__links"><li><a href="mailto:agiblida@gmail.com">agiblida@gmail.com</a></li><li>Taipei</li></ul></div>

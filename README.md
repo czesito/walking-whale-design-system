@@ -4,6 +4,8 @@
 
 > 狀態：v0.1.0（2026-10-07）。變更見 [CHANGELOG.md](CHANGELOG.md)。
 
+[下載 Walking Whale 主標誌](assets/downloads/Walking-Whale-Logo-v1.zip) · [離線下載頁](proposals/logo/ww-logo-final-v1.html) · [配色與使用規格](foundations/logo.md)
+
 ## 內容
 
 | 位置 | 內容 |
@@ -15,7 +17,7 @@
 | [`patterns/`](patterns/) | 頁面模式：Hero、區塊開頭、服務、流程步驟、案例、團隊、CTA、聯絡 |
 | [`slides/`](slides/) | 3:2 簡報：引擎、16 種版型與頁內互動，各有 `.css` 與 `.prompt.md`；`src/` 是中英範例簡報的原始檔（DR-019） |
 | [`js/`](js/) | 選用的小型互動：浮現動畫、Drawer、篩選、閱讀進度、通知。沒有它頁面也能正常使用 |
-| [`assets/`](assets/) | Logo：直式與橫式 wordmark、骨架標誌、icon，各有 currentColor、Abyss、Pearl、Bone 版本；規格見 [foundations/logo.md](foundations/logo.md) |
+| [`assets/`](assets/) | [英文主標誌](assets/wordmark/walking-whale-wordmark-stacked-abyss.svg)、[反白版](assets/wordmark/walking-whale-wordmark-stacked-pearl.svg)、[黑白印刷版](assets/wordmark/walking-whale-wordmark-stacked-black.svg)、骨架圖版與 icon。見 [Logo 規格](foundations/logo.md) |
 | [`foundations/`](foundations/) | 色彩、字體、logo 等規格說明 |
 | [`content/`](content/) | 品牌語句與命名、語氣、中英寫作規範、用字表 `glossary.csv` |
 | [`tools/`](tools/) | 不在 CI 裡執行的產生工具，例如 logo |
@@ -58,6 +60,8 @@ npm i github:czesito/walking-whale-design-system#v0.2.0
 ```
 
 ## 修改
+
+Logo 母檔與色版由 [產生工具](tools/logo/README.md) 維護。更新主標誌後，請重新產生範例簡報與元件頁。
 
 1. 只改 `tokens/*.json`、`css/*.css`、`components/`、`patterns/`、`slides/` 或 `js/ww.js`。新增元件或版型時同時更新 `index.json`。
 2. 執行 `npm run build`，重新產生 `dist/`、`specimens/` 與 `foundations/color-contrast.md`。

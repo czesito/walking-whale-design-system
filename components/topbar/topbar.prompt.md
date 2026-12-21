@@ -32,4 +32,4 @@
 
 - Topbar 的動作按鈕用 `ww-btn--secondary ww-btn--sm`。第一個畫面的 primary 留給 Hero，一個畫面只有一個 primary。
 - 單頁網站的導覽連到區塊錨點（`href="#services"`），不加 `aria-current`。
-- Logo 用 `ww-logo--sm`（28px，橫式的最小尺寸）。
+- Logo 使用 `ww-logo ww-logo--stacked ww-logo--sm` 和固定色的英文主標誌，寬 160px。

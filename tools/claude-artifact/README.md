@@ -8,6 +8,6 @@ python3 tools/claude-artifact/build.py /path/to/out
 
 產生 `out/project/` 下的品牌書（README 與各節）、`tokens.json`、每個元件與頁面模式的 `README.md` 與 `preview.html`、`components/bundle.css`（即 `dist/ww.css`）與封面。然後用 Artifact 工具發布到既有的 artifact。
 
-- 標誌 SVG 要先上傳成 artifact 的資產，ID 寫在 `build.py` 的 `BLOBS`。標誌檔案改變時重新上傳並更新 ID。
+- [DR-020](../../decisions/DR-020-primary-logo.md) 的主標誌與骨架 SVG 直接內嵌在元件預覽，也複製到 `project/assets/Logos/`。`BLOBS` 只列已上傳的資產。發布管道需要遠端資產時，使用當版檔案的實際上傳 ID，避免引用同檔名的舊圖。
 - 品牌書的開頭在 `readme.template.md`，封面在 `cover.html`。
 - 元件預覽取自各範例的中文區塊。

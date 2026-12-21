@@ -2,36 +2,29 @@
 
 ## 何時使用
 
-- Topbar、頁尾、簡報封面、文件抬頭。
-
-## 何時不用
-
-- 不要重新排列、拉伸、加陰影或改色。需要其他色版時，用 assets/ 裡現成的檔案。
-- 不要把 currentColor 版本放進 `<img>`，在 img 中它會變成黑色。
+頁首、頁尾、簡報封面與文件抬頭都用完整的英文標誌。所有語言共用同一份圖稿。
 
 ## Class 與屬性
 
-| Class 或屬性 | 用途 |
+| Class 組合 | 用途 |
 |---|---|
-| `ww-logo` | 加在 `<img>` 上，以高度決定大小 |
-| `ww-logo--sm` | 28px，橫式的最小尺寸 |
-| `ww-logo--md` | 36px |
-| `ww-logo--lg` | 56px |
-| `ww-logo--xl` | 96px |
-| `ww-logo--stacked` | 直式，寬 220px（最小 160px） |
+| `ww-logo ww-logo--stacked` | 一般排版，寬 220px |
+| `ww-logo ww-logo--stacked ww-logo--sm` | 導覽列、選單與頁尾，寬 160px |
+
+沿用的高度設定 `ww-logo--sm`、`ww-logo--md`、`ww-logo--lg`、`ww-logo--xl` 供既有素材使用。完整標誌要加上 `ww-logo--stacked`。
 
 ## 無障礙
 
-- `alt` 寫品牌名：中文頁「走路鯨魚」，英文頁「Walking Whale」。純裝飾時 `alt=""`。
+`alt` 使用所在頁面的品牌名，中文頁寫「走路鯨魚」，英文頁寫「Walking Whale」。已在相鄰文字出現且僅供裝飾時用 `alt=""`。
 
 ## 規則
 
-- 淺色底用 `-abyss`，Abyss 底用 `-pearl`。檔案與最小尺寸見 foundations/logo.md。
-- 頁尾與 topbar 用該頁語言的橫式 wordmark。直式目前只有英文，用於封面與名片。
-- 在 claude.ai artifact 裡，把 currentColor 版本的 SVG 直接寫進頁面並加上 `ww-logo`，顏色跟著文字色。
+- 淺色底用 `-abyss`，深藍底用 `-pearl`，黑白印刷用 `-black`。詳見 [Logo 規格](../../foundations/logo.md)。
+- `<img>` 要用固定色 SVG。僅在直接內嵌 SVG 且已確認繼承色正確時使用 `currentColor`。
+- 保留圖文比例和留白，避免拆字、變形、漸層與陰影。
 
 ## 最小範例
 
 ```html
-<img class="ww-logo ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-horizontal-zh-abyss.svg" alt="走路鯨魚">
+<img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚">
 ```

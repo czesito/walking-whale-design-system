@@ -30,6 +30,13 @@ html:has(.ww-topbar) { scroll-padding-top: calc(64px + var(--ww-space-4)); }
   .ww-topbar .ww-topbar__menu { display: inline-flex; }
 }
 
+/* The approved lockup needs a taller header. Keep the old height for text-only bars. */
+html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var(--ww-space-5) + var(--ww-space-4)); }
+.ww-topbar__brand:has(.ww-logo--stacked) { padding-block: var(--ww-space-5); }
+@media (max-width: 860px) {
+  .ww-topbar__inner:has(.ww-logo--stacked) .ww-topbar__actions { flex-wrap: wrap-reverse; justify-content: flex-end; }
+}
+
 /* Language toggle: two links, the current one marked with aria-current. */
 .ww-lang {
   display: inline-flex;

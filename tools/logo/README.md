@@ -1,29 +1,45 @@
 # Logo 產生工具
 
-從 `assets/source/` 的兩個原始向量，產生 `assets/mark/`、`assets/icon/`、`assets/wordmark/` 的所有 SVG 與 PNG，以及 `assets/manifest.json`。
+[DR-020](../../decisions/DR-020-primary-logo.md) 的唯一母檔為 [walking-whale-logo.svg](../../assets/source/walking-whale-logo.svg)。核准的檔案已包含英文字樣外框，由同一份圖稿產生各色版與骨架圖版。
 
-比例參數寫在 `build_logo.py` 開頭的 `SPEC`，必須與 [DR-010](../../decisions/DR-010-wordmark-vector.md) 一致。這個工具不在 CI 裡執行，只有在原始向量或比例改變時才需要重新跑。
+## 一般更新
 
-## 需要的東西
-
-- Python 3.10 以上：`pip install fonttools brotli uharfbuzz resvg-py`
-- Cormorant Garamond SemiBold（`CormorantGaramond-SemiBold.ttf`），從 [Google Fonts](https://fonts.google.com/specimen/Cormorant+Garamond) 下載
-- 思源宋體 SemiBold（`NotoSerifTC-SemiBold.otf` 或可變字型），從 [Google Fonts](https://fonts.google.com/noto/specimen/Noto+Serif+TC) 下載
-
-兩套字體都是 SIL OFL，可以放心使用，但不要 commit 進 repo。
-
-## 執行
+在 repo 根目錄使用 Python 3.10 以上。預設只更新直式主標誌的 SVG、圖版使用的骨架 SVG 和 `assets/manifest.json`，不需字型。`--check` 只比對，不寫檔。
 
 ```sh
-python3 tools/logo/build_logo.py \
-  --latin-font path/to/CormorantGaramond-SemiBold.ttf \
-  --cjk-font path/to/NotoSerifTC-SemiBold.otf \
-  --png
+python tools/logo/build_logo.py
+python tools/logo/build_logo.py --check
 ```
 
-`--cjk-font` 可以重複指定多個檔案；工具會逐一查找每個字在哪個檔案裡，所以也接受 npm `@fontsource/noto-serif-tc` 拆分的子集檔。
+需要透明 PNG 時，另裝下列套件。交付版使用相同版本，方便重現輸出。
 
-## 產生後
+```sh
+python -m pip install resvg-py==0.5.0
+python tools/logo/build_logo.py --png
+python tools/logo/build_logo.py --png --check
+npm run build
+npm run check
+```
 
-1. 用瀏覽器開啟 `specimens/index.html` 的 logo 區塊，確認渲染正確。
-2. 比例有變動時，同步更新 DR-010 與 `foundations/logo.md`。
+`--png` 會同步更新寬 1600px 的深藍、珍珠白和純黑檔案。`npm run build` 會把主標誌與骨架放進兩份自帶圖稿的範例簡報。
+
+## 核對
+
+1. `build_logo.py` 會比對母檔的 SHA-256。新的定稿經確認後，才更換母檔與 `APPROVED` 的值，並核對骨架裁切範圍及簡報的 viewBox。
+2. 用瀏覽器開啟 `specimens/index.html` 的 Logo 區塊，以及 `dist/deck-en.html` 和 `dist/deck-zh.html`。檢查淺底、深底、頁角、封面與結尾，尤其是英文襯線和尾尖。
+3. 黑白表頭請按 [Logo 規格](../../foundations/logo.md) 試印。
+
+## 定稿交付
+
+[離線下載頁](../../proposals/logo/ww-logo-final-v1.html) 和 [完整 ZIP](../../assets/downloads/Walking-Whale-Logo-v1.zip) 記錄同一次定稿。兩份交付檔保留原樣，日常建置不會覆寫。下載頁內的 ZIP 與獨立檔案相同。包內 SVG 與對應的正式 SVG 相同，PNG 寬 3200px，印刷版 PDF 的圖文寬 76 mm，只使用黑版。
+
+## 舊檔相容
+
+原有的兩個向量 `walking_whale_icon.svg` 與 `walking_whale_icon_curled.svg` 留給 DR-010 的舊輸出。一般更新不會改寫這些檔案、橫式標誌或 icon。
+
+只有維護舊檔時才使用原本的兩組字型參數。此模式會另外重建中英文橫式檔案與 curled icon 的 SVG。`--cjk-font` 可以重複傳入子集。字型各依其 SIL OFL 授權使用，不放進 repo。
+
+```sh
+python -m pip install fonttools brotli uharfbuzz resvg-py==0.5.0
+python -B tools/logo/build_logo.py --latin-font path/to/CormorantGaramond-SemiBold.ttf --cjk-font path/to/NotoSerifTC-SemiBold.otf --png
+```

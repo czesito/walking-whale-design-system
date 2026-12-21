@@ -2,6 +2,14 @@
 
 格式依 [Keep a Changelog](https://keepachangelog.com/)，版本依 [Semantic Versioning](https://semver.org/)。
 
+## 尚未發布
+
+### Logo
+
+- [DR-020](decisions/DR-020-primary-logo.md) 確立 Walking Whale 英文主標誌。深藍、珍珠白與純黑印刷版有 SVG 和透明 PNG。
+- [圖稿與使用規格](foundations/logo.md) 涵蓋淺底、深底、黑白表頭和留白。頁首、頁尾與中英文簡報範例共用完整英文標誌。
+- 產生工具直接讀取已轉外框的母檔。舊橫式檔案仍可載入。Icon 和 favicon 維持原樣。
+
 ## v0.2.0（2026-10-07）
 
 3:2 簡報系統，所有設計決定見 [DR-019](decisions/DR-019-slides.md)。

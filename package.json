@@ -10,6 +10,9 @@
   },
   "files": [
     "dist/",
+    "assets/wordmark/walking-whale-wordmark-stacked*",
+    "assets/mark/",
+    "TRADEMARKS.md",
     "css/",
     "tokens/",
     "components/",
@@ -17,6 +20,8 @@
     "slides/"
   ],
   "exports": {
+    "./assets/wordmark/*": "./assets/wordmark/*",
+    "./assets/mark/*": "./assets/mark/*",
     "./ww.css": "./dist/ww.css",
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./css/fonts.css",
