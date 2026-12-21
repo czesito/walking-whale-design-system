@@ -1,0 +1,12 @@
+{
+  "round": "01",
+  "clear":    { "option": "half",      "skeletonHeights": 0.5 },
+  "palette":  { "option": "line",      "paper": "pearl", "ink": "abyss", "secondary": "tidal", "decoration": "bone" },
+  "green":    { "option": "signal",    "meaning": "status-with-text-only" },
+  "display":  { "option": "marcellus", "family": "Marcellus", "weight": 400 },
+  "stress":   { "option": "tint",      "style": "normal", "example": "people", "color": "tidal" },
+  "body":     { "option": "libre",     "family": "Libre Baskerville", "weight": 400 },
+  "leading":  { "option": "book",      "lineHeight": 1.62 },
+  "notes":    { "option": "index",     "indexAndDate": "IBM Plex Mono", "caption": "Inter" },
+  "axis":     { "option": "left",      "align": "left" }
+}
