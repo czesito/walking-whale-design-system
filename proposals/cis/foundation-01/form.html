@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Walking Whale · 基礎識別校樣 01</title>
+<style data-ww-system>
+@@CSS@@
+</style>
+@@FONTS@@
+</head>
+<body class="ww-folio__review">
+<a href="#main" class="ww-skip-link">跳到題目</a>
+@@LOGO@@
+<header id="bar" class="ww-topbar" hidden data-js>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="count"></span></span>
+        <span class="ww-field__hint" data-q-savings role="status" aria-live="polite" aria-atomic="true">依回答自動精簡</span>
+      </div>
+      <nav class="ww-cluster ww-cluster--sm" aria-label="校樣與回覆">
+        <button type="button" class="ww-btn ww-btn--ghost" id="view-proof">合看</button>
+        <button type="button" class="ww-btn ww-btn--secondary" id="view-reply">回覆</button>
+        <button type="button" class="ww-btn ww-btn--ghost ww-btn--icon" id="advance" aria-label="下一題" title="下一題"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      </nav>
+    </div>
+    <div data-q-meter class="ww-stack" role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true" focusable="false">
+        <rect height="10" width="100%" fill="currentColor" opacity=".14"/>
+        <rect height="10" width="0%" data-q-fill fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="ww-container ww-stack" id="main" tabindex="-1">
+  <div id="intro" class="ww-stack ww-stack--sm">
+    <div class="ww-kicker" lang="en">Walking Whale　/　Identity 01</div>
+    <h1>基礎識別校樣</h1>
+    <p class="ww-ui">我想讓標誌有藍鯨的分量，標題像書名頁，內文像寫給長期夥伴的信。按「合看」可先看我的建議，再逐項試選。</p>
+  </div>
+  <noscript>
+    <div class="ww-stack">
+      <p class="ww-ui">目前是靜態預覽，尺寸會依欄寬等比例縮放。用支援 JavaScript 的瀏覽器開啟，就能按實際字級試選、合看與複製。也可以記下題名和選項，直接回覆。</p>
+      <div class="ww-stack">@@STATIC@@</div>
+    </div>
+  </noscript>
+  <div id="flow" data-js hidden>
+    <div class="ww-stack">
+      <div>
+        <div class="ww-cluster ww-cluster--between">
+          <p class="ww-kicker" id="where"></p>
+          <button class="ww-btn ww-btn--ghost ww-btn--sm" type="button" id="clear" disabled>清除本題</button>
+        </div>
+        <hr class="ww-divider ww-divider--strong">
+      </div>
+      <p class="ww-sm" role="status" aria-live="polite" aria-atomic="true" id="notice"></p>
+      <div id="questions">@@QUESTIONS@@</div>
+      <div class="ww-stack ww-stack--sm">
+        <hr class="ww-divider">
+        <div class="ww-cluster ww-cluster--between">
+          <button type="button" class="ww-btn ww-btn--secondary" id="prev">上一題</button>
+          <button type="button" class="ww-btn ww-btn--primary" id="next">下一題</button>
+        </div>
+        <span class="ww-field__hint">沒有自動送出或儲存。關閉、重新整理前，請先到「回覆」複製文字。</span>
+      </div>
+    </div>
+  </div>
+  <section id="proof" hidden aria-labelledby="proof-title">
+    <div class="ww-stack">
+      <div class="ww-stack ww-stack--xs">
+        <div class="ww-kicker" lang="en">Plate 01　/　Combination</div>
+        <h2 id="proof-title" tabindex="-1">把選擇放在一起看</h2>
+        <p class="ww-ui">上方是定稿圖形與字標，下方是指定字體的試排。兩者各自獨立，沒有新增標誌組合。</p>
+      </div>
+      <div class="ww-split ww-split--start">
+        <div class="ww-stack ww-stack--sm">
+          @@PROOFMODES@@
+          <div class="ww-figure__media"><div class="ww-stack" id="combined" lang="en"></div></div>
+          <div class="ww-sm" id="temporary"></div>
+          <p class="ww-field__hint" id="proof-note"></p>
+          <details>
+            <summary class="ww-ui">這張校樣用了哪些規格？</summary>
+            <div class="ww-table-wrap">
+              <table class="ww-table">
+                <caption>基礎識別草案　／　英文排印</caption>
+                <thead><tr><th scope="col">項目</th><th scope="col">建議用法</th></tr></thead>
+                <tbody id="specs"></tbody>
+              </table>
+            </div>
+            <p class="ww-sm">字級以現有階層為起點，大標依欄寬縮放，內文維持 17 px。英文段落只供試排，不另訂標語。</p>
+          </details>
+        </div>
+        <div class="ww-stack ww-stack--sm">
+          <p class="ww-field__label">逐項查看　點題名可調整</p>
+          <nav class="ww-stack ww-stack--xs" id="proof-list" aria-label="校樣選擇"></nav>
+        </div>
+      </div>
+      <details id="additional">
+        <summary class="ww-ui">合起來看，有哪裡不合？　<span class="ww-sm">選填</span></summary>
+        <label class="ww-field"><span class="ww-field__label">對整體搭配的補充</span>
+        <textarea class="ww-textarea" id="overall" rows="3" autocomplete="off" placeholder="例如「標題選 B，但和這個內文字搭起來有點重。」"></textarea></label>
+      </details>
+      <div class="ww-cluster ww-cluster--between"><button type="button" class="ww-btn ww-btn--secondary" data-resume>回到原題</button><button id="finish" type="button" class="ww-btn ww-btn--primary">核對回覆</button></div>
+    </div>
+  </section>
+  <section id="reply" hidden aria-labelledby="reply-title">
+    <div class="ww-stack">
+      <div class="ww-cluster ww-cluster--between">
+        <h2 tabindex="-1" id="reply-title">核對回覆</h2>
+        <button type="button" class="ww-btn ww-btn--secondary ww-btn--sm" data-resume>回到原題</button>
+      </div>
+      <div class="ww-split">
+        <div class="ww-stack ww-stack--sm">
+          <p id="answer-count" class="ww-ui"></p>
+          <label class="ww-field">
+            <span class="ww-field__label">只列入有效選項與備註</span>
+            <textarea class="ww-textarea" id="response" readonly rows="13" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ww-cluster">
+            <button type="button" id="copy" class="ww-btn ww-btn--primary">複製回覆</button>
+            <button type="button" id="select" class="ww-btn ww-btn--secondary">手動全選</button>
+          </div>
+          <div class="ww-ui" id="copied" role="status" aria-live="polite">複製後貼回原對話即可。</div>
+          <button type="button" class="ww-btn ww-btn--secondary" id="back-proof">回到合看</button>
+        </div>
+        <div class="ww-stack ww-stack--sm">
+          <p class="ww-field__label">題目與未答項目　點選即可修改</p>
+          <nav class="ww-stack ww-stack--xs" id="reply-list" aria-label="填答摘要"></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="ww-divider">
+  <div class="ww-stack ww-stack--xs">
+    <details id="principles">
+      <summary class="ww-ui">我怎麼理解 Walking Whale</summary>
+      <div class="ww-prose">
+        <p>您說過，理想的合作是雙方帶著不同領域的經驗坐下來，最後一起想出原本誰都沒想到的做法。我想保留這種長期共事的親近感。</p>
+        <p>我建議讓標誌周圍多留一點空間，讓藍鯨有分量。標題保留自然史書名頁的精細，內文像寫給相識多年的夥伴。只有編號和數據需要格外精密的節奏。</p>
+        <p>英文名字來自您對藍鯨的喜愛，以及一頭鯨竟然能走路的想像。自然史是視覺線索。這次不另訂品牌標語，也不以客戶故事作試樣。</p>
+      </div>
+    </details>
+    <details id="rules">
+      <summary class="ww-ui">已定稿的部分與既有使用基準</summary>
+      <div class="ww-prose">
+        <p>保留 BB3 弧顎、BC1 輕抬與 BC4 的步姿。鯨骨在上、英文在下。使用原始外框，等比例縮放。不要重打標誌裡的字、重排骨架、改筆畫、套陰影或重設字距。</p>
+        <p>既有螢幕最小寬 160 px，四邊留白至少半個骨架高。骨架高約為標誌全寬的 26.6%，實作時把留白向上取整。寬度不足就增加版面空間。</p>
+        <p>珍珠白底用深藍，深藍底用珍珠白，黑白印刷用純黑。優先放在乾淨的單色底，避開紋理、文字和物件邊緣。</p>
+        <p>先前 76 mm 是表頭試印寬度。實際最小印刷尺寸仍需用指定紙張和設備原尺寸試印，確認肋骨、尾椎縫隙和襯線。螢幕色碼不直接當印刷色票。</p>
+      </div>
+    </details>
+    <details id="research">
+      <summary class="ww-ui">設計流程與查考來源</summary>
+      <div class="ww-prose">
+        <p>這輪停在基本識別。先選字、顏色、對齊及留白，再把它們合成一張排印校樣。選擇供下一次校訂，尚未寫進正式規範。</p>
+        @@SOURCES@@
+        <p>問卷與校樣可離線使用。只有主動點開來源連結才需要連網。字型以原生字款呈現，檔案內附字型授權。</p>
+      </div>
+    </details>
+    <div id="fonts-state" class="ww-sm" role="status" aria-live="polite"></div>
+  </div>
+</main>
+<script>
+@@ENGINE@@
+</script>
+<script>
+(() => {
+"use strict";
+@@DEFINITIONS@@
+@@ART@@
+@@CLIENT@@
+})();
+</script>
+</body>
+</html>
