@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Walking Whale · 英文主標誌定稿確認 02</title>
+<style data-ww-system>
+@@CSS@@
+</style>
+</head>
+<body class="ww-folio__review">
+<a href="#main" class="ww-skip-link">跳到校樣</a>
+@@VECTORS@@
+<header id="bar" class="ww-topbar" data-js hidden>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="count"></span></span>
+        <span class="ww-field__hint" data-q-savings role="status" aria-live="polite" aria-atomic="true">只確認這一款</span>
+      </div>
+      <nav class="ww-cluster ww-cluster--sm" aria-label="校樣與回覆">
+        <button id="view-reply" type="button" class="ww-btn ww-btn--secondary">回覆</button>
+      </nav>
+    </div>
+    <div data-q-meter class="ww-stack" role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true" focusable="false">
+        <rect height="10" width="100%" fill="currentColor" opacity=".14"/>
+        <rect height="10" width="0%" data-q-fill fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="ww-container ww-stack" id="main" tabindex="-1">
+  <div class="ww-stack ww-stack--xs">
+    <div class="ww-kicker" lang="en">Walking Whale　/　B5 × G3</div>
+    <h1>英文主標誌定稿確認</h1>
+    <p class="ww-ui">Marcellus 字標放大 8%，採用 B5 寬展字距與 G3 兩詞間隔。尾尖與頭頂齊高。</p>
+  </div>
+  <noscript>
+    <div class="ww-stack ww-stack--sm">
+      @@STATIC@@
+      <p class="ww-ui">是否採用 B5 × G3 作為新版英文主標誌？可回覆「採用」、「再修」或「還沒決定」。用瀏覽器開啟檔案可切換校樣、填寫及複製回覆。</p>
+    </div>
+  </noscript>
+  <div id="flow" data-js hidden>
+    <div class="ww-split">
+      <div class="ww-stack ww-stack--sm" role="group" aria-label="英文主標誌校樣">
+        <div class="ww-stack" id="plate" lang="en"></div>
+        <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+          <div class="ww-cluster ww-cluster--sm" role="group" aria-label="切換底色">@@TONES@@</div>
+          <label class="ww-check" id="rail-label"><input type="checkbox" id="rail" autocomplete="off"><span class="ww-sm">頭頂線</span></label>
+        </div>
+        <div class="ww-cluster ww-cluster--sm" role="group" aria-label="檢視尺寸和排印">@@SIZES@@</div>
+        <p id="caption" role="status" class="ww-field__hint"></p>
+      </div>
+      <div class="ww-stack ww-stack--sm">
+        <div>
+          <div class="ww-cluster ww-cluster--between">
+            <span class="ww-kicker">定稿決定　1 / 1</span>
+            <button class="ww-btn ww-btn--sm ww-btn--ghost" id="clear" type="button" disabled>清除本題</button>
+          </div>
+          <hr class="ww-divider ww-divider--strong">
+        </div>
+        <h2 tabindex="-1" id="decision">採用這一款英文主標誌嗎？</h2>
+        <fieldset class="ww-fieldset" aria-labelledby="decision select">
+          <legend id="select">單選　可只填備註</legend>
+          <div>@@ANSWERS@@</div>
+        </fieldset>
+        <details id="note">
+          <summary class="ww-ui">補充想法　<span class="ww-field__hint">選填</span></summary>
+          <label class="ww-field"><span class="ww-field__label">關於這版標誌</span>
+            <textarea id="memo" class="ww-textarea" rows="3" autocomplete="off"></textarea></label>
+        </details>
+        <button type="button" id="review" class="ww-btn ww-btn--primary">核對回覆</button>
+        <p class="ww-field__hint">這一題只確認英文標誌。答案不會自動儲存或送出，請先複製回覆再關閉。</p>
+      </div>
+    </div>
+  </div>
+  <section id="reply" aria-labelledby="reply-title" hidden>
+    <div class="ww-split">
+      <div class="ww-stack" id="final-plate" lang="en"></div>
+      <div class="ww-stack ww-stack--sm">
+        <h2 id="reply-title" tabindex="-1">核對回覆</h2>
+        <button id="return" type="button" class="ww-btn ww-btn--secondary" data-jump="decision">回到本題</button>
+        <label class="ww-field"><span class="ww-field__label">本次選擇與備註</span>
+          <textarea class="ww-textarea" id="response" rows="7" readonly autocomplete="off" spellcheck="false"></textarea>
+        </label>
+        <div class="ww-cluster">
+          <button id="copy" type="button" class="ww-btn ww-btn--primary">複製回覆</button>
+          <button id="manual" type="button" class="ww-btn ww-btn--secondary">手動全選</button>
+        </div>
+        <p class="ww-ui" id="copied" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <hr class="ww-divider">
+  <details>
+    <summary class="ww-ui">本次確認的範圍</summary>
+    <div class="ww-prose">
+      <p>直接沿用校樣 03 的 B5 × G3 外框。字標寬度為鯨骨的 1.24 倍。兩詞間隔約為大寫 H 高度的 0.97 倍。維持弧顎、前腳著地和一節節的尾椎。</p>
+      <p>「排印合看」沿用既選的 Marcellus 標題、Libre Baskerville 內文、IBM Plex Mono 編號與 Inter 圖說。下方文字僅供比較，與標誌分開使用。</p>
+      <p>160 px 只用來檢查螢幕縮小效果，單黑為模擬。實際紙張與設備仍會影響細部印刷。小尺寸圖示、其他版式與網站留待後續討論。</p>
+    </div>
+  </details>
+</main>
+<script>
+@@ENGINE@@
+</script>
+<script>
+(() => {
+"use strict";
+@@DATA@@
+@@PLATE@@
+@@TYPES@@
+@@FLOW@@
+})();
+</script>
+</body>
+</html>
