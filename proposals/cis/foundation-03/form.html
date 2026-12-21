@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Walking Whale · 基礎識別校樣 03 · 尾線與字距</title>
+<style data-ww-system>
+@@CSS@@
+</style>
+</head>
+<body class="ww-folio__review">
+<a href="#main" class="ww-skip-link">跳到校樣</a>
+@@VECTORS@@
+<header id="bar" class="ww-topbar" data-js hidden>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="count"></span></span>
+        <span class="ww-field__hint" data-q-savings role="status" aria-live="polite" aria-atomic="true">依回答自動精簡</span>
+      </div>
+      <nav class="ww-cluster ww-cluster--sm" aria-label="校樣與回覆">
+        <button id="view-proof" type="button" class="ww-btn ww-btn--ghost">合看</button>
+        <button id="view-reply" type="button" class="ww-btn ww-btn--secondary">回覆</button>
+        <button id="advance" type="button" class="ww-btn ww-btn--ghost ww-btn--icon" aria-label="切換題目" title="切換題目"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      </nav>
+    </div>
+    <div data-q-meter class="ww-stack" role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true" focusable="false">
+        <rect height="10" width="100%" fill="currentColor" opacity=".14"/>
+        <rect height="10" width="0%" data-q-fill fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="ww-container ww-stack" id="main" tabindex="-1">
+  <div class="ww-stack ww-stack--xs" id="intro">
+    <div class="ww-kicker" lang="en">Walking Whale　/　Identity 03</div>
+    <h1>尾線與字距</h1>
+    <p class="ww-ui">尾尖與頭頂齊高，Marcellus 字標放大 8%。這次只選字母之間、兩個詞之間各留多少空白。</p>
+  </div>
+  <noscript>
+    <div class="ww-stack">
+      <p class="ww-ui">目前為靜態預覽。您可以記下兩個代號回覆，或用瀏覽器開啟檔案再試選、合看與複製。</p>
+      @@STATIC@@
+    </div>
+  </noscript>
+  <div id="flow" data-js hidden>
+    <div class="ww-split">
+      <aside class="ww-stack ww-stack--sm" id="check" aria-label="姿態比較">
+        <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+          <div class="ww-cluster ww-cluster--sm" role="group" aria-label="對照上輪">
+            <button class="ww-btn ww-btn--sm ww-chip" data-scene="new" type="button" aria-pressed="true"><span class="ww-waterline__paper">本輪</span></button>
+            <button class="ww-btn ww-btn--sm ww-chip" data-scene="old" type="button" aria-pressed="false"><span>上輪 B</span></button>
+          </div>
+          <label class="ww-check"><input type="checkbox" id="line" autocomplete="off" checked><span class="ww-sm">頭頂線</span></label>
+        </div>
+        <div class="ww-figure__media"><div class="ww-stack" id="stage" lang="en"></div></div>
+        <p class="ww-sm" id="caption" role="status"></p>
+        <button id="open-proof" type="button" class="ww-btn ww-btn--secondary">與標題、內文合看</button>
+        <details>
+          <summary class="ww-ui">我會選 B3 × G2</summary>
+          <div class="ww-prose">
+            <p>字放大後，我喜歡讓第一個 W 和最後一個 E 各伸出一點。B3 留得下字母之間的空白，也讓兩端的字跟上方鯨骨有呼應。G2 讓人讀得出兩個詞，仍像一個名字。</p>
+            <p>如果希望字再收進骨架下方，我的第二選擇是 B2 × G2。到「合看」可以切換目前搭配、建議與上輪 B，試看不會改答案。</p>
+          </div>
+        </details>
+      </aside>
+      <div class="ww-stack ww-stack--sm" id="choices">
+        <div>
+          <div class="ww-cluster ww-cluster--between">
+            <p class="ww-kicker" id="where"></p>
+            <button id="clear" class="ww-btn ww-btn--sm ww-btn--ghost" type="button" disabled>清除本題</button>
+          </div>
+          <hr class="ww-divider ww-divider--strong">
+        </div>
+        <p id="notice" class="ww-sm" role="status" aria-live="polite" aria-atomic="true"></p>
+        @@QUESTIONS@@
+        <div class="ww-cluster ww-cluster--between">
+          <button type="button" id="prev" class="ww-btn ww-btn--secondary">上一題</button>
+          <button type="button" id="next" class="ww-btn ww-btn--primary">下一題</button>
+        </div>
+        <p class="ww-field__hint">回覆只留在這次開啟的頁面。關閉或重新整理前，請先複製文字。</p>
+      </div>
+    </div>
+  </div>
+  <section id="proof" aria-labelledby="proof-title" hidden>
+    <div class="ww-stack ww-stack--sm">
+      <div class="ww-stack ww-stack--xs">
+        <div class="ww-kicker" lang="en">Walking Whale　/　Spacing</div>
+        <h2 tabindex="-1" id="proof-title">合看字標與排印</h2>
+        <p id="basis" class="ww-sm" role="status"></p>
+      </div>
+      <div class="ww-split">
+        <div class="ww-stack ww-stack--sm">
+          <div class="ww-cluster ww-cluster--sm" role="group" aria-label="搭配切換">@@VERSIONS@@</div>
+          <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+            <div class="ww-cluster ww-cluster--sm" role="group" aria-label="校樣底色">@@TONES@@</div>
+            <label class="ww-check"><input type="checkbox" autocomplete="off" id="minimum"><span class="ww-sm">寬 160 px</span></label>
+          </div>
+          <div class="ww-figure__media"><div id="combined" lang="en" class="ww-stack"></div></div>
+          <p class="ww-sm" id="proof-note"></p>
+        </div>
+        <div class="ww-stack ww-stack--sm">
+          <div class="ww-cluster ww-cluster--between">
+            <button type="button" class="ww-btn ww-btn--secondary" data-resume>回到原題</button>
+            <button type="button" class="ww-btn ww-btn--primary" id="finish">核對回覆</button>
+          </div>
+          <p class="ww-field__label">您的選擇　點題目可修改</p>
+          <nav class="ww-stack ww-stack--xs" id="proof-list" aria-label="合看時修改選擇"></nav>
+          <details>
+            <summary class="ww-ui">合看備註　<span class="ww-field__hint">選填</span></summary>
+            <label class="ww-field"><span class="ww-field__label">關於尾線、字的大小或間距</span>
+              <textarea class="ww-textarea" id="overall" rows="3" autocomplete="off" placeholder="例如希望字再放大一點"></textarea></label>
+          </details>
+          <p class="ww-sm">沿用 Marcellus 正體標題、Libre Baskerville 內文與 1.62 倍行高。編號和日期用 IBM Plex Mono，圖說用 Inter。英文段落供比對排印使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="reply" hidden aria-labelledby="reply-title">
+    <div class="ww-stack">
+      <div class="ww-cluster ww-cluster--between">
+        <h2 tabindex="-1" id="reply-title">核對回覆</h2>
+        <button type="button" class="ww-btn ww-btn--secondary" data-resume>回到原題</button>
+      </div>
+      <div class="ww-split">
+        <div class="ww-stack ww-stack--sm">
+          <p class="ww-ui" id="answer-count"></p>
+          <label class="ww-field"><span class="ww-field__label">本次選擇與備註</span>
+            <textarea class="ww-textarea" id="response" readonly rows="8" autocomplete="off" spellcheck="false"></textarea></label>
+          <div class="ww-cluster">
+            <button type="button" id="copy" class="ww-btn ww-btn--primary">複製回覆</button>
+            <button type="button" id="select" class="ww-btn ww-btn--secondary">手動全選</button>
+          </div>
+          <p class="ww-ui" id="copied" role="status">貼回原對話即可。</p>
+        </div>
+        <div class="ww-stack ww-stack--sm">
+          <p class="ww-field__label">題目與未答項目　點選即可修改</p>
+          <nav class="ww-stack ww-stack--xs" id="reply-list" aria-label="填答摘要"></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="ww-divider">
+  <div class="ww-stack ww-stack--xs">
+    <details id="comparison">
+      <summary class="ww-ui">這次改了哪裡？</summary>
+      <div class="ww-prose">
+        <p>鯨尾從後段逐漸放平，尾尖與頭骨最高處落在同一條水平線上。頭骨、肋骨和著地的步姿沿用原稿。開啟「頭頂線」可核對這兩點。</p>
+        <p>把上一輪 B 的 Marcellus 字標等比例放大 8%，保留原來上下兩部分之間的空白。兩個 W 都沿用 B 的形狀。B4 × G3 保留上一輪的間距比例，另有「上輪 B」能看放大和放平之前的原圖。</p>
+        <p>各款都以相同的字高比較。B2 搭配原間隔 G3 時，字標等於新鯨骨的寬度。第二題會移動兩個詞，總寬也會隨之改變。兩題都能輕點圖樣選擇。</p>
+      </div>
+    </details>
+    <details>
+      <summary class="ww-ui">怎麼看字距和詞距？</summary>
+      <div class="ww-prose">
+        <p>W 和 A 的斜邊可以靠近。L 的上方較空，所以我把 K 和 E 往 L 靠了一點。兩組 A 和 L 的間隔一致。第一題切到「看局部」可以比較三對字母。</p>
+        <p>第二題只移動 WALKING 和 WHALE。間隔從 G 的最右側量到第二個 W 的最左側，以大寫 H 的高度當單位。切到「看局部」能看到兩詞交界。</p>
+        <p>這些都是校樣。選擇只供下一步修整，正式標誌檔維持原樣。單黑是螢幕預覽，實際印刷效果仍要試印。</p>
+      </div>
+    </details>
+  </div>
+</main>
+<script>
+@@ENGINE@@
+</script>
+<script>
+(() => {
+"use strict";
+@@DATA@@
+@@ART@@
+@@COMBO@@
+@@DEFINITIONS@@
+@@FLOW@@
+})();
+</script>
+</body>
+</html>
