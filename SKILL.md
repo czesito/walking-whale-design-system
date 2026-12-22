@@ -104,7 +104,7 @@ node scripts/copy-lint.mjs page.html
 
 ### 文字
 
-- 品牌語句一字不改：主張「先與人同行，再著手系統」、定位、tagline「理性為骨，人性為聲，生命為動」、工作原則「精準為先，溫度隨後」。中英不逐字對譯（content/brand.md）。
+- 品牌語句一字不改：主張「先與人同行，再著手系統」、定位、tagline「理性為骨，人性為聲，生命為動」。英文業務說明用「Bespoke AI systems and software」。工作原則「先聽懂，才做得準」留在內部，對外只用原主張。中英不逐字對譯（content/brand.md）。
 - 中文：稱讀者為「您」、用「台」不用「臺」、中英文與數字之間加半形空格、全形標點、標題不加句號、引號用「」（content/zh-tw.md）。
 - 英文：Chicago 加上 content/en.md 的例外、美式拼字、標題句首大寫（DR-009）。
 - 不用驚嘆號、不用 emoji、不誇大、不製造急迫感（content/voice.md）。

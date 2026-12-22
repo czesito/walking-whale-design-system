@@ -88,6 +88,24 @@ export function contracts(html) {
     }
   }
 
+  // Opt-in protected signature slots (DR-026). Check the structure, not
+  // just the declared image size. The caller may link the entire slot.
+  for (const n of all.filter(x => has(x, "ww-logo-slot") || has(x, "ww-logo-slot--sm"))) {
+    const inside = n.children.filter(x => x.tag !== "#text" || clean(x.text));
+    const img = inside[0];
+    if (!has(n, "ww-logo-slot") || inside.length !== 1 || img?.tag !== "img" ||
+        !has(img, "ww-logo") || !has(img, "ww-logo--stacked")) {
+      add(n, "logo-slot", "Reserve the slot for one complete stacked Walking Whale signature");
+      continue;
+    }
+    const small = has(n, "ww-logo-slot--sm");
+    if (small !== has(img, "ww-logo--sm")) add(n, "logo-slot", "Match the signature and slot sizes");
+    const source = img.attrs.get("src") || "";
+    if (/(?:^|\/)walking-whale-(?:icon|mark|avatar|favicon|wordmark(?!-stacked-))/.test(source)) {
+      add(img, "logo-slot", "A profile, skeleton or legacy wordmark cannot sign a protected slot");
+    }
+  }
+
   // ---------- growth layers (DR-014)
   for (const n of all.filter((x) => has(x, "ww-layers"))) {
     if (n.attrs.get("aria-hidden") !== "true") add(n, "layers", "ww-layers needs aria-hidden=\"true\"; the text carries the state");

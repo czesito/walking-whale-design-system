@@ -6,3 +6,18 @@
 .ww-logo--xl { --_h: 96px; }
 .ww-logo--stacked { height: auto; width: 220px; min-width: 160px; }
 .ww-logo--stacked.ww-logo--sm { width: 160px; }
+
+/* DR-026. These opt-in slots include the clear area outside the SVG.
+   Keep a flex item from silently shrinking the signature into its margin. */
+.ww-logo-slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  box-sizing: content-box;
+  width: 220px;
+  padding: 24px;
+}
+.ww-logo-slot--sm { width: 160px; padding: 18px; }
+.ww-logo-slot > .ww-logo--stacked { width: 100%; height: auto; }

@@ -1,0 +1,20 @@
+const el=id=>document.getElementById(id);
+const $=(s,p=document)=>p.querySelector(s);
+const all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+const text=(node,q)=>{if(node.textContent!==String(q))node.textContent=q;};
+const clamp=v=>Math.max(0,Math.min(1,v));
+const pad=i=>String(i+1).padStart(2,"0");
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const jumpTo=(y,animate=false)=>window.scrollTo({top:Math.max(0,Math.round(y)),behavior:animate&&!motion.matches&&!water.paused?"smooth":"instant"});
+const barHeight=()=>el("bar").offsetHeight;
+const topOf=n=>n.getBoundingClientRect().top+window.scrollY-barHeight();
+const position=(n,animate)=>jumpTo(topOf(n),animate);
+const focus=n=>n?.focus({preventScroll:true});
+let mode="tour";
+const defaults={entry:"invite",touch:"grip",service:"slice",layer:"0",process:"book",moment:"0",evidence:"file",file:"0",team:"plate",action:"solid",input:"frame",identity:"day",logoSize:"160",day:"article",note:"0",filter:"all"};
+const variants={...defaults};
+const setVariant=(id,v)=>{
+ variants[id]=v;
+ for(const n of all('[data-change="'+id+'"]'))n.setAttribute("aria-pressed",String(n.dataset.value===v));
+ for(const n of all('[data-panel="'+id+'"]'))n.hidden=n.dataset.value!==v;
+};

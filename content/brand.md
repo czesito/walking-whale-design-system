@@ -4,27 +4,45 @@
 
 ## 品牌語句
 
-本輪英文用語以 [bespoke 的用法](en.md#describing-the-work)為準。下表保留既有完整句，供版本核對。新的封面業務說明、工作原則與公開故事見[識別提案 03](../proposals/cis/key-visual-03/brand.md)，待校樣回覆後再更新完整句。
+依[識別校樣 03 的選擇](../decisions/DR-026-first-conversation.md)。英文工作介紹用 [bespoke](en.md#describing-the-work)，主張仍為「先與人同行，再著手系統」。
 
 | 角色 | 英文 | 中文 | 用在哪裡 |
 |---|---|---|---|
 | 主張 | We work with people before we work on systems. | 先與人同行，再著手系統 | 品牌最核心的一句話：首頁主標、簡報封面、自我介紹的結尾 |
 | 定位 | Walking Whale is a selective systems partner. | 走路鯨魚是慎選合作對象的系統夥伴 | 自我介紹的第一句、提案開頭、公司簡介 |
-| 業務說明 | Custom AI and software systems for ambitious teams who think in years, not quarters. | 為想走得長遠的團隊，打造客製化 AI 與軟體系統 | 說明我們做什麼：搜尋結果描述、社群簡介、名片背面 |
+| 業務說明 | Bespoke AI systems and software. | 為想走得長遠的團隊，打造客製化 AI 與軟體系統 | 水面封面、搜尋摘要、社群簡介、名片背面 |
 | Tagline | Scientific in structure. Human in voice. Alive in motion. | 理性為骨，人性為聲，生命為動 | 品牌簽名：簡報結尾、頁尾、品牌相關文件 |
-| 工作原則 | Precise first. Warm second. | 精準為先，溫度隨後 | 內部判準：寫作與設計的取捨，見 [voice.md](voice.md) |
+| 工作原則 | Precision begins with listening. | 先聽懂，才做得準 | 僅供內部判斷，見 [voice.md](voice.md)。對外只用原主張 |
 
 使用規則：
 
 1. 品牌語句當標題使用時不加句號；放進內文時，依句子加上句號。
 2. 中文與英文不逐字對譯。兩個版本各自是該語言裡最好的說法（DR-008）。
-3. 不改寫、不縮短這五句。需要其他說法時，用其他句子，不要改動這五句。
+3. 上表依各自情境使用。封面只放標誌和業務說明，主張留給介紹工作方式的段落。工作原則留在內部，避免把它當成第二句對外標語。
+
+## 怎麼邀請對方開口
+
+先讓夥伴想起多年才練成的一件本事。對方有時連要談什麼都不確定。請他帶我們看最近一次真實的判斷，問他當時還得親自確認什麼。把我們理解的順序說給他聽，一起找出例外，才知道系統應該在哪一刻幫忙。
+
+> Show us something you do in seconds that took years to learn.
+>
+> We look for partners who want to work together long after launch.
+
+用這兩句談經驗與長期合作意願。實際的服務範圍與責任另行說定。案例先寫夥伴的日常用法，讓讀者能對照自己的工作，從中判斷有沒有合作的空間。
 
 ## 名字的由來
 
 先有英文名 Walking Whale，才有中文名「走路鯨魚」。創辦人喜歡藍鯨，也喜歡把「走路」這個平常的動作，放在一頭鯨魚身上。標誌描繪的是鯨魚前腳剛好踏上地面的瞬間。
 
-The English name came first. Our founder loves blue whales and liked the idea of a whale doing something as ordinary as walking. Our logo catches the moment its front foot touches the ground.
+The English name came first. Our founder loves blue whales. What if one did something as ordinary as taking a walk?
+
+下面是這個名字後來長出的意思。一般介紹可以接著說到夥伴如何和我們一起讓深處的本事被看見。
+
+A blue whale is extraordinary long before anyone on shore sees it. Now imagine it taking a step.
+
+Some of the best work we know happens out of sight. We want to take that step with the people behind it.
+
+「鯨群」留在內部談信任時使用。對外稱夥伴或 *partners*，用雙方一起做過的事說明關係。
 
 ## 個性
 
