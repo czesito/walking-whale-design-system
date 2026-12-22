@@ -91,6 +91,33 @@
   --ww-letter-spacing-ui: 0em;
   --ww-letter-spacing-kicker: 0.1em;
   --ww-letter-spacing-label: 0.08em;
+  --ww-reading-family-display: "Marcellus", "Georgia", serif;
+  --ww-reading-family-body: "Libre Baskerville", "Georgia", serif;
+  --ww-reading-size-hero: clamp(2.625rem, 2.625rem + (100cqi - 28rem) * 22 / 448, 4rem);
+  --ww-reading-size-h1: clamp(2.125rem, 2.125rem + (100cqi - 28rem) * 14 / 448, 3rem);
+  --ww-reading-size-h2: clamp(1.625rem, 1.625rem + (100cqi - 28rem) * 8 / 448, 2.125rem);
+  --ww-reading-size-h3: clamp(1.3125rem, 1.3125rem + (100cqi - 28rem) * 4 / 448, 1.5625rem);
+  --ww-reading-size-quote: clamp(1.375rem, 1.375rem + (100cqi - 28rem) * 3 / 448, 1.5625rem);
+  --ww-reading-size-lede: 1.1875rem;
+  --ww-reading-size-body: var(--ww-font-size-body);
+  --ww-reading-size-caption: 0.875rem;
+  --ww-reading-size-index: var(--ww-font-size-sm);
+  --ww-reading-line-hero: 1.1;
+  --ww-reading-line-heading: 1.18;
+  --ww-reading-line-lede: 1.46;
+  --ww-reading-line-body: 1.62;
+  --ww-reading-line-quote: 1.36;
+  --ww-reading-line-caption: 1.48;
+  --ww-reading-line-index: 1.4;
+  --ww-reading-tracking-hero: -0.01em;
+  --ww-reading-tracking-number: 0.06em;
+  --ww-reading-tracking-category: 0.14em;
+  --ww-reading-measure: 52ch;
+  --ww-reading-gap-title: 1.25rem;
+  --ww-reading-gap-before: var(--ww-space-7);
+  --ww-reading-gap-after: var(--ww-space-3);
+  --ww-reading-gap-paragraph: 1em;
+  --ww-reading-gap-caption: 0.3125rem;
   --ww-layout-measure-body: 68ch;
   --ww-layout-container: 1180px;
   --ww-layout-container-narrow: 940px;
@@ -1163,6 +1190,118 @@ button.ww-chip:hover, a.ww-chip:hover { border-color: var(--ww-color-border-cont
   color: var(--ww-color-text-muted);
 }
 .ww-meta > * + *::before { content: "·"; margin-right: var(--ww-space-3); color: var(--ww-color-bone); }
+
+/* The English reading scale is opt-in. The container is the page or column,
+   before the 52ch body measure. All sizes share that one reference width. */
+.ww-reading:lang(en) {
+  container-type: inline-size;
+  min-inline-size: 0;
+  color: var(--ww-color-text-primary);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-synthesis: none;
+}
+.ww-reading:lang(en).ww-on-dark { color: var(--ww-color-text-on-dark); }
+.ww-reading:lang(en) :is(.ww-hero, h1, h2, h3):lang(en) {
+  font-family: var(--ww-reading-family-display);
+  font-style: normal;
+  font-weight: var(--ww-font-weight-regular);
+  line-height: var(--ww-reading-line-heading);
+  letter-spacing: 0;
+  color: inherit;
+  text-align: left;
+  text-wrap: balance;
+}
+.ww-reading:lang(en) h1:lang(en) { font-size: var(--ww-reading-size-h1); }
+.ww-reading:lang(en) h2:lang(en) { font-size: var(--ww-reading-size-h2); }
+.ww-reading:lang(en) h3:lang(en) { font-size: var(--ww-reading-size-h3); }
+.ww-reading:lang(en) .ww-hero:lang(en) {
+  font-size: var(--ww-reading-size-hero);
+  line-height: var(--ww-reading-line-hero);
+  letter-spacing: var(--ww-reading-tracking-hero);
+}
+/* Keep a phrase intact if it fits. Longer phrases can wrap internally.
+   Keep a real space between spans for speech, search and copy. */
+.ww-reading:lang(en) .ww-reading__phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+  text-wrap: balance;
+}
+.ww-reading:lang(en) :is(h1, h2, h3, .ww-hero) .ww-em:lang(en) {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--ww-color-text-emphasis);
+}
+.ww-reading:lang(en) .ww-prose:lang(en) {
+  display: flow-root;
+  max-width: var(--ww-reading-measure);
+  font: var(--ww-font-weight-regular) var(--ww-reading-size-body)/var(--ww-reading-line-body) var(--ww-reading-family-body);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.ww-reading:lang(en) .ww-prose:lang(en) > p { margin: 0; }
+.ww-reading:lang(en) .ww-prose:lang(en) > p + p { margin-top: var(--ww-reading-gap-paragraph); }
+.ww-reading:lang(en) .ww-prose:lang(en) > .ww-lede {
+  font: inherit;
+  font-size: var(--ww-reading-size-lede);
+  line-height: var(--ww-reading-line-lede);
+  color: inherit;
+  max-width: none;
+}
+.ww-reading:lang(en) h1:lang(en) + .ww-prose { margin-top: var(--ww-reading-gap-title); }
+.ww-reading:lang(en) .ww-prose > h2:lang(en) {
+  margin: var(--ww-reading-gap-before) 0 var(--ww-reading-gap-after);
+}
+.ww-reading:lang(en) .ww-prose > h3:lang(en) {
+  margin: calc(var(--ww-reading-gap-before) * .72) 0 calc(var(--ww-reading-gap-after) * .8);
+}
+.ww-reading:lang(en) .ww-prose > :is(h2,h3):lang(en) + * { margin-top: 0; }
+.ww-reading:lang(en) .ww-prose p em:lang(en) {
+  font-style: italic;
+  font-weight: var(--ww-font-weight-regular);
+}
+.ww-reading:lang(en) .ww-prose > p:has(> .ww-reading__run-in:first-child) { margin-top: var(--ww-space-5); }
+.ww-reading:lang(en) .ww-reading__run-in { font-weight: var(--ww-font-weight-semibold); }
+.ww-reading:lang(en) .ww-prose > .ww-reading__quote:lang(en) {
+  margin: calc(var(--ww-reading-gap-before) * .8) 0 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: var(--ww-reading-size-quote);
+  line-height: var(--ww-reading-line-quote);
+  text-wrap: balance;
+}
+.ww-reading:lang(en) .ww-kicker:lang(en),
+.ww-reading:lang(en) .ww-figure__no:lang(en) {
+  font: var(--ww-font-weight-regular) var(--ww-reading-size-index)/var(--ww-reading-line-index) var(--ww-font-family-mono);
+  color: var(--ww-color-text-secondary);
+  letter-spacing: 0;
+}
+.ww-reading:lang(en) .ww-kicker:lang(en) {
+  letter-spacing: var(--ww-reading-tracking-category);
+  margin-bottom: calc(var(--ww-space-5) / 2);
+  text-transform: uppercase;
+}
+.ww-reading:lang(en) .ww-kicker__no {
+  color: inherit;
+  font: inherit;
+  letter-spacing: var(--ww-reading-tracking-number);
+  margin-right: 0;
+}
+.ww-reading:lang(en) .ww-kicker__no::after { content: "/"; margin-inline: var(--ww-space-3); }
+.ww-reading:lang(en) .ww-figure__caption:lang(en) {
+  display: grid;
+  gap: var(--ww-reading-gap-caption);
+  margin: 0;
+  color: inherit;
+  font: var(--ww-font-weight-regular) var(--ww-reading-size-caption)/var(--ww-reading-line-caption) var(--ww-font-family-ui);
+  letter-spacing: 0;
+}
+.ww-reading:lang(en) .ww-prose a { color: var(--ww-color-text-secondary); }
+.ww-reading.ww-on-dark:lang(en) :is(.ww-hero, h1, h2, h3, .ww-prose, .ww-em, .ww-kicker, .ww-figure__no, a):lang(en) {
+  color: var(--ww-color-text-on-dark);
+}
 
 /* ---- components/toc ---- */
 /* Table of contents: mono section numbers, current section marked with an Abyss bar. */
@@ -2275,6 +2414,56 @@ html:has(.ww-folio__viewer[open]) { overflow: hidden; }
   .ww-folio__review .ww-topbar__inner .ww-field__label { font-size: var(--ww-font-size-sm); }
   .ww-folio__review .ww-folio__viewer .ww-btn { padding-inline: var(--ww-space-3); font-size: var(--ww-font-size-sm); }
 }
+
+/* Only the paper can scroll sideways when a reader requests a wider proof. */
+.ww-folio__paper { overflow-x: auto; overscroll-behavior-inline: contain; }
+/* A nonzero global reduced-motion duration can cascade through inherited
+   colors over several frames. A proof swaps both inks in one paint. */
+.ww-folio__paper :is(.ww-reading, .ww-reading *) { transition-property: none; }
+.ww-folio__paper > .ww-reading {
+  margin-inline: auto;
+  border-block: 1px solid var(--ww-color-border-decorative);
+}
+.ww-folio__paper[data-size="narrow"] > .ww-reading { inline-size: min(100%, 356px); }
+.ww-folio__paper[data-size="middle"] > .ww-reading { inline-size: 672px; }
+.ww-folio__paper[data-size="wide"] > .ww-reading { inline-size: 960px; }
+.ww-folio__page {
+  padding: 0 clamp(var(--ww-space-4), 10cqi - 1rem, 7.8%) var(--ww-space-7);
+}
+.ww-folio__signature {
+  display: grid;
+  justify-items: center;
+  padding-block: var(--ww-space-7);
+}
+.ww-folio__signature .ww-logo--stacked { width: clamp(160px, 25cqi, 220px); }
+.ww-folio__page .ww-hero {
+  padding-block: clamp(var(--ww-space-6), 4.25cqi, var(--ww-space-8));
+  border-block: 1px solid var(--ww-color-bone);
+  margin: 0 0 clamp(var(--ww-space-6), 4.25cqi, var(--ww-space-8));
+}
+.ww-folio__page .ww-prose > .ww-figure__caption:lang(en) {
+  border-top: 1px solid var(--ww-color-bone);
+  padding-top: var(--ww-space-4);
+  margin-top: var(--ww-space-7);
+}
+.ww-folio__review .ww-folio__setting {
+  display: flex;
+  align-items: center;
+  gap: var(--ww-space-2);
+  flex-wrap: wrap;
+}
+.ww-folio__setting .ww-select { width: auto; }
+.ww-folio__review .ww-folio__answers {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+.ww-folio__review .ww-folio__answers .ww-fieldset { min-inline-size: 0; }
+.ww-folio__review .ww-folio__answers .ww-check { padding-block: var(--ww-space-3); }
+.ww-folio__review .ww-folio__answers .ww-check:has(input:checked) { font-weight: var(--ww-font-weight-semibold); }
+.ww-folio__review .ww-folio__answers .ww-check .ww-field__hint { font-weight: var(--ww-font-weight-regular); }
+.ww-folio__review .ww-folio__answers .ww-check input { flex: none; }
+.ww-folio__review .ww-folio__answers legend { padding: 0; }
+.ww-folio__review .ww-folio__jump { scroll-margin-top: var(--ww-space-4); }
 
 /* ---- patterns/section-opener ---- */
 /* Section opener: numbered kicker, heading, rule, lede. */

@@ -121,6 +121,45 @@ export const tokens = {
     "kicker": "0.1em",
     "label": "0.08em"
   },
+  "reading": {
+    "family": {
+      "display": "\"Marcellus\", \"Georgia\", serif",
+      "body": "\"Libre Baskerville\", \"Georgia\", serif"
+    },
+    "size": {
+      "hero": "clamp(2.625rem, 2.625rem + (100cqi - 28rem) * 22 / 448, 4rem)",
+      "h1": "clamp(2.125rem, 2.125rem + (100cqi - 28rem) * 14 / 448, 3rem)",
+      "h2": "clamp(1.625rem, 1.625rem + (100cqi - 28rem) * 8 / 448, 2.125rem)",
+      "h3": "clamp(1.3125rem, 1.3125rem + (100cqi - 28rem) * 4 / 448, 1.5625rem)",
+      "quote": "clamp(1.375rem, 1.375rem + (100cqi - 28rem) * 3 / 448, 1.5625rem)",
+      "lede": "1.1875rem",
+      "body": "1.0625rem",
+      "caption": "0.875rem",
+      "index": "0.8125rem"
+    },
+    "line": {
+      "hero": 1.1,
+      "heading": 1.18,
+      "lede": 1.46,
+      "body": 1.62,
+      "quote": 1.36,
+      "caption": 1.48,
+      "index": 1.4
+    },
+    "tracking": {
+      "hero": "-0.01em",
+      "number": "0.06em",
+      "category": "0.14em"
+    },
+    "measure": "52ch",
+    "gap": {
+      "title": "1.25rem",
+      "before": "36px",
+      "after": "12px",
+      "paragraph": "1em",
+      "caption": "0.3125rem"
+    }
+  },
   "layout": {
     "measure-body": "68ch",
     "container": "1180px",

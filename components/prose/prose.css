@@ -34,3 +34,115 @@
   color: var(--ww-color-text-muted);
 }
 .ww-meta > * + *::before { content: "·"; margin-right: var(--ww-space-3); color: var(--ww-color-bone); }
+
+/* The English reading scale is opt-in. The container is the page or column,
+   before the 52ch body measure. All sizes share that one reference width. */
+.ww-reading:lang(en) {
+  container-type: inline-size;
+  min-inline-size: 0;
+  color: var(--ww-color-text-primary);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-synthesis: none;
+}
+.ww-reading:lang(en).ww-on-dark { color: var(--ww-color-text-on-dark); }
+.ww-reading:lang(en) :is(.ww-hero, h1, h2, h3):lang(en) {
+  font-family: var(--ww-reading-family-display);
+  font-style: normal;
+  font-weight: var(--ww-font-weight-regular);
+  line-height: var(--ww-reading-line-heading);
+  letter-spacing: 0;
+  color: inherit;
+  text-align: left;
+  text-wrap: balance;
+}
+.ww-reading:lang(en) h1:lang(en) { font-size: var(--ww-reading-size-h1); }
+.ww-reading:lang(en) h2:lang(en) { font-size: var(--ww-reading-size-h2); }
+.ww-reading:lang(en) h3:lang(en) { font-size: var(--ww-reading-size-h3); }
+.ww-reading:lang(en) .ww-hero:lang(en) {
+  font-size: var(--ww-reading-size-hero);
+  line-height: var(--ww-reading-line-hero);
+  letter-spacing: var(--ww-reading-tracking-hero);
+}
+/* Keep a phrase intact if it fits. Longer phrases can wrap internally.
+   Keep a real space between spans for speech, search and copy. */
+.ww-reading:lang(en) .ww-reading__phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+  text-wrap: balance;
+}
+.ww-reading:lang(en) :is(h1, h2, h3, .ww-hero) .ww-em:lang(en) {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--ww-color-text-emphasis);
+}
+.ww-reading:lang(en) .ww-prose:lang(en) {
+  display: flow-root;
+  max-width: var(--ww-reading-measure);
+  font: var(--ww-font-weight-regular) var(--ww-reading-size-body)/var(--ww-reading-line-body) var(--ww-reading-family-body);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.ww-reading:lang(en) .ww-prose:lang(en) > p { margin: 0; }
+.ww-reading:lang(en) .ww-prose:lang(en) > p + p { margin-top: var(--ww-reading-gap-paragraph); }
+.ww-reading:lang(en) .ww-prose:lang(en) > .ww-lede {
+  font: inherit;
+  font-size: var(--ww-reading-size-lede);
+  line-height: var(--ww-reading-line-lede);
+  color: inherit;
+  max-width: none;
+}
+.ww-reading:lang(en) h1:lang(en) + .ww-prose { margin-top: var(--ww-reading-gap-title); }
+.ww-reading:lang(en) .ww-prose > h2:lang(en) {
+  margin: var(--ww-reading-gap-before) 0 var(--ww-reading-gap-after);
+}
+.ww-reading:lang(en) .ww-prose > h3:lang(en) {
+  margin: calc(var(--ww-reading-gap-before) * .72) 0 calc(var(--ww-reading-gap-after) * .8);
+}
+.ww-reading:lang(en) .ww-prose > :is(h2,h3):lang(en) + * { margin-top: 0; }
+.ww-reading:lang(en) .ww-prose p em:lang(en) {
+  font-style: italic;
+  font-weight: var(--ww-font-weight-regular);
+}
+.ww-reading:lang(en) .ww-prose > p:has(> .ww-reading__run-in:first-child) { margin-top: var(--ww-space-5); }
+.ww-reading:lang(en) .ww-reading__run-in { font-weight: var(--ww-font-weight-semibold); }
+.ww-reading:lang(en) .ww-prose > .ww-reading__quote:lang(en) {
+  margin: calc(var(--ww-reading-gap-before) * .8) 0 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: var(--ww-reading-size-quote);
+  line-height: var(--ww-reading-line-quote);
+  text-wrap: balance;
+}
+.ww-reading:lang(en) .ww-kicker:lang(en),
+.ww-reading:lang(en) .ww-figure__no:lang(en) {
+  font: var(--ww-font-weight-regular) var(--ww-reading-size-index)/var(--ww-reading-line-index) var(--ww-font-family-mono);
+  color: var(--ww-color-text-secondary);
+  letter-spacing: 0;
+}
+.ww-reading:lang(en) .ww-kicker:lang(en) {
+  letter-spacing: var(--ww-reading-tracking-category);
+  margin-bottom: calc(var(--ww-space-5) / 2);
+  text-transform: uppercase;
+}
+.ww-reading:lang(en) .ww-kicker__no {
+  color: inherit;
+  font: inherit;
+  letter-spacing: var(--ww-reading-tracking-number);
+  margin-right: 0;
+}
+.ww-reading:lang(en) .ww-kicker__no::after { content: "/"; margin-inline: var(--ww-space-3); }
+.ww-reading:lang(en) .ww-figure__caption:lang(en) {
+  display: grid;
+  gap: var(--ww-reading-gap-caption);
+  margin: 0;
+  color: inherit;
+  font: var(--ww-font-weight-regular) var(--ww-reading-size-caption)/var(--ww-reading-line-caption) var(--ww-font-family-ui);
+  letter-spacing: 0;
+}
+.ww-reading:lang(en) .ww-prose a { color: var(--ww-color-text-secondary); }
+.ww-reading.ww-on-dark:lang(en) :is(.ww-hero, h1, h2, h3, .ww-prose, .ww-em, .ww-kicker, .ww-figure__no, a):lang(en) {
+  color: var(--ww-color-text-on-dark);
+}

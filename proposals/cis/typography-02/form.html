@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src data: 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Walking Whale　英文排印合樣 02</title>
+<link rel="stylesheet" href="@@FONTS@@">
+<style data-ww-system>
+@@CSS@@
+</style>
+<script id="licenses" type="text/plain">
+@@LICENSES@@
+</script>
+</head>
+<body class="ww-folio__review">
+<a class="ww-skip-link" href="#main">跳到合樣</a>
+<header class="ww-topbar" id="bar" data-interactive hidden>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="count">0 / 2</span></span>
+        <span class="ww-field__hint" data-q-savings role="status" aria-live="polite" aria-atomic="true">依回答自動精簡</span>
+      </div>
+      <nav class="ww-cluster ww-cluster--sm" aria-label="頁內導覽">
+        <button class="ww-btn ww-btn--ghost" type="button" data-to="main">合樣</button>
+        <button class="ww-btn ww-btn--ghost" type="button" data-to="specs">規格</button>
+        <button class="ww-btn ww-btn--secondary" type="button" data-to="reply">回覆</button>
+      </nav>
+    </div>
+    <div class="ww-stack" data-q-meter role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true" focusable="false">
+        <rect width="100%" height="10" fill="currentColor" opacity=".15"/>
+        <rect data-q-fill width="0%" height="10" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main id="main" class="ww-container ww-stack" tabindex="-1">
+  <div class="ww-stack ww-stack--xs">
+    <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-kicker" lang="en">Type　/　02</span>
+        <strong class="ww-ui">英文排印合樣</strong>
+      </div>
+      <div data-interactive hidden class="ww-folio__setting">
+        <label class="ww-visually-hidden" for="size">合樣寬度</label>
+        <select id="size" class="ww-select" autocomplete="off">
+          <option value="auto">依螢幕</option>
+          <option value="narrow">窄版</option>
+          <option value="middle">中版</option>
+          <option value="wide">寬版</option>
+        </select>
+        <label class="ww-check"><input type="checkbox" id="reverse" autocomplete="off"><span class="ww-sm">反白</span></label>
+      </div>
+    </div>
+    <p class="ww-sm">已套用 25 項選擇。故事為虛構範例。</p>
+    <p class="ww-field__hint" id="sizing" data-interactive hidden role="status"></p>
+    <p class="ww-field__hint" id="warning" role="alert" hidden></p>
+  </div>
+  <div class="ww-folio__paper" id="paper" role="region" aria-label="英文閱讀校樣" data-size="auto">
+@@ARTICLE@@
+  </div>
+  <div class="ww-folio__answers ww-stack">
+    <div class="ww-stack ww-stack--xs">
+      <h2>從篇名讀到圖說</h2>
+      <p class="ww-ui">標誌保留 B5 × G3 的寬字距。品牌主張在 people 之後停頓，讓讀者先讀完前半句。篇名回到 Marcellus 原生字距，和章名、小節共用 1.18 倍行高。</p>
+      <p class="ww-ui">導言比正文大 2 px，實際行高只相差 0.2 px。讀到正文時，眼睛每次往下移的距離幾乎一樣。</p>
+    </div>
+    <details class="ww-folio__jump" id="specs">
+      <summary class="ww-ui"><strong>核對目前字級和 25 項選擇</strong></summary>
+      <div class="ww-stack ww-stack--sm">
+        <div class="ww-stack ww-stack--xs" data-interactive hidden>
+          <p class="ww-sm" id="measures"></p>
+          <div class="ww-table-wrap">
+            <table class="ww-table">
+              <caption>此版的瀏覽器實測值，單位為 px</caption>
+              <thead><tr><th scope="col">用途</th><th class="ww-num" scope="col">字級</th><th class="ww-num" scope="col">行高</th><th class="ww-num" scope="col">字距</th></tr></thead>
+              <tbody id="readout"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="ww-sm">以下依校樣 01 的原題號排列。窄、寬版字級已固定，中間的標題和引句會隨版寬連續調整。正文維持原字級。</p>
+        @@CHOICES@@
+        <div class="ww-cluster" data-interactive hidden>
+          <button type="button" class="ww-btn ww-btn--secondary" data-to="main">回到合樣</button>
+          <button type="button" class="ww-btn ww-btn--secondary" data-to="reply">寫回覆</button>
+        </div>
+      </div>
+    </details>
+    <hr class="ww-divider ww-divider--strong">
+    <noscript><p class="ww-ui">這是靜態預覽。互動填答請在瀏覽器開啟 HTML。也可直接回覆「採用這份合樣」、「想調整」或「還沒決定」，並寫下想調整的位置。</p></noscript>
+    <section data-interactive hidden class="ww-stack ww-folio__jump" id="reply" aria-labelledby="reply-heading">
+      <h2 id="reply-heading" tabindex="-1">整篇讀完，這套排印合適嗎？</h2>
+      <div class="ww-stack ww-stack--xs" id="verdict">
+        <fieldset class="ww-fieldset" aria-labelledby="reply-heading decision-kind">
+          <legend id="decision-kind">單選　只確認英文閱讀排印</legend>
+          <div>
+            <label class="ww-check"><input type="radio" name="verdict" value="adopt" autocomplete="off"><span>可以，採用這份合樣</span></label>
+            <label class="ww-check"><input type="radio" name="verdict" value="edit" autocomplete="off"><span>想調整幾處，其餘保留</span></label>
+            <label class="ww-check"><input type="radio" name="verdict" value="open" autocomplete="off"><span>還沒決定</span></label>
+          </div>
+        </fieldset>
+        <p class="ww-field__hint" id="notice" role="status"></p>
+        <details>
+          <summary class="ww-ui">整體備註　<span class="ww-field__hint">選填</span></summary>
+          <label class="ww-field"><span class="ww-field__label">想保留的部分或其他意見</span>
+            <textarea id="verdict-text" rows="3" class="ww-textarea" autocomplete="off"></textarea>
+          </label>
+        </details>
+      </div>
+      <div class="ww-stack ww-stack--sm ww-folio__jump" id="areas">
+        <fieldset class="ww-fieldset">
+          <legend>哪些地方想再看一次？　可複選</legend>
+          <div>@@AREAS@@</div>
+        </fieldset>
+        <label class="ww-field"><span class="ww-field__label">想怎麼調整？　<span class="ww-field__optional">選填，也可只寫備註</span></span>
+          <textarea id="areas-text" rows="3" class="ww-textarea" autocomplete="off" placeholder="可以直接貼一小段英文，或註明哪個版寬"></textarea>
+        </label>
+      </div>
+      <div class="ww-stack ww-stack--sm">
+        <hr class="ww-divider">
+        <div class="ww-cluster ww-cluster--between">
+          <h3>核對回覆</h3>
+          <span class="ww-field__hint" id="answered"></span>
+        </div>
+        <nav aria-label="前往需要修改的回答" class="ww-cluster ww-cluster--sm" id="jumps"></nav>
+        <label class="ww-field"><span class="ww-field__label">可複製的文字</span>
+          <textarea class="ww-textarea" readonly id="response" spellcheck="false" rows="5" autocomplete="off"></textarea>
+        </label>
+        <div class="ww-cluster ww-cluster--sm">
+          <button type="button" class="ww-btn ww-btn--primary" id="copy">複製回覆</button>
+          <button type="button" class="ww-btn ww-btn--secondary" id="manual">手動全選</button>
+          <button type="button" class="ww-btn ww-btn--ghost" data-to="main">回看合樣</button>
+        </div>
+        <p id="status" class="ww-field__hint" role="status"></p>
+        <p class="ww-sm">離線使用，不會自動傳送或儲存。請在關閉前複製回覆，貼回對話。</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+@@ENGINE@@
+</script>
+<script>
+(() => {
+"use strict";
+const logos = @@LOGOS@@;
+const areas = @@LABELS@@;
+@@ACTIONS@@
+})();
+</script>
+</body>
+</html>

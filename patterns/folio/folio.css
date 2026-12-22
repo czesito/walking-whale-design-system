@@ -401,3 +401,53 @@ html:has(.ww-folio__viewer[open]) { overflow: hidden; }
   .ww-folio__review .ww-topbar__inner .ww-field__label { font-size: var(--ww-font-size-sm); }
   .ww-folio__review .ww-folio__viewer .ww-btn { padding-inline: var(--ww-space-3); font-size: var(--ww-font-size-sm); }
 }
+
+/* Only the paper can scroll sideways when a reader requests a wider proof. */
+.ww-folio__paper { overflow-x: auto; overscroll-behavior-inline: contain; }
+/* A nonzero global reduced-motion duration can cascade through inherited
+   colors over several frames. A proof swaps both inks in one paint. */
+.ww-folio__paper :is(.ww-reading, .ww-reading *) { transition-property: none; }
+.ww-folio__paper > .ww-reading {
+  margin-inline: auto;
+  border-block: 1px solid var(--ww-color-border-decorative);
+}
+.ww-folio__paper[data-size="narrow"] > .ww-reading { inline-size: min(100%, 356px); }
+.ww-folio__paper[data-size="middle"] > .ww-reading { inline-size: 672px; }
+.ww-folio__paper[data-size="wide"] > .ww-reading { inline-size: 960px; }
+.ww-folio__page {
+  padding: 0 clamp(var(--ww-space-4), 10cqi - 1rem, 7.8%) var(--ww-space-7);
+}
+.ww-folio__signature {
+  display: grid;
+  justify-items: center;
+  padding-block: var(--ww-space-7);
+}
+.ww-folio__signature .ww-logo--stacked { width: clamp(160px, 25cqi, 220px); }
+.ww-folio__page .ww-hero {
+  padding-block: clamp(var(--ww-space-6), 4.25cqi, var(--ww-space-8));
+  border-block: 1px solid var(--ww-color-bone);
+  margin: 0 0 clamp(var(--ww-space-6), 4.25cqi, var(--ww-space-8));
+}
+.ww-folio__page .ww-prose > .ww-figure__caption:lang(en) {
+  border-top: 1px solid var(--ww-color-bone);
+  padding-top: var(--ww-space-4);
+  margin-top: var(--ww-space-7);
+}
+.ww-folio__review .ww-folio__setting {
+  display: flex;
+  align-items: center;
+  gap: var(--ww-space-2);
+  flex-wrap: wrap;
+}
+.ww-folio__setting .ww-select { width: auto; }
+.ww-folio__review .ww-folio__answers {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+.ww-folio__review .ww-folio__answers .ww-fieldset { min-inline-size: 0; }
+.ww-folio__review .ww-folio__answers .ww-check { padding-block: var(--ww-space-3); }
+.ww-folio__review .ww-folio__answers .ww-check:has(input:checked) { font-weight: var(--ww-font-weight-semibold); }
+.ww-folio__review .ww-folio__answers .ww-check .ww-field__hint { font-weight: var(--ww-font-weight-regular); }
+.ww-folio__review .ww-folio__answers .ww-check input { flex: none; }
+.ww-folio__review .ww-folio__answers legend { padding: 0; }
+.ww-folio__review .ww-folio__jump { scroll-margin-top: var(--ww-space-4); }

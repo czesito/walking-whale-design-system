@@ -20,3 +20,15 @@
 
 - 文章標題用 `<h1>`，內文段落標題從 `<h2>` 開始。
 - 中文強調用 `<em>`，會顯示為粗體與 Tidal 色，不會變成斜體（DR-007）。
+
+## 英文閱讀校樣
+
+在頁面載入 `css/reading-fonts.css` 和 `dist/ww.css`。單篇使用 `<article lang="en" class="ww-reading">`。把 `ww-prose` 放在裡面，讓文章外框的可用寬度決定標題字級，內文另設 52ch 上限。沿用窄、寬兩個端點，標題與引句在外框 28rem 到 56rem 之間連續變化。
+
+- 大字用 `ww-hero`。標題以 `ww-em` 將一個詞換成潮藍正體。連續的 `ww-reading__phrase` 之間保留一個普通空格，需要換行時優先在詞組之間折行。
+- `ww-kicker__no` 放在 `ww-kicker` 開頭，輸入 `No. 02` 和句首大寫分類。分隔線與分類大寫由 CSS 處理。
+- 篇名用 h1，下一個元素為 `ww-prose`，其中依序放 `ww-lede`、h2、段落和 h3。正文 `em` 採原生斜體。第四層用 `<span class="ww-reading__run-in" role="heading" aria-level="4">` 放在段首。
+- 獨立書摘用 `ww-reading__quote`。圖說用 `ww-figure__caption`，先放 `ww-figure__no` 包住圖號和日期，再放文字。
+- 深色樣張加 `ww-on-dark`，並改用 Pearl 版定稿標誌。
+
+參考[可編輯的英文樣文](../../proposals/cis/typography-02/reading.html)。組裝時以定稿標誌的路徑替換 `@@LOGO@@`。

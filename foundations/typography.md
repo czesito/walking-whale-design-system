@@ -1,5 +1,11 @@
 # 字體
 
+## 英文閱讀排印校樣
+
+[英文合樣 02](../proposals/cis/typography-02/README.md) 套用校樣 01 選出的 25 項設定，包含 Marcellus、Libre Baskerville、Inter 和 IBM Plex Mono。以 `lang="en"` 搭配 [`ww-reading`](../components/prose/prose.prompt.md) 啟用。數值在 `tokens/tokens.json` 的 `reading` 群組，字型由 `css/reading-fonts.css` 載入。既有頁面與簡報沿用下方預設規格。
+
+## 既有預設
+
 > 四種聲音，同一個語調。
 > 數值的唯一來源是 `tokens/tokens.json`（預設）與 `tokens/lang-zh.json`（中文覆寫）。實際效果見 `specimens/index.html`。
 
