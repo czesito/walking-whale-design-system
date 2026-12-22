@@ -1,14 +1,15 @@
 # 按鈕與連結 Button and link
 
-## 英文識別 09 試用
+## 英文控制項
 
-[按鈕、連結與輸入](../../proposals/cis/actions-09/README.md) 延續一般前進用 A2、確認才用 A1 的層級。以下選用樣式供校樣，尚待採納。現有頁面可沿用原有類別。
+[DR-029](../../decisions/DR-029-controls.md) 已採用。新頁面先在共用容器加 `ww-controls`。取用[英文範例](button.html)中 `sample-en` 的結構和分筆 SVG。較早的 `ww-btn` 與 `ww-link` 仍可沿用。
 
-- `ww-action` 搭配 `ww-action__lead` 表示繼續閱讀或進入下一段。保留可讀的動詞、引線起點和 U2 分筆箭頭。前往錨點用連結，在原處切換內容用按鈕。
-- `ww-confirm` 和 `ww-confirm__end` 用在確認改動的動詞。按下後要表示處理中，防止重複執行。處理結果和可行的下一步留在同一處，保存失敗時保留原輸入。
-- `ww-reference` 供正文引用。潮藍加實線，連結文字直接說明所指資料。展開出處時保留回到原句的方法。
-- `ww-dispatch` 用於訊息輸入。空白停用，有字時線條接起來。以可讀名稱說明送出動作。不要給箭頭或按鈕加圖版的銅橘色。
-- 可從[標記產生器](../../proposals/cis/actions-09/control.mjs)取用。互動狀態見[逐字稿範例](../../proposals/cis/actions-09/reader.js)。比較版本只在問卷的 `data-controls` 範圍內切換。
+- N0 前進用 `ww-action`。先寫動詞，後接 `ww-action__lead` 與原寸 U2 箭頭。前往錨點用連結，在原地換段用按鈕。兩端保留空隙，不加起點或長引線。
+- C1 確認用 `ww-confirm` 和 `ww-confirm__end` 裡的分筆勾。等待時顯示動詞與 `aria-busy`，程式也要防止重複確認。執行結果以文字告知，失敗時保留草稿。
+- L0 內文用 `a.ww-reference`，潮藍加實底線。連結文字說明所指資料。若展開出處，保留回到原句的方法。
+- `ww-dispatch` 的封面與聊天範例都沿用 N0 的箭頭。外層按鈕設 `aria-label="Send message"`，空白時停用。操作範圍至少 44 × 44 px。銅橘留給插圖。
+- M2 慢收只控制視覺收尾。先處理操作，下一次動作可以中斷動畫。依裝置的減少動態設定直接定位。
+- [第 10 輪](../../proposals/cis/plates-10/README.md)有完整離線試用頁。下方是舊有頁面仍支援的按鈕層級。
 
 ## 何時使用
 

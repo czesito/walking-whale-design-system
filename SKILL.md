@@ -22,6 +22,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 | 圖文分欄、圖版與共用圖形 | [版面與圖形規範](foundations/visual-language.md)與[圖文編排](patterns/plate/plate.prompt.md)。依內容決定取景，水線只在適合時出現 |
 | 替服務、初談和案例圖版加色 | [DR-028](decisions/DR-028-illustration-ink.md) 的銅橘只放在圖面重點。人物圖用原印。可用[固定色 SVG](assets/downloads/Walking-Whale-Illustrations-09.zip)。不要把銅橘當作通用動作色 |
 | 畫圖版、用操作或分類圖示 | [圖庫規範](foundations/graphics.md)與[圖形清單](assets/graphics/manifest.json)。P2 留隙、M2 接面、U2 分筆各有用途。新圖示保留原寸 SVG 的筆畫，避免舊 `ww-icon` 覆寫。 |
+| 製作英文前進、確認、連結、訊息與工具欄位 | 依 [DR-029](decisions/DR-029-controls.md) 在 `ww-controls` 內用[分筆與落款](components/button/button.prompt.md)、[嵌題與就地改正](components/form/form.prompt.md)。線條的慢收可以中斷。 |
 | 設計有章節的首頁，或從服務連到案例 | [章節導覽](components/chapter-nav/chapter-nav.prompt.md)、[故事切換](components/story-switch/story-switch.prompt.md)和[案例標籤](components/project-meta/project-meta.prompt.md)。章名排得下的寬桌機用整列，觸控平板和窄欄只在右上角提供 A 潮線入口。詳見 [DR-027](decisions/DR-027-chapter-navigation.md) |
 | 放品牌頭像、分頁或主畫面圖示 | [DR-025 小圖規範](foundations/logo.md#頭像與分頁小圖)與[引用範例](tools/icon/USAGE.md)。共用 `assets/icon/` 的 B13 × D10 方形稿。保留全幅和全部骨節，依底色選用深藍或珍珠白。 |
 | 選顏色或字體 | [foundations/color.md](foundations/color.md)、[foundations/typography.md](foundations/typography.md)。只能用 token，不能自己調色 |

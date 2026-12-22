@@ -153,3 +153,24 @@ a.ww-reference:hover { color: var(--ww-color-abyss); text-decoration-thickness: 
   .ww-action__lead::before { background: ButtonText; }
   .ww-reference { text-decoration: underline; }
 }
+
+/* DR-029. N0, C1, L0, and the same split arrow for the two message inputs.
+   .ww-controls opts in. Older comparison pages retain their original ink. */
+.ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead {
+  width: 24px; justify-content: center; transition-duration: .91s;
+}
+.ww-controls .ww-action__lead::before,
+.ww-controls .ww-action__lead>span,.ww-controls .ww-action__join { display: none; }
+.ww-controls .ww-dispatch .ww-action__lead { transform: none; }
+.ww-controls .ww-dispatch:enabled:where(:hover,:focus-visible) .ww-action__lead { transform: translateX(3px); }
+.ww-controls :is(.ww-action,.ww-dispatch):active .ww-action__lead { transform: translateX(1px); transition-duration: .09s; }
+.ww-controls .ww-confirm .ww-confirm__end { transition: transform .91s cubic-bezier(.2,.7,.24,1); }
+.ww-controls .ww-confirm:active .ww-confirm__end { transition-duration: .09s; }
+.ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm)[aria-disabled="true"] { cursor: progress; }
+@media(prefers-reduced-motion: reduce) {
+  .ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead,.ww-controls .ww-confirm .ww-confirm__end {
+    transition: none; transform: none !important;
+  }
+}
+.ww-controls button.ww-confirm { color: var(--ww-color-pearl); }
+.ww-controls :is(.ww-on-dark,.ww-fw__dark) button.ww-confirm { color: var(--ww-color-abyss); }

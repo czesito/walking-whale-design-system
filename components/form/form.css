@@ -147,3 +147,31 @@
 @media (forced-colors: active) {
   .ww-writing--cover:focus-within { outline: 2px solid Highlight; }
 }
+
+/* DR-029. F2. An embedded, persistent label and a single V1 help slot.
+   The writing field still owns its outline. The message bar has no caption. */
+.ww-entry {
+  --entry-ground: var(--ww-color-pearl);
+  position: relative; padding-block-start: .8rem; min-width: 0; color: var(--ww-color-abyss);
+}
+.ww-entry>label {
+  font: 500 .89rem/1.46 var(--ww-font-family-ui); background: var(--entry-ground);
+  position: absolute; z-index: 1; inset: .14rem auto auto .57rem; padding-inline: .45rem;
+}
+.ww-entry .ww-writing { padding-block: .7rem .45rem; background: var(--entry-ground); }
+.ww-entry .ww-writing:focus-within { outline: none; box-shadow: inset 0 0 0 1px var(--writing-focus); }
+.ww-entry__help {
+  display: block; margin: .37rem 0 0; font: 400 .875rem/1.48 var(--ww-font-family-ui);
+  color: var(--ww-color-text-secondary); overflow-wrap: anywhere;
+}
+.ww-entry:has([aria-invalid="true"]) :is(label,.ww-entry__help) { color: var(--ww-color-status-danger); }
+.ww-entry .ww-writing select {
+  background-color: transparent; color: inherit; width: 100%; min-width: 0; min-height: 44px;
+  padding: .5rem .1rem; border: none; border-radius: 0; font: 400 1rem/1.5 var(--ww-font-family-ui);
+}
+.ww-entry .ww-writing select:focus { outline: none; }
+@media (forced-colors: active) {
+  .ww-entry .ww-writing:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+.ww-entry--long>label { display: block; position: static; padding-inline: 0; margin-bottom: .48rem; overflow-wrap: anywhere; }
+.ww-entry--long .ww-writing { padding-block: .33rem; }

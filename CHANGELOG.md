@@ -4,6 +4,11 @@
 
 ## 尚未發布
 
+### 控制項與互動圖版
+
+- [DR-029](decisions/DR-029-controls.md) 採用分筆前進、落款確認、底線連結、嵌題欄位、就地改正與慢收。英文範例的封面和聊天共用一支向右的分筆箭頭。
+- [第 10 輪](proposals/cis/plates-10/README.md) 在英文首頁與虛構的雙色印刷工坊比較圖版、引線、圖說、故事、搜尋與儲存回應。試用不會改動舊稿的預設樣式。
+
 ### 插圖配色與操作試稿
 
 - [DR-028](decisions/DR-028-illustration-ink.md) 採用銅橘局部著色，人物替代圖維持原印。新增 `color.illustration.accent`，引用 `color.chart.3`。附上[向量素材包](assets/downloads/Walking-Whale-Illustrations-09.zip)。

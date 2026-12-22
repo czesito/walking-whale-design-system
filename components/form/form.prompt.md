@@ -1,13 +1,13 @@
 # 表單 Form controls
 
-## 英文識別 09 試用
+## 英文控制項
 
-[試用稿](../../proposals/cis/actions-09/README.md) 保留兩種邊界。封面第一句用 `ww-writing ww-writing--cover`，只有一條長底線。工具欄位與對話用 `ww-writing`，四邊完整。既有表單用法不變。
+[DR-029](../../decisions/DR-029-controls.md) 採用 F2 嵌題與 V1 就地改正。可從[英文範例](form.html)的 `sample-en` 直接取用。原有表單不必一併切換。
 
-- 工具有可見標籤，欄位和提示用 ID 關聯。輸入字級至少 16 px。不要用 placeholder 代替標籤。封面與聊天的訊息框可用視覺隱藏的標籤，另有明確可讀的送出動作。
-- 首頁是對話邀請。按送出才進入對話。只有空白時停用送出。使用輸入法選字或按 Shift 與 Enter 換行時，保留草稿。
-- 需要修正時，用 `aria-invalid`、可讀說明與焦點指出欄位。保留前一次儲存值。成功時以文字搭配記號，讓人看得出是否可以復原。
-- [英文試稿](../../proposals/cis/actions-09/index.mjs)提供單行與多行結構。[輸入與復原](../../proposals/cis/actions-09/reader.js)及[封面與對話](../../proposals/cis/actions-09/contact.js)只作為離線操作示意。
+- 工具欄位用 `ww-entry`。依序是可見的 `label`、內有輸入元件的 `ww-writing`、單一 `ww-entry__help`。短欄名跨在框線上。長欄名加 `ww-entry--long` 另起一行。輸入至少 16 px，不依賴佔位文字。
+- `label[for]` 指向輸入欄位的 ID。以 `aria-describedby` 指向提示。出錯時把同一位置的提示換成做得到的修正方法，標記 `aria-invalid="true"` 並把焦點帶回第一個錯誤。修正後恢復原提示。
+- 封面第一句用 `ww-writing ww-writing--cover` 的長底線。聊天保留四邊框線。訊息框可以用視覺隱藏標籤。送出鍵使用[分筆箭頭](../button/button.prompt.md)，輸入法選字與 Shift 加 Enter 不送出。
+- [印刷工坊](../../proposals/cis/ww-cis-room-10.html)示範逐項修改、保留草稿、重試與復原。紙樣、數量加減與回應樣式仍屬提案。
 
 ## 何時使用
 
