@@ -10,6 +10,8 @@
 
 ## Class 與屬性
 
+英文文章和長篇案例使用 [`ww-reading`](../prose/prose.prompt.md#英文閱讀排印)。該區的 `ww-hero` 和標題使用 Marcellus，`ww-em` 是潮藍正體，`ww-prose` 內的導言和正文使用 Libre Baskerville，正文強調用原生斜體。其他版面的角色如下。
+
 | Class 或屬性 | 用途 |
 |---|---|
 | `ww-hero` | 最大的標題，用於 Hero，一頁一次 |

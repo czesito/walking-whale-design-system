@@ -1,10 +1,55 @@
 # 字體
 
-## 英文閱讀排印校樣
+## 英文閱讀排印
 
-[英文合樣 02](../proposals/cis/typography-02/README.md) 套用校樣 01 選出的 25 項設定，包含 Marcellus、Libre Baskerville、Inter 和 IBM Plex Mono。以 `lang="en"` 搭配 [`ww-reading`](../components/prose/prose.prompt.md) 啟用。數值在 `tokens/tokens.json` 的 `reading` 群組，字型由 `css/reading-fonts.css` 載入。既有頁面與簡報沿用下方預設規格。
+英文文章、案例與長篇說明採用 [DR-022](../decisions/DR-022-english-reading.md) 核准的合樣 02。可下載[離線閱讀版](../assets/downloads/Walking-Whale-English-Reading-v1.zip)或[可編輯素材包](../assets/downloads/Walking-Whale-English-Reading-source-v1.zip)。[珍珠白底](../specimens/reading-en.html)與[深藍反白](../specimens/reading-en-reverse.html)均由[同一份原稿](../components/prose/reading-en.html)產生。
+
+下表以瀏覽器根字級 16 px 為例。文章外框寬 448 px 以下用窄版，896 px 以上用寬版。中間連續變化，表中的中版是外框 672 px 時的數值。行高為字級的倍數。
+
+| 角色 | 字體與字重 | 窄版 px | 中版 px | 寬版 px | 行高 | 字距 em |
+|---|---|---:|---:|---:|---:|---:|
+| 扉頁大字 | Marcellus 400 | 42 | 53 | 64 | 1.10 | −0.01 |
+| 篇名 h1 | Marcellus 400 | 34 | 41 | 48 | 1.18 | 0 |
+| 章名 h2 | Marcellus 400 | 26 | 30 | 34 | 1.18 | 0 |
+| 小節 h3 | Marcellus 400 | 21 | 23 | 25 | 1.18 | 0 |
+| 導言 | Libre Baskerville 400 | 19 | 19 | 19 | 1.46 | 0 |
+| 正文 | Libre Baskerville 400 | 17 | 17 | 17 | 1.62 | 0 |
+| 段首小標 | Libre Baskerville 600 | 17 | 17 | 17 | 1.62 | 0 |
+| 獨立書摘 | Libre Baskerville 400 | 22 | 23.5 | 25 | 1.36 | 0 |
+| 題前編號 | IBM Plex Mono 400 | 13 | 13 | 13 | 1.40 | +0.06 |
+| 題前分類 | IBM Plex Mono 400 | 13 | 13 | 13 | 1.40 | +0.14 |
+| 圖號與日期 | IBM Plex Mono 400 | 13 | 13 | 13 | 1.40 | 0 |
+| 圖說 | Inter 400 | 14 | 14 | 14 | 1.48 | 0 |
+
+### 用字與留白
+
+- 短標、長標和正文共用左起線。以 `ww-reading__phrase` 標示詞組，詞組間保留空格。能排成一行時維持整行，窄欄優先在詞組之間換行。
+- 主張中的 people 使用潮藍正體。正文強調使用 Libre Baskerville Italic 400。第四層標題與段落第一行相接。
+- 篇名下方留 20 px。章名前 36 px、後 12 px。連續段落相隔 1 em（17 px），正文最寬 52 ch（隨附字型約 631 px）。
+- 編號與大寫分類放在篇名之前，兩者分別設定字距。圖號與日期同一行，圖說另起一行。
+- 珍珠白底用深藍主字、潮藍次要字與骨色細線。深藍底的字和標誌用珍珠白。標誌遵循[主標誌規格](logo.md)。
+
+### 套用
+
+```html
+<link rel="stylesheet" href="css/reading-fonts.css">
+<link rel="stylesheet" href="dist/ww.css">
+<article class="ww-reading" lang="en">
+  <p class="ww-kicker"><span class="ww-kicker__no">No. 02</span>Field notes</p>
+  <h1><span class="ww-reading__phrase">A note</span> <span class="ww-reading__phrase">in the margin</span></h1>
+  <div class="ww-prose">
+    <p class="ww-lede">Two books share a title, an author, and a shelf.</p>
+    <h2>The second copy</h2>
+    <p>The librarian sets both books on the desk.</p>
+  </div>
+</article>
+```
+
+樣式表放在頁面的 `head`，文章放在 `body`。保留 `css/reading-fonts.css` 到 `assets/fonts/reading/` 的相對位置。這四套字型和授權文字隨檔提供。數值見 [`reading` 群組](../tokens/tokens.json)，結構見[文章排版](../components/prose/prose.prompt.md)。
 
 ## 既有預設
+
+下列預設供中文、一般介面及原有版面使用。英文閱讀區以上方規格為準。
 
 > 四種聲音，同一個語調。
 > 數值的唯一來源是 `tokens/tokens.json`（預設）與 `tokens/lang-zh.json`（中文覆寫）。實際效果見 `specimens/index.html`。
@@ -49,7 +94,7 @@ Cormorant Garamond 不用在 18px 以下、表格或介面元件上。Mono 只�
 | `font.size.sm` | 0.8125rem | 13 | 說明文字、圖說 |
 | `font.size.kicker` | 英 0.75rem／中 0.8125rem | 12／13 | 區塊標籤 |
 
-字級只有這十級。官網目前寫死了 43 種字級，改版時全部要對應回這張表。
+共用預設有十個字級。英文閱讀使用獨立的 `reading.size` 設定。
 
 ## 中英差異
 

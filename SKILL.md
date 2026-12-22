@@ -53,6 +53,10 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 
 字體也可以改成連結 `css/fonts.css`，內容相同。英文頁把 `lang` 改成 `en`。同一頁混用兩種語言時，在換語言的元素上設定 `lang`，字體、行高、字距會自動切換（DR-006）。
 
+### 英文文章和案例
+
+英文閱讀區採用 [DR-022](decisions/DR-022-english-reading.md)。從[英文原稿](components/prose/reading-en.html)開始，載入 `css/reading-fonts.css` 與 `dist/ww.css`。用 `<article class="ww-reading" lang="en">` 包含篇名和 `ww-prose`。Marcellus 標題按語意斷行，強調詞用潮藍正體。Libre Baskerville 正文使用原生斜體強調。完整層級和間距見[英文閱讀排印](foundations/typography.md#英文閱讀排印)。
+
 ### 在 claude.ai artifact 裡
 
 Artifact 無法連到 repo 的檔案：

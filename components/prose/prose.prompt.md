@@ -21,7 +21,9 @@
 - 文章標題用 `<h1>`，內文段落標題從 `<h2>` 開始。
 - 中文強調用 `<em>`，會顯示為粗體與 Tidal 色，不會變成斜體（DR-007）。
 
-## 英文閱讀校樣
+## 英文閱讀排印
+
+英文文章、案例和長文依 [DR-022](../../decisions/DR-022-english-reading.md) 使用下列設定。
 
 在頁面載入 `css/reading-fonts.css` 和 `dist/ww.css`。單篇使用 `<article lang="en" class="ww-reading">`。把 `ww-prose` 放在裡面，讓文章外框的可用寬度決定標題字級，內文另設 52ch 上限。沿用窄、寬兩個端點，標題與引句在外框 28rem 到 56rem 之間連續變化。
 
@@ -31,4 +33,4 @@
 - 獨立書摘用 `ww-reading__quote`。圖說用 `ww-figure__caption`，先放 `ww-figure__no` 包住圖號和日期，再放文字。
 - 深色樣張加 `ww-on-dark`，並改用 Pearl 版定稿標誌。
 
-參考[可編輯的英文樣文](../../proposals/cis/typography-02/reading.html)。組裝時以定稿標誌的路徑替換 `@@LOGO@@`。
+直接複製[可編輯的英文樣文](reading-en.html)，保留字型、標誌和樣式表的相對路徑。完整數值見[英文閱讀規格](../../foundations/typography.md#英文閱讀排印)。

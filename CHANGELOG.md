@@ -4,6 +4,11 @@
 
 ## 尚未發布
 
+### 英文閱讀排印
+
+- [DR-022](decisions/DR-022-english-reading.md) 採用合樣 02 的 25 項設定。英文文章和長篇案例使用 `ww-reading`，保留既有介面、中文與簡報的預設排印。
+- [淺底與反白 HTML](assets/downloads/Walking-Whale-English-Reading-v1.zip) 可離線閱讀。[可編輯素材包](assets/downloads/Walking-Whale-English-Reading-source-v1.zip) 收錄樣文、樣式表、字型、授權與 B5 × G3 主標誌。
+
 ### 數位識別打樣
 
 - 新增可選用的[水面留白](patterns/waterline/waterline.prompt.md)與[案例圖版](patterns/folio/folio.prompt.md)版型。開場腳本由使用該版型的頁面另行載入。
