@@ -16,6 +16,8 @@
 
 [品牌小圖示提案 03　踏地與腳印](proposals/cis/icons-03/README.md) · [六款對照](proposals/cis/icons-03/shortlist.png) · [離線 HTML 問卷](proposals/cis/ww-cis-icons-03.zip)
 
+[品牌小圖示定稿校樣 04　踏地](proposals/cis/icons-04/README.md) · [三款對照](proposals/cis/icons-04/proof.png) · [離線 HTML 問卷](proposals/cis/ww-cis-icons-04.zip)
+
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 
 ## 內容

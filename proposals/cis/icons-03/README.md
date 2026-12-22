@@ -1,5 +1,7 @@
 # Walking Whale　踏地與腳印 03
 
+本輪首選為 K0B 踏地，縮小時保留細節，以外形辨認。B07 只取骨節疏密。後續見 [踏地定稿校樣 04](../icons-04/README.md)。
+
 [下載離線問卷](../ww-cis-icons-03.zip)　·　[手機預覽](mobile.png)　·　[取用單檔 HTML](../ww-cis-icons-03.html)
 
 **小圖示提案，尚未定稿。** [第 02 輪](../icons-02/README.md)選出 K0B 踏地。這次以它為原稿，畫了 12 款捲尾鯨骨與 12 款腳印。最後選一個圖形，頭像、分頁都使用相同的輪廓、比例與位置。這份校樣保留 [B5 × G3 英文主標誌](../../../foundations/logo.md)、現行小圖示及 [DR-024 共用圖庫](../../../foundations/graphics.md)。
