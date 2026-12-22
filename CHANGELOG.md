@@ -4,6 +4,11 @@
 
 ## 尚未發布
 
+### 圖文編排與共用圖形
+
+- [DR-023](decisions/DR-023-composition.md) 新增 `ww-composition`、`ww-columns` 和[圖文編排](patterns/plate/plate.prompt.md)。文章、圖版和對照資料依可用寬度分欄，原有版面不變。
+- [互動手冊 01](proposals/cis/structure-01/README.md) 提供實際格線、留白、圖版分層、三組分類圖形和紀錄卡試作。[使用規格](foundations/visual-language.md)區分設計分支採用的規則和仍需驗證的畫法。
+
 ### 英文閱讀排印
 
 - [DR-022](decisions/DR-022-english-reading.md) 採用合樣 02 的 25 項設定。英文文章和長篇案例使用 `ww-reading`，保留既有介面、中文與簡報的預設排印。

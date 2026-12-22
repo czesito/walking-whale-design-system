@@ -1,6 +1,6 @@
 ---
 name: walking-whale-design-system
-description: Walking Whale design system. Use for any Walking Whale output — web pages, artifacts, 3:2 slide decks, documents, product UI, copy in zh-TW or English. Covers tokens, 30 components, 10 page patterns, 16 slide layouts with a deck runtime, the growth-layer signature element, logo use, voice and writing rules, and a validator for generated HTML. 走路鯨魚設計系統
+description: Walking Whale design system. Use for any Walking Whale output — web pages, artifacts, 3:2 slide decks, documents, product UI, copy in zh-TW or English. Covers tokens, 30 components, 11 page patterns, 16 slide layouts with a deck runtime, the growth-layer signature element, logo use, voice and writing rules, and a validator for generated HTML. 走路鯨魚設計系統
 ---
 
 # Walking Whale Design System
@@ -19,6 +19,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 | 做頁面或 artifact | 本檔 → [components/index.json](components/index.json) 與 [patterns/index.json](patterns/index.json)（`use` 欄說明何時用）→ 用到的元件 `*.prompt.md` → 需要時看同目錄的 `*.html` 範例 |
 | 寫文案 | [content/brand.md](content/brand.md) → [content/voice.md](content/voice.md) → [content/zh-tw.md](content/zh-tw.md) 或 [content/en.md](content/en.md) → [content/glossary.csv](content/glossary.csv) |
 | 放 logo | [foundations/logo.md](foundations/logo.md) |
+| 圖文分欄、圖版與共用圖形 | [版面與圖形規範](foundations/visual-language.md)與[圖文編排](patterns/plate/plate.prompt.md)。操作圖示和品牌小圖示各自驗證，分類試作只用於類別 |
 | 選顏色或字體 | [foundations/color.md](foundations/color.md)、[foundations/typography.md](foundations/typography.md)。只能用 token，不能自己調色 |
 | 改系統本身 | [README.md](README.md) 的「修改」與 [decisions/](decisions/README.md) |
 

@@ -1,0 +1,142 @@
+  <section id="plates" data-chapter tabindex="-1" class="ww-plates__section" aria-labelledby="title-plates">
+    @@HEAD_DRAWING@@
+    <div class="ww-plates__lab">
+      <div class="ww-plates__controls" data-live hidden>
+        @@SUBJECT_1@@
+        @@INK_KEYS@@
+      </div>
+      <div class="ww-plates__controls" data-live hidden>
+        @@PASS_KEYS@@
+        <label class="ww-check" id="leader-control"><input id="leaders" type="checkbox" checked autocomplete="off"><span>引線標註</span></label>
+      </div>
+      <div id="illustrations" class="ww-stack ww-stack--lg" data-detail="all" data-ink="two">
+        @@PLATES@@
+      </div>
+      <div class="ww-columns ww-columns--pair ww-plates__notes ww-plates__aside">
+        <div class="ww-stack ww-stack--xs">
+          <h3>哪些線要留下？</h3>
+          <p id="line-note" aria-live="polite">排線跟著紙張、釉面和金屬的轉折走。亮面保留紙色，轉暗才加密。拿掉排線時，還能看出接縫和受力的位置。</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <h3>怎麼指出細節？</h3>
+          <p id="annotation-note">圖寬足夠時，用一個圓點、一段斜線和水平托線。小於 640 px，改為圖上編號和圖下對照。單張最多五處。</p>
+        </div>
+      </div>
+      <p class="ww-plates__caption">水面留白在這裡是取景的辦法。物件下方留一段水平的陰影，另一側留給文字。書脊、圈足和晶片接腳各有形狀，無須在每件物品上再加一條浪。</p>
+      <details>
+        <summary>繪製下一張圖版時，用哪一種線？</summary>
+        <ul class="ww-plates__list">
+          <li><strong>輪廓</strong>在 960 × 600 的畫板上，主輪廓多用 2.5 至 3.6 單位。只畫外緣和主要面，第一眼要能說出物件名稱。</li>
+          <li><strong>結構</strong>用約 1.5 至 2.4 單位說清組合方式。接近的兩個面靠紙色分開。反白時留出底色，維持同樣的空隙。</li>
+          <li><strong>明暗</strong>亮面留空。細線以 0.8 至 1.5 單位為起點，沿物面改變疏密。縮小後若出現干擾紋，先關掉這一層。</li>
+          <li><strong>標註</strong>圖版線條隨物件縮放，引線則維持螢幕上 1 px。先決定讀者該看哪裡，才選擇圓點的位置。</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="symbols" data-chapter tabindex="-1" class="ww-plates__section" aria-labelledby="title-symbols">
+    @@HEAD_SCALE@@
+    <div class="ww-plates__lab">
+      <figure id="family" class="ww-stack ww-stack--sm">
+        @@FAMILY@@
+        <figcaption class="ww-plates__caption">三個物件從圖版縮到分類符號。每一排小圖都用原寸顯示。下方可以分別拆開看。</figcaption>
+      </figure>
+      <div class="ww-plates__controls" data-live hidden>
+        @@SUBJECT_2@@
+        @@SIZE_KEYS@@
+      </div>
+      <div class="ww-columns ww-columns--pair ww-plates__pair">
+        <div class="ww-stack ww-stack--sm">
+          <div class="ww-plates__construction" id="construction">
+            @@BIG_SYMBOLS@@
+          </div>
+          <label class="ww-check" data-live hidden><input id="guides" type="checkbox" checked autocomplete="off"><span>顯示安全邊界與中心線</span></label>
+        </div>
+        <div class="ww-stack">
+          <h3>先看實際大小</h3>
+          <div class="ww-plates__sizes" id="actual">
+            @@NATIVE_SYMBOLS@@
+          </div>
+          <p id="icon-note">@@BOOK_NOTE@@</p>
+          <p class="ww-plates__caption" id="icon-metrics" role="status">24 px 畫板，線寬 1.5 px，每邊至少留 2 px。</p>
+          <div class="ww-plates__compare" id="comparison">
+            @@COMPARE@@
+          </div>
+        </div>
+      </div>
+      <div class="ww-columns ww-columns--pair ww-plates__notes ww-plates__aside">
+        <p><strong>試作規則</strong>　開放筆畫用平端，轉角用圓接。16、24、32 px 分別試 1.25、1.5、2 px 線寬。安全邊界依序是 1.5、2、3 px。尺寸含邊界，圖示外另留操作區。</p>
+        <p><strong>使用邊界</strong>　這三個符號只用來辨識類別。技術圖要標出正確的接腳數，文件要有完整署名。未來的操作圖示和品牌小圖示分開驗證。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="component" data-chapter tabindex="-1" class="ww-plates__section" aria-labelledby="title-component">
+    @@HEAD_COMPONENT@@
+    <div class="ww-plates__lab">
+      <div class="ww-plates__controls" data-live hidden>
+        @@SUBJECT_3@@
+        <label class="ww-check"><input id="mono" type="checkbox" autocomplete="off"><span>單色檢查</span></label>
+      </div>
+      <div class="ww-composition">
+        <div class="ww-columns">
+          <div id="records" class="ww-columns__first ww-stack">
+            @@RECORDS@@
+          </div>
+          <div class="ww-columns__second ww-stack">
+            <h3>同一套規則如何延伸</h3>
+            <ul class="ww-plates__list">
+              <li><strong>定住邊界</strong>可單獨引用的紀錄以 2 px 深藍頂線開頭，其他邊 1 px。圓角 2 px，內距 22 px，層級不靠投影。</li>
+              <li><strong>讓圖形有分工</strong>左側圖形回答「這是什麼」，右側文字回答「處理到哪裡」。操作按鈕寫明下一個動作。</li>
+              <li><strong>讓顏色退場試試</strong>按下英文按鈕，再切到單色。完成時圓點換成勾，狀態與動詞也會改變。</li>
+            </ul>
+            <p class="ww-plates__caption">三筆都是本機示例。切換題材會保留各自狀態，按 Undo review 可還原，關閉檔案後清除。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" data-chapter tabindex="-1" class="ww-plates__section" aria-labelledby="title-rules">
+    @@HEAD_PRACTICE@@
+    <div class="ww-plates__lab">
+      <div class="ww-columns ww-columns--pair ww-plates__pair">
+        <div class="ww-stack ww-stack--sm">
+          <h3>現在可以直接用</h3>
+          <ul class="ww-plates__list">
+            <li><strong>外框和起線</strong>先用可用寬度選欄數，再決定主次。圖說跟圖、正文跟標題，兩邊各有一條穩定的起線。</li>
+            <li><strong>字與顏色</strong>沿用 Marcellus、Libre Baskerville、IBM Plex Mono、Inter。珍珠白為底，深藍承擔主訊息，潮藍標出次要資訊。骨色只畫裝飾細線，綠色配狀態文字。</li>
+            <li><strong>識別元素</strong>完整標誌負責署名。引線用來定位，頁首的年層跟著目前章節變化。進度必須另有文字。</li>
+          </ul>
+        </div>
+        <div class="ww-stack ww-stack--sm">
+          <h3>下一個元件的檢查順序</h3>
+          <ol class="ww-plates__list">
+            <li><strong>01</strong>遮住標誌，還能從字、留白、線條和編號認出同一個品牌嗎？</li>
+            <li><strong>02</strong>拿掉明暗、顏色和可省的線，仍知道這是什麼、現在的狀態和能做的事嗎？</li>
+            <li><strong>03</strong>放進最窄的欄位、換成較長的文字、放大兩倍，順序和焦點還清楚嗎？</li>
+            <li><strong>04</strong>圖示是否以原寸辨認過？滑鼠、鍵盤和手指是否都能操作？</li>
+          </ol>
+        </div>
+      </div>
+      <div class="ww-plates__aside ww-stack ww-stack--sm">
+        <h3>下一步先做哪裡？</h3>
+        <p>我建議下一輪先用「查找、篩選、切換、確認」驗證操作圖示。等相近動作在同一列仍能分辨，再擴成圖示庫和元件。品牌小圖示另做輪廓探索，最後再進入動態與完整載體。</p>
+        <details>
+          <summary>查看設計依據與交付範圍</summary>
+          <div class="ww-stack ww-stack--sm">
+            <p>本版承接走路鯨魚的標本卡、年層、引線、B5 × G3 主標誌與英文閱讀排印。頁中的線稿和圖形都是本次用向量路徑繪製的虛構示例。</p>
+            <p>參考 <a href="https://www.ibm.com/design/language/2x-grid/">IBM 的版面格線</a>與<a href="https://www.ibm.com/design/language/iconography/ui-icons/design/">圖示設計規格</a>，把版面對齊和小尺寸的視覺修正分開處理。<a href="https://www.pentagram.com/work/mit-media-lab">Pentagram 為 MIT Media Lab 做的識別</a>則提供一個參考，讓不同主題共用構成規則。</p>
+            <p>本次欄數、比例、線寬與簡化順序依走路鯨魚的現有間距與樣文設計。線稿是物件辨識示意，未標示真實比例或加工尺寸。</p>
+          </div>
+        </details>
+        <div class="ww-cluster" data-live hidden>
+          <button class="ww-btn ww-btn--secondary" id="copy" type="button">複製製作規格</button>
+          <a class="ww-btn ww-btn--ghost" href="#opening">回到開頭</a>
+        </div>
+        <label class="ww-field" hidden id="fallback"><span class="ww-field__label">可手動複製</span><textarea id="plain" class="ww-textarea" readonly rows="9"></textarea></label>
+        <p id="copy-state" role="status" class="ww-plates__caption"></p>
+      </div>
+    </div>
+  </section>

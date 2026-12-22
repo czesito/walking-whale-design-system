@@ -8,6 +8,8 @@
 
 [英文閱讀排印定稿](foundations/typography.md#英文閱讀排印) · [離線 HTML，淺底與反白](assets/downloads/Walking-Whale-English-Reading-v1.zip) · [可編輯素材包](assets/downloads/Walking-Whale-English-Reading-source-v1.zip)
 
+[圖文編排與共用圖形](foundations/visual-language.md) · [版面與圖形手冊 01](proposals/cis/structure-01/README.md) · [離線 HTML](proposals/cis/ww-cis-structure-01.zip) · [可編輯 SVG 與原稿](proposals/cis/ww-cis-structure-source-01.zip)
+
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 
 ## 內容
@@ -18,7 +20,7 @@
 | [`css/`](css/) | 手寫的基礎樣式、文字樣式、字體載入，只使用 token |
 | [`dist/`](dist/) | 產生物，不要手改：`tokens.css`、`ww.css`（tokens、基礎樣式、所有元件與模式）、`tokens.ts`、`ww.js`；簡報用的 `ww-deck.css`、`ww-deck.js`，以及自帶樣式的範例簡報 `deck-zh.html`、`deck-en.html` |
 | [`components/`](components/) | 元件：每個目錄有 `.css`、中英範例 `.html`、給 Claude 的 `.prompt.md`；順序見 `index.json` |
-| [`patterns/`](patterns/) | 頁面模式包含 Hero、水面留白、案例圖版、區塊開頭、服務、流程步驟、案例、團隊、CTA 與聯絡 |
+| [`patterns/`](patterns/) | 頁面模式包含 Hero、水面留白、案例圖版、圖文編排、區塊開頭、服務、流程步驟、案例、團隊、CTA 與聯絡 |
 | [`slides/`](slides/) | 3:2 簡報：引擎、16 種版型與頁內互動，各有 `.css` 與 `.prompt.md`；`src/` 是中英範例簡報的原始檔（DR-019） |
 | [`js/`](js/) | 選用的小型互動：浮現動畫、Drawer、篩選、閱讀進度、通知。沒有它頁面也能正常使用 |
 | [`assets/`](assets/) | [英文主標誌](assets/wordmark/walking-whale-wordmark-stacked-abyss.svg)、[反白版](assets/wordmark/walking-whale-wordmark-stacked-pearl.svg)、[黑白印刷版](assets/wordmark/walking-whale-wordmark-stacked-black.svg)、骨架圖版與 icon。見 [Logo 規格](foundations/logo.md) |
@@ -30,6 +32,8 @@
 | [`specs/`](specs/) | 範圍與功能規格 |
 
 ## 使用
+
+圖文版面可從[圖文編排範例](patterns/plate/plate.html)開始。`ww-composition` 依內容可用寬度切換 4、8、12 欄，細節見 [DR-023](decisions/DR-023-composition.md)。三組分類圖形供試作，尚未納入通用圖示庫。
 
 英文文章和長文案例採用 [DR-022](decisions/DR-022-english-reading.md)。複製[英文原稿](components/prose/reading-en.html)，以 `lang="en"` 和 `ww-reading` 包住篇名與內文，載入 `css/reading-fonts.css` 和 `dist/ww.css`。配套字型隨檔提供。
 

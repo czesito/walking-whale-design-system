@@ -40,6 +40,47 @@
 .ww-split--start { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .ww-split--aside { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); }
 .ww-split--center { align-items: center; }
+
+/* DR-023. Editorial columns follow their container, including inside a sidebar.
+   A single column always follows DOM order. Full-width children can span both. */
+.ww-composition { container: ww-composition / inline-size; min-inline-size: 0; }
+.ww-columns {
+  --_cols: 4;
+  --_gutter: var(--ww-space-4);
+  --_first: 4;
+  --_second: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  column-gap: var(--_gutter);
+  row-gap: var(--ww-space-6);
+  align-items: start;
+  position: relative;
+}
+.ww-columns > * { min-inline-size: 0; grid-column: 1 / -1; }
+.ww-columns > .ww-columns__first { grid-column: span var(--_first); }
+.ww-columns > .ww-columns__second { grid-column: span var(--_second); }
+.ww-columns--center { align-items: center; }
+@container ww-composition (min-width: 640px) {
+  .ww-columns { --_cols: 8; --_gutter: var(--ww-space-5); --_first: 5; --_second: 3; }
+  .ww-columns--plate { --_first: 3; --_second: 5; }
+  .ww-columns--pair { --_first: 4; --_second: 4; }
+}
+@container ww-composition (min-width: 960px) {
+  .ww-columns { --_cols: 12; --_first: 7; --_second: 5; }
+  .ww-columns--plate { --_first: 5; --_second: 7; }
+  .ww-columns--pair { --_first: 6; --_second: 6; }
+}
+/* One repeated strip occupies one column plus its following gutter. */
+[data-ww-grid="on"] .ww-columns::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--ww-color-tidal) calc(100% - var(--_gutter)), transparent 0)
+    0 0 / calc((100% + var(--_gutter)) / var(--_cols)) 100%;
+  opacity: .115;
+}
 @media (max-width: 860px) {
   .ww-split, .ww-split--start, .ww-split--aside { grid-template-columns: minmax(0, 1fr); gap: var(--ww-space-6); }
 }

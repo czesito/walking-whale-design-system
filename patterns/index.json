@@ -20,6 +20,12 @@
       "use": "可翻閱的案例、服務索引、圖說與長文閱讀"
     },
     {
+      "name": "plate",
+      "zh": "圖文編排",
+      "en": "Illustrated plate",
+      "use": "共用格線的英文圖文版面、分層線稿與物件標註"
+    },
+    {
       "name": "section-opener",
       "zh": "區塊開頭",
       "en": "Section opener",

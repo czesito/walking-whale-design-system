@@ -28,7 +28,19 @@
 | `layout.measure-body` | 68ch，中文 34em | 內文的最大行長。中文約每行 34 字 |
 | `layout.section-gap` | 56px | 區塊上下留白（`ww-section`） |
 
-斷點不做成 token，固定三個：640px（一欄）、860px（兩欄改一欄、topbar 改成選單）、960px（四欄與三欄改兩欄）。引線標註另外以圖本身的寬度 640px 切換（container query，DR-015）。
+一般頁面沿用 640px、860px、960px 三個視窗斷點，分別控制卡片單欄、兩欄與導覽收合、以及多欄改兩欄。英文閱讀區採 [DR-022](../decisions/DR-022-english-reading.md) 的 52ch 上限、1em 段距和篇名後 1.25rem 的留白。
+
+### 圖文編排
+
+[DR-023](../decisions/DR-023-composition.md) 的 `ww-composition` 依容器內部的可用寬度決定欄數。`ww-columns` 預設以主文為重。右側需要較大的圖版時用 `ww-columns--plate`，比較兩項資料用 `ww-columns--pair`。
+
+| 可用寬度 | 欄數 | 欄距 | 主文優先 | 主圖優先 | 等量比較 |
+|---|---|---|---|---|---|
+| 小於 640px | 4 | 16px | 上下各 4 | 上下各 4 | 上下各 4 |
+| 640px 起，小於 960px | 8 | 22px | 5 ＋ 3 | 3 ＋ 5 | 4 ＋ 4 |
+| 960px 起 | 12 | 22px | 7 ＋ 5 | 5 ＋ 7 | 6 ＋ 6 |
+
+上下排列時列距 28px。引線標註另按圖本身寬度在 640px 切換，見 [DR-015](../decisions/DR-015-leader-line-annotation.md)。[圖文編排與共用圖形](visual-language.md)列出起線、間距及線條的用法。
 
 ## 圓角
 

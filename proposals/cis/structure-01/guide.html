@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src data: 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Walking Whale　版面與圖形規範 01</title>
+<link rel="stylesheet" href="@@FONTS@@">
+<style data-ww-system>
+@@CSS@@
+</style>
+<script type="text/plain" id="asset-notices">
+@@LICENSES@@
+</script>
+</head>
+<body class="ww-plates">
+<a class="ww-skip-link" href="#opening">跳到第一章</a>
+<header class="ww-topbar" id="rail" data-live hidden>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-index">
+        <span class="ww-layers ww-layers--sm" aria-hidden="true">@@BANDS@@</span>
+        <span class="ww-index__count" id="position">01 / 07</span>
+        <span class="ww-index__label" id="current">起點</span>
+      </div>
+      <div class="ww-plates__quick">
+        <button type="button" class="ww-btn ww-btn--ghost" id="toggle-menu" aria-expanded="false" aria-controls="menu">目錄</button>
+        <button type="button" class="ww-btn ww-btn--secondary" id="grid" aria-pressed="false">格線</button>
+        <button type="button" class="ww-btn ww-btn--ghost" id="next">下一章</button>
+      </div>
+    </div>
+    <nav class="ww-plates__nav ww-plates__control" aria-label="各章" id="menu" hidden>@@NAV@@</nav>
+  </div>
+</header>
+<main class="ww-container ww-composition" id="guide" data-ww-grid="off">
+  <section id="opening" tabindex="-1" aria-label="起點" data-chapter>
+    <div class="ww-plates__mast" lang="en">
+      <span class="ww-plates__index">Walking Whale<br>Design system</span>
+      <img class="ww-logo ww-logo--stacked" src="@@LOGO@@" width="220" height="74" alt="Walking Whale">
+      <span class="ww-plates__index">Visual foundations<br>Volume 01</span>
+    </div>
+    <div class="ww-composition ww-plates__intro ww-reading" lang="en">
+      <div class="ww-columns ww-columns--plate ww-columns--center" lang="en">
+        <div class="ww-columns__first">
+          <p class="ww-kicker"><span class="ww-kicker__no">No. 01</span>Field guide</p>
+          <h1 class="ww-hero"><span class="ww-reading__phrase">Space, line,</span> <span class="ww-reading__phrase">and <em class="ww-em">form</em></span></h1>
+          <div class="ww-prose">
+            <p class="ww-lede">A margin gives the next reader room to leave a mark.</p>
+          </div>
+        </div>
+        <figure class="ww-columns__second ww-illustration">
+          @@COVER@@
+          <figcaption class="ww-illustration__caption"><span>Fig. 01 / Collection</span>An open volume, with a whale in the margin.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="ww-columns ww-columns--pair ww-plates__notes ww-plates__aside">
+      <div class="ww-stack ww-stack--xs">
+        <h2>拿掉標誌，還認得出來嗎？</h2>
+        <p>同一頁上，圖和字先留出彼此的位置。讀者想看清楚時，引線再指出細節。這次從上回那本有鉛筆鯨魚的書出發，把這種編排帶到餐桌與電路板上。</p>
+      </div>
+      <div class="ww-stack ww-stack--xs">
+        <p><strong>本輪直接採行</strong>　欄位比例、間距用途、線條層級與窄版標註。沿用已定稿的英文排印與完整主標誌。</p>
+        <p><strong>本輪提出試作</strong>　三種物件畫法、九個小圖形和一個可操作的紀錄元件。三個情境均為虛構範例，圖形不取代品牌標誌。</p>
+      </div>
+    </div>
+    <p id="warning" role="alert" class="ww-plates__caption" hidden></p>
+    <noscript><p class="ww-plates__caption">目前顯示離線靜態版。可繼續往下閱讀圖版與規格。切換版寬或圖層請用瀏覽器開啟 HTML。</p></noscript>
+  </section>
+
+  <section id="columns" data-chapter tabindex="-1" class="ww-plates__section" aria-labelledby="title-columns">
+    @@HEAD_GRID@@
+    <div class="ww-plates__lab">
+      <div class="ww-plates__controls" data-live hidden>
+        @@LAYOUT_KEYS@@
+        <label class="ww-plates__control"><span class="ww-field__label">外框</span>
+          <select class="ww-select" id="size" autocomplete="off">
+            <option value="auto">依當前寬度</option>
+            <option value="narrow">窄版　358 px</option>
+            <option value="mid">中版　720 px</option>
+            <option value="wide">寬版　1084 px</option>
+          </select>
+        </label>
+      </div>
+      <div class="ww-stack ww-stack--xs" data-live hidden>
+        <div id="plan" aria-hidden="true"></div>
+        <div id="dimensions" class="ww-plates__caption" role="status"></div>
+      </div>
+      <div class="ww-plates__viewport" id="viewport" data-size="auto" role="region" aria-label="原寸圖文編排">
+        <div class="ww-composition" id="test-frame">
+          <div class="ww-columns ww-columns--center" id="test-columns" lang="en">
+            <article class="ww-columns__first ww-reading">
+              <p class="ww-kicker"><span class="ww-kicker__no">No. 02</span>Table settings</p>
+              <h2><span class="ww-reading__phrase">A place</span> <span class="ww-reading__phrase">at the table</span></h2>
+              <div class="ww-prose">
+                <p>Six people have booked a table. The host knows that two of them will share a dish. How many bowls should the team set out?</p>
+                <p>A note about sharing changes what the kitchen prepares. It also changes what the host needs to know.</p>
+              </div>
+            </article>
+            <figure class="ww-columns__second ww-illustration" data-detail="structure">
+              @@GRID_BOWL@@
+              <figcaption class="ww-illustration__caption"><span>Fig. 02 / Dining</span>A single place setting.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="ww-columns ww-columns--pair ww-plates__notes">
+        <p class="ww-plates__caption" id="layout-advice">主文優先時，中版排 5＋3 欄，寬版排 7＋5 欄。窄版先讀文字，圖版接在下方。</p>
+        <p class="ww-plates__caption">外框小於 640 px 用 4 欄，欄距 16 px。640 px 起用 8 欄，960 px 起用 12 欄，兩者欄距都為 22 px。手機可把螢幕轉橫，或切換到指定寬度查看比例。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="spacing" data-chapter tabindex="-1" class="ww-plates__section" aria-labelledby="title-spacing">
+    @@HEAD_SPACE@@
+    <div class="ww-composition">
+      <div class="ww-columns" id="rhythm">
+        <div class="ww-columns__first ww-stack">
+          <div class="ww-plates__controls">
+            <h3>從一篇文章量起</h3>
+            <button type="button" class="ww-btn ww-btn--sm ww-btn--secondary" aria-pressed="true" id="measure" data-live hidden>顯示間距</button>
+          </div>
+          <div class="ww-plates__rhythm" data-measure="on" id="measure-demo">
+            <article lang="en" class="ww-reading">
+              <p class="ww-kicker"><span class="ww-kicker__no">No. 03</span>Field notes</p>
+              <h1><span class="ww-reading__phrase">A note</span> <span class="ww-reading__phrase">in the margin</span></h1>
+              <div class="ww-prose">
+                <p class="ww-lede">Two books share a title, an author, and a shelf.</p>
+                <h2>The second copy</h2>
+                <p>The librarian sets both books on the desk.</p>
+                <p>Only <em>one</em> has a little whale drawn in pencil.</p>
+              </div>
+            </article>
+          </div>
+          <p class="ww-plates__caption">預設篇名下 20 px。章名前留 36 px，後留 12 px。段距為 1 em，預設 17 px。淺色區塊標出實際間距，單位為 px。</p>
+        </div>
+        <div class="ww-columns__second ww-stack">
+          <h3>先看彼此有多相關</h3>
+          <ul class="ww-plates__list">
+            <li><strong>4、8、12 px</strong>同一件事<p>貼近的圖示與標籤、同一組控制項、章名與第一段。</p></li>
+            <li><strong>16、22、28 px</strong>相鄰的內容<p>手機最小邊界、標本卡內距與欄距、上下堆疊的圖文。</p></li>
+            <li><strong>36、48 px</strong>換一個小題目<p>章節之間或從說明文字進入另一張完整圖版。</p></li>
+            <li><strong>64、88 px</strong>換章或開場<p>需要讀者重新定向時才留這麼大的空白。</p></li>
+          </ul>
+          <p class="ww-plates__caption">標誌留白另外按骨架高度計算。四周各留半個骨架高，標誌寬 160 px 時至少留 18 px，寬 220 px 時至少留 24 px。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+@@REST@@
+</main>
+<script>
+(() => {
+"use strict";
+@@SCRIPT@@
+})();
+</script>
+</body>
+</html>
