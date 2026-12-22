@@ -302,3 +302,20 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
 @container ww-composition (min-width: 640px) {
   .ww-plates__sheet .ww-columns__second.ww-plates__index { text-align: end; }
 }
+
+/* DR-028. P2 is an ink on the drawing, never an application status.
+   Apply it to an SVG. A portrait stays in its original inks. */
+.ww-copper {
+  --plate-copper: var(--ww-color-illustration-accent);
+  --plate-fleck: color-mix(in srgb,var(--plate-copper) 65%,var(--ww-color-sediment));
+}
+.ww-copper:is([data-ground="deep"],[data-ground="sea"]) {
+  --plate-copper: color-mix(in srgb,var(--ww-color-illustration-accent) 66%,var(--ww-color-sediment));
+  --plate-fleck: color-mix(in srgb,var(--ww-color-illustration-accent) 65%,var(--ww-color-sediment));
+}
+.ww-copper[data-ground="scene"] { --plate-fleck: var(--plate-copper); }
+.ww-copper [data-cut="flag"] { color: var(--plate-copper); }
+.ww-copper [data-cut="point"] { color: var(--plate-fleck); }
+.ww-copper[data-ground="sea"] [data-sheen] [data-cut="point"],
+.ww-copper[data-ground="sea"] [data-slice="1"] [data-cut="flag"],
+.ww-copper[data-ground="paper"] .ww-print__paper.ww-print__number { color: var(--ww-color-pearl); }

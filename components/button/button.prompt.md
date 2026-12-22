@@ -1,5 +1,15 @@
 # 按鈕與連結 Button and link
 
+## 英文識別 09 試用
+
+[按鈕、連結與輸入](../../proposals/cis/actions-09/README.md) 延續一般前進用 A2、確認才用 A1 的層級。以下選用樣式供校樣，尚待採納。現有頁面可沿用原有類別。
+
+- `ww-action` 搭配 `ww-action__lead` 表示繼續閱讀或進入下一段。保留可讀的動詞、引線起點和 U2 分筆箭頭。前往錨點用連結，在原處切換內容用按鈕。
+- `ww-confirm` 和 `ww-confirm__end` 用在確認改動的動詞。按下後要表示處理中，防止重複執行。處理結果和可行的下一步留在同一處，保存失敗時保留原輸入。
+- `ww-reference` 供正文引用。潮藍加實線，連結文字直接說明所指資料。展開出處時保留回到原句的方法。
+- `ww-dispatch` 用於訊息輸入。空白停用，有字時線條接起來。以可讀名稱說明送出動作。不要給箭頭或按鈕加圖版的銅橘色。
+- 可從[標記產生器](../../proposals/cis/actions-09/control.mjs)取用。互動狀態見[逐字稿範例](../../proposals/cis/actions-09/reader.js)。比較版本只在問卷的 `data-controls` 範圍內切換。
+
 ## 何時使用
 
 - `ww-btn--primary`：一個畫面裡最主要的動作，最多一個。Topbar 的按鈕不用 primary

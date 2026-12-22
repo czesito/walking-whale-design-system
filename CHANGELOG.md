@@ -4,6 +4,11 @@
 
 ## 尚未發布
 
+### 插圖配色與操作試稿
+
+- [DR-028](decisions/DR-028-illustration-ink.md) 採用銅橘局部著色，人物替代圖維持原印。新增 `color.illustration.accent`，引用 `color.chart.3`。附上[向量素材包](assets/downloads/Walking-Whale-Illustrations-09.zip)。
+- [第 09 輪](proposals/cis/actions-09/README.md) 在英文首頁與虛構的口述史檔案館試用前進、確認、內文連結和文字輸入。既有按鈕、表單與標籤不會自動套用新規則。
+
 ### 章節導覽與閱讀元件
 
 - [DR-027](decisions/DR-027-chapter-navigation.md) 在寬螢幕排列章名，觸控平板和窄欄採右上角 A 潮線。重複導覽使用從定稿生成的兩色鯨骨，正式標誌維持 B5 × G3。

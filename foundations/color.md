@@ -46,12 +46,19 @@
 | Focus | `color.focus` | biolum-ink |
 | 狀態 | `color.status.success` / `warning` / `danger` / `info` | biolum-ink / clay-ink / rust-ink / tidal |
 | | `color.status.*-wash` | 對應的淡色底 |
+| 插圖 | `color.illustration.accent` | 銅橘，沿用 `color.chart.3`，只放在圖面細節 |
 | 圖表 | `color.chart.1` 到 `4`、`other` | 四個系列色加一個「其他」 |
 | | `color.chart.grid` / `label` | Bone 35% / slate |
 
 CSS 變數名稱是把路徑的點換成連字號，再加上 `--ww-` 前綴，例如 `color.text.primary` 對應 `--ww-color-text-primary`。
 
-## 規則
+## 英文識別與插圖
+
+[DR-028](../decisions/DR-028-illustration-ink.md) 沿用深藍與珍珠白，服務、初談和案例的重點加銅橘。人物圖保留原印。在元件裡使用 `--ww-color-illustration-accent`。它引用既有圖表銅橘，讓圖版用途可獨立維護。圖裡的暖色可以指出本次選中的桌位，需同時看得出桌號和對應結果。
+
+英文識別新稿用潮藍呈現內文連結和淺底焦點，深色底可用珍珠白。綠色只搭配已完成等明確狀態和文字。舊稿的 signal 按鈕與綠色連結不會自動換色。
+
+## 既有色盤與相容規則
 
 1. **預設組合是 Abyss 搭 Pearl 或 White。** Abyss 搭 Sediment 是較溫暖的編輯感組合。
 2. **只能用對比表上的組合。** 每一組前景與背景都由 CI 檢查，未列在 [color-contrast.md](color-contrast.md) 的組合不允許使用。要新增組合時，先加進 `tokens/contrast-pairs.json`，通過檢查後才能用。

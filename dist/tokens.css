@@ -49,6 +49,7 @@
   --ww-color-status-danger-wash: rgba(168, 53, 42, 0.102);
   --ww-color-status-info: var(--ww-color-tidal);
   --ww-color-status-info-wash: rgba(168, 197, 214, 0.2);
+  --ww-color-illustration-accent: var(--ww-color-chart-3);
   --ww-color-chart-1: #20699E;
   --ww-color-chart-2: #2E8C68;
   --ww-color-chart-3: #B4552F;

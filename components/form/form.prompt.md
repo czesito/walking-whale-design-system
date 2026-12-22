@@ -1,5 +1,14 @@
 # 表單 Form controls
 
+## 英文識別 09 試用
+
+[試用稿](../../proposals/cis/actions-09/README.md) 保留兩種邊界。封面第一句用 `ww-writing ww-writing--cover`，只有一條長底線。工具欄位與對話用 `ww-writing`，四邊完整。既有表單用法不變。
+
+- 工具有可見標籤，欄位和提示用 ID 關聯。輸入字級至少 16 px。不要用 placeholder 代替標籤。封面與聊天的訊息框可用視覺隱藏的標籤，另有明確可讀的送出動作。
+- 首頁是對話邀請。按送出才進入對話。只有空白時停用送出。使用輸入法選字或按 Shift 與 Enter 換行時，保留草稿。
+- 需要修正時，用 `aria-invalid`、可讀說明與焦點指出欄位。保留前一次儲存值。成功時以文字搭配記號，讓人看得出是否可以復原。
+- [英文試稿](../../proposals/cis/actions-09/index.mjs)提供單行與多行結構。[輸入與復原](../../proposals/cis/actions-09/reader.js)及[封面與對話](../../proposals/cis/actions-09/contact.js)只作為離線操作示意。
+
 ## 何時使用
 
 - 聯絡、需求問卷、報名。

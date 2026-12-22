@@ -60,6 +60,9 @@ export const tokens = {
       "info": "#2E5F7A",
       "info-wash": "rgba(168, 197, 214, 0.2)"
     },
+    "illustration": {
+      "accent": "#B4552F"
+    },
     "chart": {
       "1": "#20699E",
       "2": "#2E8C68",

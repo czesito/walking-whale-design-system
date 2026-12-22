@@ -121,3 +121,29 @@
 .ww-switch__input:checked + .ww-switch__track::after { transform: translateX(18px); background: var(--ww-color-pearl); }
 .ww-switch__input:focus-visible + .ww-switch__track { outline: 2px solid var(--ww-color-focus); outline-offset: 2px; }
 .ww-switch__input:disabled + .ww-switch__track { opacity: 0.45; }
+
+/* Opt in to the reading studies, leaving existing .ww-input fields intact.
+   Labels and help stay visible. The cover alone can use the single rule. */
+.ww-writing {
+  --writing-rule: var(--ww-color-border-control);
+  --writing-focus: var(--ww-color-tidal);
+  display: flex; gap: .5rem; position: relative; min-width: 0; align-items: end;
+  padding: 3px .5rem 3px .85rem; border: 1px solid var(--writing-rule); background: var(--ww-color-pearl);
+}
+.ww-writing :is(input,textarea) {
+  flex: 1 1 auto; display: block; width: 100%; min-width: 0; min-height: 44px; border: 0; border-radius: 0;
+  box-shadow: none; margin: 0; padding: 10px 0; background: transparent; color: var(--ww-color-abyss);
+  caret-color: var(--writing-focus); font: 400 1rem/1.5 var(--ww-font-family-ui);
+}
+.ww-writing textarea { resize: vertical; }
+.ww-writing :is(input,textarea):focus { outline: none; }
+.ww-writing :is(input,textarea)::placeholder { opacity: 1; color: var(--ww-color-slate); }
+.ww-writing:focus-within { border-color: var(--writing-focus); outline: 2px solid var(--writing-focus); outline-offset: 2px; }
+.ww-writing:has([aria-invalid="true"]) { --writing-focus: var(--ww-color-status-danger); border-color: var(--writing-focus); }
+.ww-writing--cover { border-width: 0 0 1px; border-color: currentColor; padding-inline: 0; background: transparent; }
+.ww-writing--cover:focus-within { outline: none; box-shadow: 0 2px var(--writing-focus); }
+.ww-writing:has(:disabled:is(textarea,input)) { background: var(--ww-color-mist); }
+.ww-writing :is(input,textarea):disabled { cursor: not-allowed; color: var(--ww-color-slate); }
+@media (forced-colors: active) {
+  .ww-writing--cover:focus-within { outline: 2px solid Highlight; }
+}
