@@ -1,5 +1,7 @@
 # Walking Whale　W/、雙 W 與捲尾 02
 
+本輪選出 K0B 踏地。後續見 [踏地與腳印 03](../icons-03/README.md)，頭像與分頁改為共用一個圖形。下方保留當時的提案與問卷。
+
 [下載單檔 HTML 問卷](../ww-cis-icons-02.zip)　·　[手機預覽](mobile.png)　·　[斜線](slash.png)　·　[雙 W](double.png)　·　[單 W 與捲尾](curl.png)
 
 **品牌小圖示提案，尚未定稿。** [上一輪](../icons-01/README.md)留下 K4 刻字和 K0 原版，頭像與 16 px 分頁都優先考慮 K4。這一輪把 W/ 和 WW 各自展開，再看單個 W 及捲尾怎麼接回鯨骨。共 23 款新稿，另附 K4、K0 兩款對照。[B5 × G3 英文主標誌](../../../foundations/logo.md)、現行品牌小圖示及 [DR-024 共用圖庫](../../../foundations/graphics.md)都維持原樣。
