@@ -4,6 +4,8 @@
 
 ## 品牌語句
 
+本輪英文用語以 [bespoke 的用法](en.md#describing-the-work)為準。下表保留既有完整句，供版本核對。新的封面業務說明、工作原則與公開故事見[識別提案 03](../proposals/cis/key-visual-03/brand.md)，待校樣回覆後再更新完整句。
+
 | 角色 | 英文 | 中文 | 用在哪裡 |
 |---|---|---|---|
 | 主張 | We work with people before we work on systems. | 先與人同行，再著手系統 | 品牌最核心的一句話：首頁主標、簡報封面、自我介紹的結尾 |

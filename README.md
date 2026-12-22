@@ -14,6 +14,8 @@
 
 [圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip)
 
+[品牌、主視覺與元件提案 03](proposals/cis/key-visual-03/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-key-visual-03.zip) · [30 秒直幅樣片](proposals/cis/key-visual-03/motion.mp4) · [品牌信念與用語](proposals/cis/key-visual-03/brand.md) · [元件比較](proposals/cis/key-visual-03/components.png)
+
 [主視覺提案 02　水面之下](proposals/cis/key-visual-02/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-key-visual-02.zip) · [28 秒直幅樣片](proposals/cis/key-visual-02/motion.mp4) · [水面與下潛](proposals/cis/key-visual-02/proof.png) · [C 對話形象小樣](proposals/cis/key-visual-02/voice.mp4)
 
 [主視覺提案 01　玩與讀](proposals/cis/key-visual-01/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-key-visual-01.zip) · [24 秒動態樣片](proposals/cis/key-visual-01/motion.mp4) · [四款對照](proposals/cis/key-visual-01/proof.png) · [英文合樣](proposals/cis/key-visual-01/print.png)

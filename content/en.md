@@ -46,6 +46,12 @@
 2. In marketing and proposals, call clients partners, teams or founders, never users or customers. Product UI may say users when it refers to accounts.
 3. Write each person's name the way they write it themselves.
 
+## Describing the work
+
+1. Prefer *bespoke* when introducing systems we design with a partner. Use it once, next to what we build. Follow it with a decision the two teams make together.
+2. *Custom* is still useful in a technical description of a specific part, such as a custom import script. *Customize* is a verb. Use it when someone can change something in a product, such as “Customize your dashboard.”
+3. Describe ongoing work in a separate sentence. The scope and duration of support belong in the agreement.
+
 ## Lists and links
 
 1. List items that are fragments take no period; full sentences do. Keep one style per list.

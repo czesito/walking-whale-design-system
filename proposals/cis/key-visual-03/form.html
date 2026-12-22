@@ -1,0 +1,130 @@
+<a class="ww-skip-link" href="#main">跳到主要內容</a>
+<div id="journey" hidden aria-label="主視覺全幅體驗">
+ <div id="frame" class="ww-topbar">
+  <div class="ww-container" id="instrument">
+   <div class="ww-topbar__inner">
+    <div class="ww-topbar__nav"><span class="ww-plates__index" lang="en">Walking Whale　 /　 Study 03</span></div>
+    @@SWITCH@@
+    <div class="ww-plates__quick">
+     <button class="ww-btn ww-btn--ghost" type="button" data-pause>暫停</button>
+     <button class="ww-btn ww-btn--secondary" type="button" id="respond">填答</button>
+    </div>
+   </div>
+  </div>
+  <canvas class="ww-engraving" id="ocean" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74" aria-label="左右移動浪峰" tabindex="0" aria-describedby="sea-help"></canvas>
+  <div id="below" class="ww-container">
+   <div class="ww-topbar__inner">
+    @@STEPS@@
+    <div class="ww-field__label">填答進度 <strong data-q-percent>0%</strong></div>
+   </div>
+   <div data-q-meter class="ww-stack" role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+     <svg width="100%" height="10" aria-hidden="true" focusable="false">
+       <rect width="100%" height="10" fill="currentColor" opacity=".15"/>
+       <rect data-q-fill width="0%" height="10" fill="currentColor"/>
+     </svg>
+   </div>
+   <span data-q-savings hidden></span>
+  </div>
+ </div>
+ <svg id="distance" width="1" height="1040" focusable="false" aria-hidden="true"></svg>
+</div>
+<header class="ww-topbar" id="bar" data-js hidden>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <div class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="count">0 / 25</span></div>
+        <span class="ww-field__hint" data-q-savings aria-live="polite" aria-atomic="true" role="status">依回答自動精簡</span>
+      </div>
+      <nav class="ww-plates__quick" aria-label="全幅與填答">
+        <button type="button" class="ww-btn ww-btn--ghost" id="reopen">全幅</button>
+        <button type="button" class="ww-btn ww-btn--secondary" id="view-result">回覆</button>
+        <button type="button" class="ww-btn ww-btn--ghost" id="advance">下一題</button>
+        <button type="button" class="ww-btn ww-btn--ghost" id="quick-copy" hidden>複製</button>
+      </nav>
+    </div>
+    <div data-q-meter class="ww-stack" role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true" focusable="false">
+        <rect width="100%" height="10" fill="currentColor" opacity=".15"/>
+        <rect data-q-fill width="0%" height="10" fill="currentColor"/>
+      </svg>
+    </div>
+    <p id="notice" class="ww-plates__caption" role="status" aria-atomic="true"></p>
+  </div>
+</header>
+<main class="ww-container ww-composition ww-stack" id="main" tabindex="-1">
+  <noscript>
+    @@MARK@@
+    <p class="ww-ui">目前是靜態預覽，封面採 F1，水下採 R1。下面另有各款比較，可直接回覆代號與想法。要玩水、逐件看舊稿或勾選複製，請解壓縮後用支援 JavaScript 的瀏覽器開啟 HTML。</p>
+    @@STATIC@@
+  </noscript>
+  <p hidden id="font-warning" class="ww-plates__caption" role="alert"></p>
+  <div data-js hidden id="flow" class="ww-stack ww-stack--xs">
+    @@SHORTCUTS@@
+    @@QUESTIONS@@
+  </div>
+
+  <section data-js hidden id="result" class="ww-stack" aria-labelledby="result-title">
+    <div class="ww-plates__controls">
+      <h1 id="result-title" tabindex="-1">回覆與修訂</h1>
+      <button type="button" class="ww-btn ww-btn--secondary" data-back>回到填答</button>
+    </div>
+    <div class="ww-plates__controls">
+      <p class="ww-ui" id="real-count"></p>
+      <button type="button" class="ww-btn ww-btn--secondary" id="unanswered">回到第一個未答項目</button>
+    </div>
+    <div class="ww-columns ww-columns--pair">
+      <div class="ww-columns__first ww-stack ww-stack--sm">
+        <label class="ww-field" for="reply">
+          <span class="ww-field__label">回貼文字預覽</span>
+          <textarea class="ww-textarea" id="reply" readonly rows="12" aria-describedby="copy-guide"></textarea>
+        </label>
+        <div class="ww-cluster">
+          <button type="button" class="ww-btn ww-btn--primary" id="copy">複製回覆</button>
+          <button type="button" class="ww-btn ww-btn--secondary" id="select">手動全選</button>
+        </div>
+        <p id="copied" role="status" class="ww-ui"></p>
+        <p id="copy-guide" class="ww-plates__caption">只會複製上方的文字，請貼回對話。這份檔案不會上傳或儲存答案，請在關閉或重新整理之前複製。</p>
+        <details open>
+          <summary>依這份回覆安排下一步</summary>
+          <div class="ww-stack ww-stack--sm" data-direction></div>
+          <p class="ww-plates__caption">以上是試排的建議，不會複製到回覆中。</p>
+        </details>
+        <div id="chosen" class="ww-stack ww-stack--sm" hidden>
+          <p class="ww-field__label" id="chosen-caption"></p>
+          @@PREVIEW@@
+          <canvas class="ww-engraving" id="chosen-art" role="img" aria-labelledby="chosen-caption"></canvas>
+        </div>
+      </div>
+      <div class="ww-columns__second ww-stack ww-stack--sm">
+        <p class="ww-plates__caption">點題名就能回去修改。跳過的題目可以留白。</p>
+        <div class="ww-stack ww-stack--xs" id="jumps"></div>
+        <details>
+          <summary>清除整份回覆</summary>
+          <p class="ww-ui">確認後，所有答案、隱藏的草稿和備註都會清空。</p>
+          <div class="ww-cluster">
+            <button type="button" class="ww-btn ww-btn--secondary" id="reset">確認清空並重新開始</button>
+            <button type="button" class="ww-btn ww-btn--ghost" id="cancel">取消</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <div id="mast">@@MARK@@</div>
+  <details id="guide">
+    <summary>動作、鍵盤與英文內容</summary>
+    <div class="ww-stack ww-stack--xs">
+     <p id="sea-help">滑鼠移到畫面上就能改變浪峰的位置與高度。手機從引線或圓點拖動，或從其他地方先橫拖再上下移動。向上滑或往下捲可以潛入，反向浮回。也能直接按「封面」「理念」「服務」「夥伴」。</p>
+     <p>鍵盤左右鍵移動浪峰。按住 Shift 再按上下鍵調整高度。上下鍵照常捲動。全幅時按 Esc 回到題目。暫停可停住起伏，仍可拖動和捲動。若裝置偏好減少動態，先用靜止畫面與分段切換。</p>
+     <div class="ww-stack ww-stack--sm ww-reading" lang="en" id="transcript"></div>
+     <p class="ww-plates__caption">服務與夥伴的事例取自<a href="https://walking-whales.com/" target="_blank" rel="noreferrer">現行英文首頁</a>，這裡為試排改寫。填答可完全離線。</p>
+     <p class="ww-plates__caption" id="engine">水面和水下的排線均由裝置即時繪製。這是識別校樣，網站和平台尚未接入。</p>
+    </div>
+  </details>
+  <p id="foot" class="ww-plates__caption ww-plates__aside">Walking Whale　品牌、主視覺與元件 03<br>可跳題，隨時按「回覆」查看進度。關閉或重整前，請先複製回覆。</p>
+</main>
+<script>
+(() => {
+"use strict";
+@@CODE@@
+})();
+</script>

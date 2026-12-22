@@ -14,7 +14,7 @@
 | | 英文 | 中文 |
 |---|---|---|
 | ✗ | AI & SaaS Custom Solutions | AI 與 SaaS 客製化解決方案 |
-| ✓ | Custom AI and software systems | 客製化 AI 與軟體系統 |
+| ✓ | Bespoke AI systems and software | 客製化 AI 與軟體系統 |
 | ✗ | We leverage cutting-edge AI to empower your business. | 我們運用尖端 AI 技術賦能您的事業。 |
 | ✓ | We train models on your booking history so your staff stop answering the same questions. | 我們用您的預約紀錄訓練模型，員工就不用一直回答同樣的問題。 |
 
@@ -66,7 +66,7 @@
 
 | Say | 說 |
 |---|---|
-| custom systems | 客製化系統 |
+| bespoke systems | 客製化系統 |
 | long-term systems partner | 長期的系統夥伴 |
 | ambitious teams | 有企圖心的團隊 |
 | built through trust | 建立在信任上 |
