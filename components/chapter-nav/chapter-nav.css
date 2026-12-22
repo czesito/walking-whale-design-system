@@ -1,0 +1,142 @@
+/* DR-027. The rail and the native dialog share one chapter list.
+   These names are independent of both the earlier drawer and the sea hero. */
+html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: none; }
+.ww-chapters {
+  --chap-ink: var(--ww-color-text-primary);
+  --chap-hint: var(--ww-color-text-secondary);
+  --chap-leaf: var(--ww-color-background-page);
+  --chap-edge: var(--ww-color-bone);
+  container: ww-navigation / inline-size;
+  background: var(--chap-leaf);
+  color: var(--chap-ink);
+  border-bottom: 1px solid var(--ww-color-border-decorative);
+  font: 400 var(--ww-font-size-ui)/1.42 var(--ww-font-family-ui);
+  letter-spacing: 0;
+  min-width: 0;
+}
+.ww-chapters--dark {
+  --chap-ink: var(--ww-color-text-on-dark);
+  --chap-hint: var(--ww-color-text-on-dark-secondary);
+  --chap-leaf: var(--ww-color-background-deep);
+}
+.ww-chapters--sticky { position: sticky; top: 0; z-index: 10; }
+.ww-chapters .ww-chapters__rail {
+  display: flex; flex-wrap: wrap; align-items: center;
+  min-height: 74px; gap: var(--ww-space-4) var(--ww-space-5);
+  padding-inline: clamp(18px,4.8vw,76px);
+}
+.ww-chapters[data-mode] .ww-chapters__rail { flex-wrap: nowrap; }
+.ww-chapters :is(.ww-chapters__trigger,.ww-chapters__close,.ww-chapters__brand),.ww-chapters .ww-chapters__links a {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .65rem; color: var(--chap-ink);
+  text-decoration: none; background: transparent; padding: 0; margin: 0; border: 0;
+  min-width: 44px; min-height: 44px; font: 500 .89rem/1.42 var(--ww-font-family-ui); cursor: pointer;
+  text-underline-offset: 7px; touch-action: manipulation;
+}
+.ww-chapters .ww-chapters__brand { padding-block: 18.25px; }
+.ww-chapters .ww-chapters__mark { display: block; width: 136px; height: auto; }
+.ww-chapters .ww-chapters__row { min-width: 0; margin-inline-start: auto; }
+.ww-chapters .ww-chapters__row .ww-chapters__links {
+  display: flex; flex-wrap: wrap; gap: .25rem clamp(20px,2.6vw,48px); align-items: center;
+}
+.ww-chapters[data-mode] .ww-chapters__row .ww-chapters__links { flex-wrap: nowrap; width: max-content; }
+.ww-chapters .ww-chapters__row a:is([aria-current],:hover),.ww-chapters .ww-chapters__close:hover { text-decoration: underline; }
+.ww-chapters .ww-chapters__row :is(.ww-chapters__number,.ww-chapters__here,svg,[data-ww-surface]),
+.ww-chapters [hidden],.ww-chapters .ww-chapters__sheet:not([open]) { display: none !important; }
+.ww-chapters[data-mode="compact"] .ww-chapters__row {
+  height: 0; width: 0; overflow: hidden; visibility: hidden; pointer-events: none;
+}
+@media (max-width: 1024px) {
+  .ww-chapters[data-mode="compact"] .ww-chapters__rail { column-gap: clamp(8px,2.5vw,24px); }
+}
+@container ww-navigation (max-width: 1024px) {
+  .ww-chapters[data-mode="compact"] .ww-chapters__rail { column-gap: clamp(8px,2.5vw,24px); }
+}
+.ww-chapters :is(a,button):focus-visible { outline: 2px solid var(--chap-hint); outline-offset: 3px; }
+.ww-chapters .ww-chapters__sheet {
+  --chap-ink: var(--ww-color-text-primary);
+  --chap-hint: var(--ww-color-text-secondary);
+  --chap-leaf: var(--ww-color-background-page);
+  --chap-inset: clamp(20px,6.2vw,44px);
+  --chap-line: color-mix(in srgb,var(--chap-edge) 74%,transparent);
+  position: fixed; inset: 0; padding: 0; border: 0; margin: 0;
+  width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  color: var(--chap-ink); overflow: hidden;
+  background: color-mix(in srgb,var(--chap-ink) 39%,transparent);
+  text-align: start; letter-spacing: 0;
+}
+.ww-chapters__sheet::backdrop { background: transparent; }
+.ww-chapters__drawer {
+  position: absolute; inset-block: 0; right: 0; isolation: isolate;
+  width: min(81vw,30rem); max-height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) auto;
+  padding-block: env(safe-area-inset-top) max(11px,env(safe-area-inset-bottom)); background: var(--chap-leaf);
+  touch-action: pan-y pinch-zoom; user-select: none;
+}
+.ww-chapters .ww-chapters__shore {
+  display: block; position: absolute; inset: 0 calc(100% - 1px) 0 auto; width: clamp(51px,10vw,86px);
+  height: 100%; color: var(--chap-leaf); transform-origin: right; pointer-events: none; z-index: -1;
+}
+.ww-chapters__shore path:not(:first-child) { color: var(--chap-hint); }
+.ww-chapters__shore path:nth-child(4n+2) { color: var(--chap-ink); }
+.ww-chapters__sheet[open] .ww-chapters__shore path:nth-child(3n+2) { animation: ww-chapter-wave 7.6s ease-in-out infinite alternate; }
+@keyframes ww-chapter-wave { to { transform: translateX(-2px); } }
+[data-paused] .ww-chapters .ww-chapters__shore path { animation-play-state: paused; }
+.ww-chapters__head,.ww-chapters__end {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-inline: var(--chap-inset);
+}
+.ww-chapters__head { height: clamp(68px,11dvh,118px); }
+.ww-chapters__head .ww-chapters__mark { width: clamp(105px,min(29vw,20dvh),148px); }
+.ww-chapters__slot { min-height: 0; overflow: auto; touch-action: pan-y pinch-zoom; overscroll-behavior: contain; display: flex; scrollbar-width: thin; }
+.ww-chapters__slot .ww-chapters__links {
+  display: flex; flex-direction: column; flex: none; margin-block: auto; padding-inline: var(--chap-inset); width: 100%;
+}
+.ww-chapters .ww-chapters__slot .ww-chapters__links a {
+  position: relative; display: flex; justify-content: start; text-align: start; gap: clamp(12px,3.8vw,25px);
+  padding: .56rem 0; min-height: clamp(54px,9dvh,96px); border-top: 1px solid var(--chap-line);
+  scroll-margin: 0; touch-action: pan-y pinch-zoom;
+}
+.ww-chapters__slot .ww-chapters__links .ww-chapters__label {
+  flex: 1; min-width: 0; overflow-wrap: anywhere; font: 400 clamp(21px,6.45vw,32px)/1.2 var(--ww-reading-family-display);
+}
+.ww-chapters__slot .ww-chapters__label:lang(zh) { font-family: var(--ww-font-family-display); }
+.ww-chapters .ww-chapters__slot .ww-chapters__links a:last-child { border-bottom: 1px solid var(--chap-line); }
+.ww-chapters__number,.ww-chapters__here {
+  font: 400 var(--ww-reading-size-index)/var(--ww-reading-line-index) var(--ww-font-family-mono);
+  color: var(--chap-hint); letter-spacing: var(--ww-reading-tracking-number);
+}
+.ww-chapters__here { display: none; text-transform: uppercase; font-size: .72rem; letter-spacing: .09em; }
+.ww-chapters__here:lang(zh) { font-size: var(--ww-reading-size-index); }
+.ww-chapters__slot [aria-current] .ww-chapters__here { display: block; }
+.ww-chapters__slot a[aria-current] svg { display: none; }
+.ww-chapters__slot a[aria-current]::before {
+  content: ""; position: absolute; left: -13px; width: 6px; aspect-ratio: 1; border-radius: 50%; background: var(--chap-hint);
+}
+.ww-chapters__slot a svg { color: var(--chap-hint); flex: none; transition: transform .38s; }
+.ww-chapters__slot a:is(:focus-visible,:hover) svg { transform: translateX(5px); }
+.ww-chapters__slot a:is(:focus-visible,:hover) .ww-chapters__label { color: var(--chap-hint); }
+.ww-chapters .ww-chapters__sheet :is(button,a):focus-visible { outline-offset: -2px; }
+.ww-chapters .ww-chapters__end {
+  min-height: 58px; color: var(--chap-hint); font: 400 .815rem/1.45 var(--ww-font-family-mono);
+  margin-top: clamp(8px,3dvh,32px);
+}
+.ww-chapters .ww-chapters__end:empty { margin: 0; min-height: var(--ww-space-5); }
+.ww-chapters .ww-chapters__end button {
+  color: var(--chap-hint); font: 400 .815rem/1.45 var(--ww-font-family-ui);
+  border: 0; background: transparent; min-height: 44px; margin-inline-start: auto; cursor: pointer;
+}
+@media (max-width:430px) {
+  .ww-chapters__drawer { width: 83vw; }
+  .ww-chapters .ww-chapters__slot .ww-chapters__links a { gap: .73rem; }
+}
+@media (max-width:375px) {
+  .ww-chapters__drawer { width: 87vw; --chap-inset: 18px; }
+}
+@media (max-height:696px) {
+  .ww-chapters__head { height: 58px; }
+  .ww-chapters__head .ww-chapters__mark { width: 105px; }
+  .ww-chapters .ww-chapters__slot .ww-chapters__links a { min-height: max(47px,8.8dvh); }
+  .ww-chapters .ww-chapters__end { min-height: 44px; margin-top: 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ww-chapters__sheet[open] .ww-chapters__shore path { animation: none; }
+  .ww-chapters__slot a svg { transition: none; }
+}

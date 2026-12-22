@@ -4,6 +4,12 @@
 
 ## 尚未發布
 
+### 章節導覽與閱讀元件
+
+- [DR-027](decisions/DR-027-chapter-navigation.md) 在寬螢幕排列章名，觸控平板和窄欄採右上角 A 潮線。重複導覽使用從定稿生成的兩色鯨骨，正式標誌維持 B5 × G3。
+- 新增 `chapter-nav`、`story-switch` 和 `project-meta` 及[離線範例與原稿](assets/downloads/Walking-Whale-Components-08.zip)。建置時依元件清單加入個別行為程式，既有一般選單保留原來用法。
+- [第 08 輪](proposals/cis/system-08/README.md)將三件元件放回英文首頁。可在問卷中試配插圖。配色試驗與日常色票分開。
+
 ### 頭像與分頁
 
 - [DR-025](decisions/DR-025-footfall-icon.md) 採用 B13 × D10。頭像、分頁和主畫面圖示共用一份方形向量母檔。英文主標誌維持 B5 × G3。

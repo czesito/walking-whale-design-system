@@ -2,7 +2,7 @@
 
 ## 何時使用
 
-- 860px 以下的主要導覽。
+- 配合既有頂欄使用的 860 px 以下導覽。英文首頁採用 [chapter-nav](../chapter-nav/chapter-nav.prompt.md) 自帶的 A 潮線與斷點，不再另外放這個選單。
 
 ## 何時不用
 

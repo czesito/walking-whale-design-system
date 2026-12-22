@@ -83,7 +83,9 @@ const wwCss = [
   readFileSync(at("css/type.css"), "utf8"),
   ...libCss,
 ].join("\n");
-const wwJs = readFileSync(at("js/ww.js"), "utf8");
+// Ship component behavior in the same optional script used by the gallery.
+const behavior = libs[0].list.map(({ name }) => at(`components/${name}/${name}.js`)).filter(file => existsSync(file));
+const wwJs = [at("js/ww.js"), ...behavior].map(file => readFileSync(file, "utf8")).join("\n");
 
 // Slides (DR-019): dist/ww-deck.css is ww.css plus the deck engine and layouts, in slides/index.json order.
 const slideList = readJSON(at("slides/index.json")).items;
@@ -121,6 +123,16 @@ for (const [prefix, spec] of [[primary, logos.spec.stacked], [`assets/${logos.ic
   }
 }
 if (problems.length) fail();
+
+// The small return link repeats the exact bone group of the approved v2
+// lockup. Only its framing changes. Never use it to replace a full signature.
+const navigationMarks = Object.fromEntries(["abyss", "pearl"].map(ink => {
+  const master = readFileSync(at(`${primary}-${ink}.svg`), "utf8");
+  const cut = master.indexOf("</g>");
+  if (cut < 1000 || !master.slice(cut).startsWith("</g><path")) throw Error("Check the v2 skeleton and lettering boundary");
+  const mark = master.slice(0, cut).replace(/viewBox="[^"]+" width="[^"]+" height="[^"]+"/, 'viewBox="75 47 1406 376"') + "</g></g></svg>\n";
+  return [`assets/mark/walking-whale-navigation-${ink}.svg`, mark];
+}));
 
 // Self-contained example decks: styles, script and the wordmark inlined, for artifacts and as starters.
 function symbol(file, id) {
@@ -367,6 +379,7 @@ const outputs = {
   "dist/ww-deck.js": deckJs,
   ...deckPages,
   ...readingPages,
+  ...navigationMarks,
   "specimens/components.html": componentsPage,
   "foundations/color-contrast.md": contrastMd,
   "specimens/index.html": specimen,

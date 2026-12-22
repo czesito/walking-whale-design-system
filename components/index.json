@@ -62,6 +62,12 @@
       "use": "分類短標籤；按鈕型可當篩選條件"
     },
     {
+      "name": "project-meta",
+      "zh": "案例標籤",
+      "en": "Project metadata",
+      "use": "案例的編號、行業與工作內容，供快速掃讀"
+    },
+    {
       "name": "status-badge",
       "zh": "狀態標記",
       "en": "Status badge",
@@ -134,6 +140,12 @@
       "use": "列表上方的標籤篩選"
     },
     {
+      "name": "story-switch",
+      "zh": "故事切換",
+      "en": "Story switcher",
+      "use": "並列多段初談、工作情境或圖說，從可見入口選擇一段閱讀"
+    },
+    {
       "name": "form",
       "zh": "表單",
       "en": "Form controls",
@@ -167,13 +179,19 @@
       "name": "topbar",
       "zh": "頂部導覽",
       "en": "Topbar",
-      "use": "公開頁面最上方的導覽"
+      "use": "含語言切換或單一行動的既有頂欄。長頁章節請用 chapter-nav"
     },
     {
       "name": "drawer",
       "zh": "行動版選單",
       "en": "Drawer",
-      "use": "860px 以下的行動版選單"
+      "use": "搭配既有頂欄與產品控制項。章節選單使用 chapter-nav"
+    },
+    {
+      "name": "chapter-nav",
+      "zh": "章節導覽",
+      "en": "Chapter navigation",
+      "use": "桌機顯示整排章名，平板和窄欄從右上角開啟潮線選單"
     },
     {
       "name": "footer",

@@ -14,6 +14,8 @@
 
 [圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip)
 
+[共用元件與插圖配色 08](proposals/cis/system-08/README.md) · [英文首頁、手冊和問卷](proposals/cis/ww-cis-system-08.zip) · [可編輯元件素材包](assets/downloads/Walking-Whale-Components-08.zip) · [插圖對照](proposals/cis/system-08/inks.png) · [DR-027](decisions/DR-027-chapter-navigation.md)
+
 [識別提案 04　從第一句開始](proposals/cis/first-meeting-04/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-first-meeting-04.zip) · [39 秒直幅預覽](proposals/cis/first-meeting-04/tour.mp4) · [38 件改版提案](proposals/cis/first-meeting-04/components.md) · [17 張插圖的雙色 SVG](proposals/cis/first-meeting-04/Illustration-studies-04.zip)
 
 [品牌、主視覺與元件提案 03](proposals/cis/key-visual-03/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-key-visual-03.zip) · [30 秒直幅樣片](proposals/cis/key-visual-03/motion.mp4) · [品牌信念與用語](proposals/cis/key-visual-03/brand.md) · [元件比較](proposals/cis/key-visual-03/components.png)

@@ -28,8 +28,9 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  // Drawer
+  // The chapter index owns its modal, focus transfer and closing animation.
   doc.addEventListener("click", function (ev) {
+    if (ev.target.closest("dialog.ww-chapters__sheet")) return;
     var open = ev.target.closest("[data-ww-open]");
     if (open) {
       var d = doc.getElementById(open.getAttribute("data-ww-open"));
@@ -48,7 +49,7 @@
     }
     if (ev.target.tagName === "DIALOG") ev.target.close(); // click on the backdrop
   });
-  all("dialog").forEach(function (d) {
+  all("dialog:not(.ww-chapters__sheet)").forEach(function (d) {
     d.addEventListener("close", function () {
       if (d._wwOpener) d._wwOpener.setAttribute("aria-expanded", "false");
       var t = d._wwFocusTarget; d._wwFocusTarget = null;
