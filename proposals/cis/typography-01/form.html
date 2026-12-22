@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Walking Whale · 英文排印校樣 01</title>
+<style data-ww-system>
+@@CSS@@
+</style>
+@@FONTS@@
+</head>
+<body class="ww-folio__review">
+<a class="ww-skip-link" href="#main">跳到校樣</a>
+@@DEFS@@
+<header class="ww-topbar" id="bar" hidden data-js>
+  <div class="ww-container">
+    <div class="ww-topbar__inner">
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__label">填答進度 <strong data-q-percent>0%</strong>　<span id="count">0 / 25</span></span>
+        <span class="ww-field__hint" data-q-savings role="status" aria-live="polite" aria-atomic="true">依回答自動精簡</span>
+      </div>
+      <nav aria-label="合看與回覆" class="ww-cluster ww-cluster--sm">
+        <button id="view-proof" type="button" class="ww-btn ww-btn--ghost">合看</button>
+        <button id="view-reply" type="button" class="ww-btn ww-btn--secondary">回覆</button>
+        <button id="advance" type="button" class="ww-btn ww-btn--ghost ww-btn--icon" aria-label="下一題" title="下一題"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      </nav>
+    </div>
+    <div data-q-meter class="ww-stack" role="progressbar" aria-label="填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg width="100%" height="10" aria-hidden="true" focusable="false">
+        <rect width="100%" height="10" fill="currentColor" opacity=".15"/>
+        <rect data-q-fill width="0%" height="10" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="ww-container ww-stack" id="main" tabindex="-1">
+  <div id="mast" class="ww-cluster ww-cluster--between ww-cluster--lg">
+    <div class="ww-stack ww-stack--xs"><div class="ww-kicker" lang="en">Type　/　01</div><h1>英文排印</h1></div>
+    <svg role="img" width="160" height="54" aria-label="Walking Whale" lang="en" class="ww-waterline__abyss" viewBox="0 0 1740.36 585.32"><use href="#ww-v2" width="1740.36" height="585.32"/></svg>
+  </div>
+  <noscript>
+    <div class="ww-stack">
+      <p class="ww-ui">這是靜態預覽。請用瀏覽器開啟 HTML 試選、合看與複製。也可直接記下各題代號與選項回覆。以下樣字按欄寬等比例縮放。</p>
+      @@MANUAL@@
+    </div>
+  </noscript>
+  <div data-js hidden id="flow">
+    <div class="ww-stack ww-stack--sm">
+      <div class="ww-stack ww-stack--xs">
+        <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+          <span class="ww-kicker" id="where"></span>
+          <div class="ww-cluster ww-cluster--sm">
+            <button id="jump-menu" class="ww-btn ww-btn--sm ww-btn--ghost" type="button">分組目錄</button>
+            <button id="clear" class="ww-btn ww-btn--sm ww-btn--ghost" type="button" disabled>清除本題</button>
+          </div>
+        </div>
+        <hr class="ww-divider ww-divider--strong">
+      </div>
+      <div class="ww-stack ww-stack--xs">
+        <h2 id="qtitle" tabindex="-1"></h2>
+        <p class="ww-ui" id="lead"></p>
+        <p class="ww-sm" id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+        <div class="ww-cluster ww-cluster--sm" role="group" aria-label="校樣寬度">@@WIDTHS@@</div>
+        <label class="ww-check"><input id="lens" type="checkbox" autocomplete="off"><span class="ww-sm">原位比較</span></label>
+      </div>
+      <div class="ww-stack ww-stack--xs">
+        <span class="ww-field__hint" id="basis"></span>
+        @@ZOOM@@
+      </div>
+      <div class="ww-stack ww-stack--sm" id="compare-wrap" hidden>
+        <div class="ww-cluster ww-cluster--between">
+          <div id="switch-plate" class="ww-cluster ww-cluster--sm" role="group" aria-label="原位試看"></div>
+          <button class="ww-btn ww-btn--secondary ww-btn--sm" id="take" type="button">選這一款</button>
+        </div>
+        <div class="ww-stack ww-stack--xs" id="comparison">
+          <div id="switch-view" class="ww-stack" lang="en"></div>
+          <span class="ww-field__label" id="switch-label" aria-live="polite"></span>
+          <p id="switch-note" class="ww-sm"></p>
+        </div>
+      </div>
+      <div id="questions">@@QUESTIONS@@</div>
+      <details id="guidance">
+        <summary class="ww-ui">設計建議與理由</summary>
+        <p id="advice" class="ww-ui"></p>
+        <div class="ww-cluster">
+          <button type="button" class="ww-btn ww-btn--secondary" id="accept-one">採用本題建議</button>
+        </div>
+      </details>
+      <hr class="ww-divider">
+      <div class="ww-cluster ww-cluster--between">
+        <button class="ww-btn ww-btn--secondary" id="prev" type="button">上一題</button>
+        <button class="ww-btn ww-btn--primary" id="next" type="button">下一題</button>
+      </div>
+      <p class="ww-field__hint" id="hint"></p>
+    </div>
+  </div>
+  <section id="proof" aria-labelledby="proof-title" hidden>
+    <div class="ww-stack ww-stack--sm">
+      <div class="ww-stack ww-stack--xs">
+        <div class="ww-kicker" lang="en">Walking Whale　/　Reading proof</div>
+        <h2 tabindex="-1" id="proof-title">把整篇連起來讀</h2>
+        <p class="ww-sm">〈A note in the margin〉是虛構的閱讀室故事。這裡只試排英文層級，切換預覽不會更改答案。</p>
+      </div>
+      <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+        <div class="ww-cluster ww-cluster--sm" role="group" aria-label="比較我的排印與設計建議">@@VERSIONS@@</div>
+        <label class="ww-check"><input type="checkbox" id="night" autocomplete="off"><span class="ww-sm">反白</span></label>
+      </div>
+      <div class="ww-cluster ww-cluster--between ww-cluster--sm">
+        <div class="ww-cluster ww-cluster--sm" role="group" aria-label="整篇校樣寬度">@@PROOFWIDTHS@@</div>
+        <button type="button" class="ww-btn ww-btn--secondary ww-btn--sm" id="open-spec">規格表</button>
+      </div>
+      <p class="ww-sm" role="status" id="provisional"></p>
+      @@PROOFZOOM@@
+      <div id="combined-layout" class="ww-split">
+        <div class="ww-stack ww-stack--sm">
+          <div class="ww-figure__media"><div id="combined" class="ww-stack" lang="en"></div></div>
+          <div class="ww-field__hint" id="combined-note"></div>
+          <div class="ww-cluster ww-cluster--between">
+            <button data-resume class="ww-btn ww-btn--secondary" type="button">回到原題</button>
+            <button id="finish" class="ww-btn ww-btn--primary" type="button">核對回覆</button>
+          </div>
+          <details id="extra">
+            <summary class="ww-ui">整體搭配的備註　<span class="ww-sm">選填</span></summary>
+            <label class="ww-field"><span class="ww-field__label">哪兩項放在一起，感覺需要再調整？</span>
+            <textarea id="overall" class="ww-textarea" rows="3" autocomplete="off" placeholder="也可以直接描述您喜歡的部分"></textarea></label>
+          </details>
+        </div>
+        <div class="ww-stack ww-stack--sm" id="sheet">
+          <h3 tabindex="-1" id="spec-title">英文排印規格</h3>
+          <p class="ww-sm" id="sheet-state"></p>
+          <div class="ww-stack ww-stack--xs">
+            <strong class="ww-field__label">合看時留意</strong>
+            <p class="ww-ui" id="pairing"></p>
+          </div>
+          <div class="ww-table-wrap">
+            <table class="ww-table" aria-labelledby="spec-title">
+              <caption>字級以 px 表示，先窄版、後寬版。相同時只列一次。行高為字級的倍數。</caption>
+              <thead><tr id="spec-cols"></tr></thead>
+              <tbody id="spec-rows"></tbody>
+            </table>
+          </div>
+          <div class="ww-sm" id="rhythm"></div>
+          <details id="proof-list"><summary class="ww-ui">逐題看設定或返回修改</summary>
+            <nav class="ww-stack ww-stack--xs" id="spec-list" aria-label="對應題目"></nav>
+          </details>
+          <div class="ww-cluster ww-cluster--between">
+            <button id="back-proof" type="button" class="ww-btn ww-btn--secondary">重看合樣</button>
+            <button id="proof-index" type="button" class="ww-btn ww-btn--secondary">查看全部題目</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="reply" aria-labelledby="reply-title" hidden>
+    <div class="ww-stack">
+      <div class="ww-cluster ww-cluster--between">
+        <h2 tabindex="-1" id="reply-title">核對回覆</h2>
+        <button type="button" class="ww-btn ww-btn--secondary ww-btn--sm" data-resume>回到原題</button>
+      </div>
+      <div class="ww-split">
+        <div class="ww-stack ww-stack--sm">
+          <p class="ww-ui" id="answer-count"></p>
+          <label class="ww-field"><span class="ww-field__label">已選項目與有效備註</span>
+            <textarea id="response" class="ww-textarea" rows="11" autocomplete="off" readonly spellcheck="false"></textarea>
+          </label>
+          <div class="ww-cluster">
+            <button class="ww-btn ww-btn--primary" type="button" id="copy">複製回覆</button>
+            <button class="ww-btn ww-btn--secondary" type="button" id="manual">手動全選</button>
+          </div>
+          <p id="copied" class="ww-ui" role="status"></p>
+          <div class="ww-cluster">
+            <button id="unfinished" type="button" class="ww-btn ww-btn--secondary">到下一個未答</button>
+            <button id="review-all" type="button" class="ww-btn ww-btn--secondary">合看選擇</button>
+          </div>
+        </div>
+        <div class="ww-stack ww-stack--sm" id="index-pane">
+          <h3 id="index-title" tabindex="-1">分組目錄</h3>
+          <p class="ww-sm">點題名可以改答。展開每組即可查看我的建議。若整組方向合適，可以一次套用到該組未答的題目。</p>
+          <div id="undo-area" hidden><div class="ww-cluster"><button type="button" class="ww-btn ww-btn--secondary" id="undo">復原剛才的套用</button></div></div>
+          <span class="ww-sm" id="batch-notice" role="status"></span>
+          <div class="ww-stack ww-stack--sm" id="index"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="ww-stack ww-stack--xs">
+    <hr class="ww-divider">
+    <details id="resume-box" data-js hidden>
+      <summary class="ww-ui">中途休息與續填</summary>
+      <div class="ww-stack ww-stack--sm">
+        <p class="ww-sm">只在按下「暫存這次進度」時，才把本份問卷存入這個瀏覽器。每次儲存會更新先前的進度。共用裝置請改用「回覆」複製文字。</p>
+        <div class="ww-cluster ww-cluster--sm">
+          <button id="save" type="button" class="ww-btn ww-btn--secondary">暫存這次進度</button>
+          <button id="load" type="button" class="ww-btn ww-btn--secondary">讀取暫存</button>
+          <button id="erase" type="button" class="ww-btn ww-btn--ghost">刪除暫存</button>
+        </div>
+        <p id="storage-info" class="ww-sm" role="status">有些檔案預覽器不支援暫存。關閉前可先複製回覆。</p>
+      </div>
+    </details>
+    <details id="guide">
+      <summary class="ww-ui">怎麼試讀這份校樣？</summary>
+      <div class="ww-prose">
+        <p>先按「合看」讀一遍我的提案，再回到各題看差別。也可以直接點樣字作答。開「原位比較」時，可在同一位置試看 A、B、C，再按下方的選擇鍵作答。</p>
+        <p>上方的「回覆」有全部題目和未答標記。也可以在「分組目錄」按組採用建議，已選和已寫的內容會保留。未答、還沒決定和想另試都分開記錄。</p>
+        <p>窄版與寬版用兩套實際字級試排。寬版在小螢幕會顯示縮圖，請切換原寸檢查局部。字距以 em 表示，例如 0.01 em 是字級的百分之一。欄寬以 ch 表示，1 ch 取自該字級數字 0 的寬度。</p>
+        <p>每個樣張使用同一組英文內容。圖書館、書籍、對話與日期均為虛構排印範例。檔案可直接離線使用，不會傳送回答。</p>
+      </div>
+    </details>
+    <details id="locked">
+      <summary class="ww-ui">沿用的九項選擇與設計方向</summary>
+      <div class="ww-prose">
+        <p>主標誌沿用 B5 × G3 完整外框，四周保留半個骨架高。標題與正文靠左。Marcellus 標題用正體 400，品牌主張中的 people 用潮藍。正文用 Libre Baskerville 400，行高維持 1.62 倍。</p>
+        <p>IBM Plex Mono 負責編號、日期。Inter 用於圖說。珍珠白紙面、深藍正文、潮藍次要字、骨色裝飾細線。綠色只標明有文字的狀態。反白校樣全用珍珠白。</p>
+        <p>我把門楣刻字的分量留在篇名，把慢慢說明一件事的篇幅留給正文。選中的字級與間距只用來試排，定稿標誌本身不隨文字調整。</p>
+      </div>
+    </details>
+    <p data-js hidden class="ww-field__hint" id="font-info" role="status"></p>
+  </div>
+</main>
+<script>
+@@ENGINE@@
+</script>
+<script>
+(() => {
+"use strict";
+@@MODULES@@
+@@DATA@@
+@@FLOW@@
+})();
+</script>
+</body>
+</html>
