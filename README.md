@@ -12,6 +12,8 @@
 
 [圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip) · [品牌小圖示提案 01](proposals/cis/icons-01/README.md)
 
+[品牌小圖示提案 02　W/、雙 W 與捲尾](proposals/cis/icons-02/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-icons-02.zip)
+
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 
 ## 內容

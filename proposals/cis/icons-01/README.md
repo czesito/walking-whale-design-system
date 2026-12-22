@@ -1,5 +1,7 @@
 # Walking Whale　圖示與品牌小圖 01
 
+**已收到回饋。** 小圖示以 K4 刻字為優先，K0 捲尾亦保留。操作圖示、分類與圖版延伸稿維持原樣。[下一輪](../icons-02/README.md)比較 W/、WW 與這兩款的變化。以下保留原提案。
+
 [下載單檔問卷](../ww-cis-icons-01.zip)　·　[手機預覽](mobile.png)　·　[獨立圖庫與 SVG](../../../assets/downloads/Walking-Whale-Graphics-v1.zip)　·　[圖形規範](../../../foundations/graphics.md)
 
 **這一輪要決定頭像與瀏覽器分頁的小圖示。** [B5 × G3 英文主標誌](../../../decisions/DR-021-b5-g3.md)維持定稿。現有的品牌小圖示列為 K0，方便比較。K1 到 K5 只在這份提案中出現，沒有寫入正式素材包。
