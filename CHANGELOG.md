@@ -4,10 +4,15 @@
 
 ## 尚未發布
 
+### 頭像與分頁
+
+- [DR-025](decisions/DR-025-footfall-icon.md) 採用 B13 × D10。頭像、分頁和主畫面圖示共用一份方形向量母檔。英文主標誌維持 B5 × G3。
+- [小圖素材包](assets/downloads/Walking-Whale-Icon-v1.zip) 含兩色頭像、透明 PNG、SVG、ICO、離線預覽與說明。原有小圖檔名保留，畫布改為正方形。舊版面若設定了寬高，請改為 1∶1。
+
 ### 圖庫與圖版
 
 - [DR-024](decisions/DR-024-visual-language.md) 採用 P2 留隙、M2 接面和 U2 分筆。水線、全貌與局部依內容選擇。
-- [共用圖庫](assets/downloads/Walking-Whale-Graphics-v1.zip) 提供 24 個動作與 6 個分類，各有 16、24、32 px，另附 18 張深淺底圖版。舊頁面、主標誌及現用的品牌小圖示保持原樣。
+- [共用圖庫](assets/downloads/Walking-Whale-Graphics-v1.zip) 提供 24 個動作與 6 個分類，各有 16、24、32 px，另附 18 張深淺底圖版。品牌小圖另見 DR-025。
 
 ### 圖文編排與共用圖形
 

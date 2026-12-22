@@ -8,7 +8,7 @@ import {sizes} from "./drawing.mjs";
 import {families,studies,captions} from "./catalog.mjs";
 export {logos,collect,keys,mast};
 export const art={...slash,...letters,...whales};
-const legacy=data("image/png",readFileSync(new URL("../../../assets/icon/walking-whale-favicon-16.png",import.meta.url)));
+const legacy=data("image/png",readFileSync(new URL("../icons-01/reference/walking-whale-favicon-16.png",import.meta.url)));
 export const byKey=Object.fromEntries(studies.map(r=>[r[0],r]));
 export const code=k=>k.toUpperCase();
 export const name=k=>code(k)+"　"+byKey[k][1];

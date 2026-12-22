@@ -8,7 +8,7 @@ import {model,words,comparisons} from "./model.mjs";
 const all=model.codes,alias=k=>model.shapes.find(row=>row[0]===k)[1];
 const legacy={};
 for(const n of [16,32]){
-  legacy[n]=data("image/png",readFileSync(new URL("../../../assets/icon/walking-whale-favicon-"+n+".png",import.meta.url)));
+  legacy[n]=data("image/png",readFileSync(new URL("reference/walking-whale-favicon-"+n+".png",import.meta.url)));
 }
 export function definitions(){
  return collect(all,id=>collect(smallSizes,n=>`<g id="badge-${id}-${n}">${drawMark(id,n)}</g>`))+

@@ -12,6 +12,7 @@
     "dist/",
     "assets/wordmark/walking-whale-wordmark-stacked*",
     "assets/mark/",
+    "assets/icon/",
     "assets/graphics/",
     "assets/fonts/reading/",
     "TRADEMARKS.md",
@@ -24,6 +25,7 @@
   "exports": {
     "./assets/wordmark/*": "./assets/wordmark/*",
     "./assets/mark/*": "./assets/mark/*",
+    "./assets/icon/*": "./assets/icon/*",
     "./assets/graphics/*": "./assets/graphics/*",
     "./ww.css": "./dist/ww.css",
     "./tokens.css": "./dist/tokens.css",
@@ -35,8 +37,8 @@
     "./ww-deck.js": "./dist/ww-deck.js"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && node tools/graphics/build.mjs",
-    "check": "node scripts/build.mjs --check && node tools/graphics/build.mjs --check",
+    "build": "node scripts/build.mjs && node tools/graphics/build.mjs && node tools/icon/build.mjs",
+    "check": "node scripts/build.mjs --check && node tools/graphics/build.mjs --check && node tools/icon/build.mjs --check",
     "validate": "node scripts/validate-output.mjs",
     "site": "node scripts/site.mjs"
   }

@@ -1,4 +1,4 @@
-"""DR-010 horizontal wordmarks and curled icon. Only imported for the original font-based CLI."""
+"""DR-010 horizontal wordmarks. The retired curl must not overwrite DR-025."""
 
 import re
 
@@ -144,9 +144,6 @@ def horizontal_zh(mark, cjk, spec):
         text_d, tb = cjk.outline(spec["wordmark_zh_text"], em, p["tracking_em"], mark.w + p["gap_to_em"] * em, mark.h / 2 - em / 2 + dy)
     return [mark.path(1.0, 0, dy), text_d], (tb[2], max(mark.h + dy, tb[3])), {}
 
-def alone(shape):
-    return [shape.path(1.0, 0, 0)], (shape.w, shape.h), {}
-
 # ------------------------------------------------------------------ output
 def svg(paths, size, title, fill):
     w, h = size
@@ -156,11 +153,9 @@ def svg(paths, size, title, fill):
 
 def variants(source, latin_font, cjk_fonts, spec):
     mark = Shape(source / "walking_whale_icon.svg")
-    icon = Shape(source / "walking_whale_icon_curled.svg")
     en = horizontal_en(mark, LatinText(latin_font), spec)
     zh = horizontal_zh(mark, CJKText(cjk_fonts), spec)
     for name, data, title in (
-        ("icon/walking-whale-icon", alone(icon), "Walking Whale"),
         ("wordmark/walking-whale-wordmark-horizontal-en", en, "Walking Whale"),
         ("wordmark/walking-whale-wordmark-horizontal-zh", zh, "走路鯨魚"),
     ):

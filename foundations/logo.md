@@ -47,12 +47,35 @@
 
 表頭空間不足時，先加高表頭。將 [A4 試印頁](../assets/downloads/Walking-Whale-Print-Check-v2.pdf)以 100% 列印，確認底部的 50 mm 刻度。檢查肋骨與脊椎間的空白、尾椎的兩道細縫、尾尖與英文筆畫。若 76 mm 的細節黏合，可比較同頁的 88 mm 樣張。
 
+## 頭像與分頁小圖
+
+[DR-025](../decisions/DR-025-footfall-icon.md) 採用 **B13 微俯 × D10 十節**。頭像與分頁共用[同一份圖](../assets/source/walking-whale-footfall.svg)。正式署名、網站頁首、提案封面和文件表頭仍用頁首的完整英文主標誌。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/icon/walking-whale-icon-pearl.svg">
+  <img src="../assets/icon/walking-whale-icon-abyss.svg" alt="Walking Whale 微俯小圖" width="160" height="160">
+</picture>
+
+[完整小圖素材包](../assets/downloads/Walking-Whale-Icon-v1.zip)　·　[正色、反白與原寸圖版](../assets/downloads/Walking-Whale-Icon-v1.png)　·　[離線下載頁](../specimens/brand-icon.html)
+
+| 情境 | 取用 |
+| --- | --- |
+| 社群頭像，直接上傳 | [珍珠白底](../assets/icon/walking-whale-avatar-on-pearl-1024.png) 或 [深藍底](../assets/icon/walking-whale-avatar-on-abyss-1024.png)，均為 1024 × 1024 px |
+| 網頁或排版，透明 SVG | 淺底用[深藍](../assets/icon/walking-whale-icon-abyss.svg)，深底用[珍珠白](../assets/icon/walking-whale-icon-pearl.svg)，另有[純黑](../assets/icon/walking-whale-icon-black.svg)與[行內繼承色](../assets/icon/walking-whale-icon.svg) |
+| 透明 PNG | [深藍 1024 px](../assets/icon/walking-whale-icon-1024.png) 或 [珍珠白 1024 px](../assets/icon/walking-whale-icon-pearl-1024.png)。深藍另有 64、128、192、256、512 px |
+| 瀏覽器分頁 | [16](../assets/icon/walking-whale-favicon-16.png)、[32](../assets/icon/walking-whale-favicon-32.png)、[48 px](../assets/icon/walking-whale-favicon-48.png) 或[三種尺寸合一的 ICO](../assets/icon/walking-whale-favicon.ico) |
+| 加到主畫面 | [珍珠白底 180 px](../assets/icon/walking-whale-apple-touch-icon.png) |
+
+保留 `viewBox="0 0 100 100"` 的完整正方形。留白已經算在畫布內，圓形由平台裁切。請勿裁到骨緣、加外圈或放大填滿。舊檔若以 1.3826 的比例設定寬高，請調整為 1∶1。16 px 以外形辨認，保留十節背脊和六根肋骨，接受部分空隙在小尺寸相連。
+
+請避免套用操作圖示的 `ww-icon` 樣式。圖片旁已有品牌名稱時可用空的替代文字。單獨代表品牌時，使用 Walking Whale。分頁及深淺底的 HTML 範例見[取用說明](../tools/icon/USAGE.md)。
+
 ## 圖版與相容性
 
 - `assets/mark/` 供既有骨架圖版和部位標註使用，直接取自同一份母檔。正式署名用完整標誌。
-- `assets/icon/` 的 curled icon、頭像與 favicon 沿用原有檔案。向量 icon 最小寬 32px，更小時使用既有 16px、32px 的 favicon PNG。
+- `assets/icon/` 保留既有檔名，已更新為 B13 × D10。Bone 版僅供舊文件裝飾，未列入頭像素材包。
 - 舊中英文橫式檔案保留原路徑供既有文件載入。新頁面和文件使用上表的英文定稿。
 
 ## 維護
 
-見 [DR-021](../decisions/DR-021-b5-g3.md)、[產生工具](../tools/logo/README.md) 與 [檔案清單](../assets/manifest.json)。品牌資產的使用範圍見 [TRADEMARKS.md](../TRADEMARKS.md)。
+見 [DR-021](../decisions/DR-021-b5-g3.md)、[DR-025](../decisions/DR-025-footfall-icon.md)、[產生工具](../tools/logo/README.md) 與 [檔案清單](../assets/manifest.json)。品牌資產的使用範圍見 [TRADEMARKS.md](../TRADEMARKS.md)。

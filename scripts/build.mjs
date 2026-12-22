@@ -102,20 +102,22 @@ const deckCss = [
 ].join("\n");
 const deckJs = wwJs + "\n" + readFileSync(at("slides/deck/deck.js"), "utf8");
 
-// DR-021: the approved, outlined SVG is the source for every primary logo.
+// DR-021 and DR-025 have separate masters. Validate every ink against its own outline.
 const logos = readJSON(at("assets/manifest.json"));
 const primary = `assets/${logos.primary}`;
-const approved = readFileSync(at(`assets/${logos.spec.stacked.source}`), "utf8");
-if (createHash("sha256").update(approved).digest("hex") !== logos.spec.stacked.sha256) {
-  problems.push("logo: the source no longer matches the approved artwork (DR-021)");
-}
 const inks = { "": "currentColor", "-black": "#000000" };
 for (const name of ["abyss", "pearl", "bone"]) inks["-" + name] = resolve("color." + name, base).value;
-for (const [suffix, ink] of Object.entries(inks)) {
-  const file = primary + suffix + ".svg";
-  const expected = approved.replace(/fill="#[\da-f]{6}"/i, `fill="${ink}"`);
-  if (!existsSync(at(file)) || readFileSync(at(file), "utf8") !== expected) {
-    problems.push(`${file} is stale; run python tools/logo/build_logo.py --png`);
+for (const [prefix, spec] of [[primary, logos.spec.stacked], [`assets/${logos.icon}`, logos.spec.icon]]) {
+  const approved = readFileSync(at(`assets/${spec.source}`), "utf8");
+  if (createHash("sha256").update(approved).digest("hex") !== spec.sha256) {
+    problems.push(`${prefix}: the source differs from the approved artwork (${spec.decision})`);
+  }
+  for (const [suffix, ink] of Object.entries(inks)) {
+    const file = prefix + suffix + ".svg";
+    const expected = approved.replace(/fill="#[\da-f]{6}"/i, `fill="${ink}"`);
+    if (!existsSync(at(file)) || readFileSync(at(file), "utf8") !== expected) {
+      problems.push(`${file} is stale; run python tools/logo/build_logo.py --png`);
+    }
   }
 }
 if (problems.length) fail();

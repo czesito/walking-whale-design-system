@@ -1,5 +1,6 @@
 {
   "primary": "wordmark/walking-whale-wordmark-stacked",
+  "icon": "icon/walking-whale-icon",
   "spec": {
     "wordmark_text": "WALKING WHALE",
     "wordmark_zh_text": "走路鯨魚",
@@ -17,6 +18,34 @@
       "ink_width": 1736.358849,
       "print_sample_width_mm": 76
     },
+    "icon": {
+      "source": "source/walking-whale-footfall.svg",
+      "sha256": "ecbeb3d8b33a036f89b511fc1a9984e66da5686d05a9d34d2759bc313171e56e",
+      "decision": "DR-025",
+      "version": 1,
+      "proof": "B13 × D10",
+      "spine_joints": 10,
+      "ribs": 6,
+      "png_sizes": [
+        64,
+        128,
+        192,
+        256,
+        512,
+        1024
+      ],
+      "favicon_sizes": [
+        16,
+        32,
+        48
+      ],
+      "avatars": {
+        "pearl": "icon/walking-whale-avatar-on-pearl-1024.png",
+        "abyss": "icon/walking-whale-avatar-on-abyss-1024.png"
+      },
+      "touch": "icon/walking-whale-apple-touch-icon.png",
+      "ico": "icon/walking-whale-favicon.ico"
+    },
     "horizontal_en": {
       "cap_height_to_mark_height": 0.36,
       "gap_to_cap_height": 1.07
@@ -28,15 +57,6 @@
     }
   },
   "files": {
-    "icon/walking-whale-icon": {
-      "viewBox": [
-        0,
-        0,
-        653.22,
-        472.47
-      ],
-      "aspect": 1.3826
-    },
     "wordmark/walking-whale-wordmark-horizontal-en": {
       "viewBox": [
         0,
@@ -72,6 +92,15 @@
         446
       ],
       "aspect": 3.7444
+    },
+    "icon/walking-whale-icon": {
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "aspect": 1.0
     }
   }
 }

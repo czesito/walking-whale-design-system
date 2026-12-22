@@ -1,7 +1,7 @@
 // Independent studies for the small brand mark. Never transform or replace
 // the signed B5 × G3 lockup. Each study has 16, 32 and large optical drawings.
 import {readFileSync} from "node:fs";
-const old=readFileSync(new URL("../../../assets/icon/walking-whale-icon.svg",import.meta.url),"utf8");
+const old=readFileSync(new URL("reference/walking-whale-icon.svg",import.meta.url),"utf8");
 const path=d=>'<path d="'+d+'" fill="currentColor" fill-rule="evenodd"/>';
 const group=(transform,body)=>'<g transform="'+transform+'">'+body+'</g>';
 const p=(...paths)=>paths.map(path).join("");

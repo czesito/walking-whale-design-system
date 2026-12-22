@@ -67,4 +67,4 @@
 2. 執行 `npm run build` 和 `npm run check`。建置同時更新個別檔案、共用符號、清單和離線圖庫。打開 `specimens/graphics.html`，從圖庫確認每個尺寸的文字與圖形。
 3. 以 `python tools/graphics/test.py` 檢查實際著墨範圍，以 `python tools/graphics/package.py` 打包。新增一批圖形時，一併更新版本、數量檢查與圖庫說明。
 
-品牌頭像與瀏覽器小圖示另案處理。這份圖庫不替代完整的主標誌。
+品牌頭像與瀏覽器分頁共用 [B13 × D10 小圖](logo.md#頭像與分頁小圖)。只縮放同一份原稿，保留骨節細節。正式署名使用完整英文主標誌。

@@ -4,7 +4,8 @@ import {drawMark} from "../icons-01/insignia.mjs";
 const load=name=>readFileSync(new URL("../../../assets/"+name,import.meta.url),"utf8");
 const master=load("source/walking-whale-logo.svg");
 const glyph=master.match(/ d="(M-4\.817[^Z]+Z)/)[1];
-const legacy=load("icon/walking-whale-icon.svg");
+// K0 is a historical source for the curl, independent of the shipping icon.
+const legacy=readFileSync(new URL("../icons-01/reference/walking-whale-icon.svg",import.meta.url),"utf8");
 const bones=master.match(/<path fill-rule="evenodd" d="([^"]+)/)[1].match(/M[^M]+/g);
 const scroll=legacy.match(/<path d="([^"]+)/)[1].match(/M[^M]+/g);
 if(bones.length!==32||scroll.length!==25)throw Error("Unexpected anatomy");

@@ -17,7 +17,7 @@ VERSION = json.load(open(os.path.join(R, "package.json"), encoding="utf-8"))["ve
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
 
-# DR-021. Never resolve a new logo through an earlier upload with the same name.
+# DR-021 and DR-025. Never resolve new artwork through a superseded upload.
 LOGOS = (
     "wordmark/walking-whale-wordmark-stacked-abyss.svg",
     "wordmark/walking-whale-wordmark-stacked-pearl.svg",
@@ -25,11 +25,10 @@ LOGOS = (
     "mark/walking-whale-mark-abyss.svg",
     "mark/walking-whale-mark-pearl.svg",
     "mark/walking-whale-mark-bone.svg",
+    "icon/walking-whale-icon-abyss.svg",
+    "icon/walking-whale-icon-pearl.svg",
 )
-BLOBS = {
- "icon/walking-whale-icon-abyss.svg": ("104d6aa0f0aa0119981ddd5f19301964", 26437),
- "icon/walking-whale-icon-pearl.svg": ("d64b8e8659edfb58d04289e687fc322e", 26437),
-}
+BLOBS = {}
 
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
@@ -127,7 +126,7 @@ NAMES = {"layout": "Layout", "type": "Type", "logo": "Logo", "kicker": "Kicker",
  "button": "Button", "card": "Card", "chip": "Chip", "status-badge": "StatusBadge", "pull-quote": "PullQuote", "callout": "Callout", "tldr": "Tldr",
  "stat": "Stat", "table": "Table", "code": "Code", "figure": "Figure", "prose": "Prose", "toc": "Toc", "article-list": "ArticleList", "filter": "Filter",
  "form": "Form", "loading": "Loading", "empty": "EmptyState", "error": "ErrorState", "toast": "Toast", "topbar": "Topbar", "drawer": "Drawer", "footer": "Footer",
- "hero": "Hero", "waterline": "Waterline", "folio": "Folio", "section-opener": "SectionOpener", "services": "Services", "steps": "Steps", "case-list": "CaseList", "team": "Team", "cta": "Cta", "contact": "Contact"}
+ "hero": "Hero", "waterline": "Waterline", "folio": "Folio", "plate": "Plate", "section-opener": "SectionOpener", "services": "Services", "steps": "Steps", "case-list": "CaseList", "team": "Team", "cta": "Cta", "contact": "Contact"}
 GROUP = {**{k: "Foundations" for k in ["layout", "type", "motion"]}, **{k: "Brand" for k in ["logo", "kicker", "rule-accent", "layers"]}, "button": "Actions",
  **{k: "Content" for k in ["card", "chip", "status-badge", "pull-quote", "callout", "tldr", "stat", "table", "code", "figure"]},
  **{k: "Article" for k in ["prose", "toc", "article-list", "filter"]}, "form": "Forms", **{k: "Feedback" for k in ["loading", "empty", "error", "toast"]},
@@ -135,7 +134,7 @@ GROUP = {**{k: "Foundations" for k in ["layout", "type", "motion"]}, **{k: "Bran
 HEIGHT = {"layout": 520, "type": 520, "logo": 360, "kicker": 220, "rule-accent": 200, "motion": 420, "layers": 520, "button": 360, "card": 300, "chip": 140,
  "status-badge": 100, "pull-quote": 260, "callout": 360, "tldr": 240, "stat": 220, "table": 320, "code": 260, "figure": 900, "prose": 640, "toc": 260,
  "article-list": 480, "filter": 120, "form": 980, "loading": 220, "empty": 260, "error": 260, "toast": 160, "topbar": 120, "drawer": 560, "footer": 320,
- "hero": 560, "waterline": 600, "folio": 480, "section-opener": 420, "services": 420, "steps": 360, "case-list": 560, "team": 520, "cta": 300, "contact": 560}
+ "hero": 560, "waterline": 600, "folio": 480, "plate": 480, "section-opener": 420, "services": 420, "steps": 360, "case-list": 560, "team": 520, "cta": 300, "contact": 560}
 
 def blobify(html):
     def rep(m):
@@ -159,7 +158,12 @@ for dir_ in ["components", "patterns"]:
     for item in json.load(open(f"{R}/{dir_}/index.json", encoding="utf-8"))["items"]:
         n = item["name"]; comp = NAMES[n]
         src = open(f"{R}/{dir_}/{n}/{n}.html", encoding="utf-8").read()
-        body = blobify(zh_part(src))
+        # The plate is the single-language DR-023 example. Its article sets lang="en".
+        if n == "plate":
+            body = src.split('<main class="ww-container ww-section">', 1)[1].split("</main>", 1)[0].strip()
+        else:
+            body = zh_part(src)
+        body = blobify(body)
         group = "Patterns" if dir_ == "patterns" else GROUP[n]
         preview = (f'<!-- @dsCard group="{group}" height={HEIGHT[n]} subtitle="{item["zh"]}" -->\n'
                    f'<link rel="stylesheet" href="{FONTS}">\n'
@@ -177,7 +181,7 @@ def relink(md, src_path):
         text, href = m.group(1), m.group(2)
         if re.match(r"^(https?:|mailto:|#)", href): return m.group(0)
         path, _, frag = href.partition("#")
-        target = os.path.normpath(os.path.join(base, path)) if path else src_path
+        target = Path(os.path.normpath(os.path.join(base, path))).as_posix() if path else src_path
         return f"[{text}]({GH}{target}{('#' + frag) if frag else ''})"
     return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", rep, md)
 SECTIONS = [("01-brand.md", "content/brand.md"), ("02-services.md", "content/services.md"), ("03-voice.md", "content/voice.md"),
@@ -190,6 +194,7 @@ for dst, src in SECTIONS:
     md = re.sub(r"^<!--.*?-->\s*", "", md, flags=re.S)
     if src == "foundations/logo.md":
         md = md.replace('"../assets/wordmark/', '"assets/Logos/')
+        md = md.replace('"../assets/icon/', '"assets/Logos/')
     w(dst, relink(md, src))
 
 # Slides (DR-019): not in bundle.css. The section points at the self-contained sample decks in the repo.
@@ -223,11 +228,11 @@ w("assets/Logos/README.md", """# Logos
 | walking-whale-mark-abyss.svg | Abyss | 骨架標誌單獨使用、案例圖版 |
 | walking-whale-mark-pearl.svg | Pearl | 骨架標誌，Abyss 底 |
 | walking-whale-mark-bone.svg | Bone（ww-color-bone） | 引線標註的底圖等低調用途；不可當主要標誌 |
-| walking-whale-icon-abyss.svg | Abyss | 方形空間：App 圖示、社群頭像 |
-| walking-whale-icon-pearl.svg | Pearl | 同上，Abyss 底 |
+| walking-whale-icon-abyss.svg | Abyss | B13 × D10 頭像和分頁小圖，淺色底 |
+| walking-whale-icon-pearl.svg | Pearl | B13 × D10 頭像和分頁小圖，深藍底 |
 
-- 各語言共用完整英文標誌，最小寬 160px。Icon 最小寬 32px，更小時使用 favicon PNG。
-- 四周留白至少 0.5 倍標誌高度。不重排、不拉伸、不改色、不加效果。
+- 完整英文標誌最小寬 160 px，四周各留半個骨架高。
+- 頭像與 16 px 分頁共用同一款小圖，請等比例保留整張方形畫布與捲尾留白。
 """)
 
 for rel in LOGOS:

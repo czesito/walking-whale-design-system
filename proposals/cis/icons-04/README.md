@@ -2,7 +2,9 @@
 
 [下載單檔 HTML 問卷](../ww-cis-icons-04.zip)　·　[手機預覽](mobile.png)　·　[六種姿勢](pose.png)　·　[四組骨節](bones.png)　·　[HTML 原檔](../ww-cis-icons-04.html)
 
-**本輪等待選稿。** [第 03 輪](../icons-03/README.md)的首選是 K0B 踏地。B02 留下的是低頭跨步的姿勢，B07 只取骨節疏密。M0111 保留作長尾對照。這一輪集中看捲尾鯨骨。
+**已定稿，B13 微俯 × D10 十節。** 頭像與分頁共用十節背脊、六根肋骨的同一張圖。見 [DR-025](../../../decisions/DR-025-footfall-icon.md)、[正式素材包](../../../assets/downloads/Walking-Whale-Icon-v1.zip)與[離線取用頁](../../../specimens/brand-icon.html)。以下留存當時的校樣。
+
+[第 03 輪](../icons-03/README.md)的首選是 K0B 踏地。B02 留下的是低頭跨步的姿勢，B07 只取骨節疏密。M0111 保留作長尾對照。這一輪集中看捲尾鯨骨。
 
 <img src="proof.png" alt="左為完整 K0B，中間是輕輕低頭的 B13 配十節，右為 B02 俯行配八節。下方各有圓形裁切與反白分頁。">
 

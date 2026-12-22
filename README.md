@@ -6,17 +6,26 @@
 
 [下載 Walking Whale 主標誌 v2](assets/downloads/Walking-Whale-Logo-v2.zip) · [離線下載頁](proposals/logo/ww-logo-final-v2.html) · [配色與使用規格](foundations/logo.md)
 
+[下載 B13 × D10 頭像與分頁小圖](assets/downloads/Walking-Whale-Icon-v1.zip) · [正色、反白與原寸](assets/downloads/Walking-Whale-Icon-v1.png) · [離線取用頁](specimens/brand-icon.html) · [使用規範](foundations/logo.md#頭像與分頁小圖)
+
 [英文閱讀排印定稿](foundations/typography.md#英文閱讀排印) · [離線 HTML，淺底與反白](assets/downloads/Walking-Whale-English-Reading-v1.zip) · [可編輯素材包](assets/downloads/Walking-Whale-English-Reading-source-v1.zip)
 
 [圖文編排與共用圖形](foundations/visual-language.md) · [版面與圖形手冊 01](proposals/cis/structure-01/README.md) · [離線 HTML](proposals/cis/ww-cis-structure-01.zip) · [可編輯 SVG 與原稿](proposals/cis/ww-cis-structure-source-01.zip)
 
-[圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip) · [品牌小圖示提案 01](proposals/cis/icons-01/README.md)
+[圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip)
+
+<details>
+<summary>品牌小圖示的選稿過程</summary>
+
+[品牌小圖示提案 01](proposals/cis/icons-01/README.md)
 
 [品牌小圖示提案 02　W/、雙 W 與捲尾](proposals/cis/icons-02/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-icons-02.zip)
 
 [品牌小圖示提案 03　踏地與腳印](proposals/cis/icons-03/README.md) · [六款對照](proposals/cis/icons-03/shortlist.png) · [離線 HTML 問卷](proposals/cis/ww-cis-icons-03.zip)
 
 [品牌小圖示定稿校樣 04　踏地](proposals/cis/icons-04/README.md) · [三款對照](proposals/cis/icons-04/proof.png) · [離線 HTML 問卷](proposals/cis/ww-cis-icons-04.zip)
+
+</details>
 
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 

@@ -28,6 +28,6 @@ for (const f of readdirSync(at("site")).filter((f) => f.endsWith(".html"))) {
 }
 for (const dir of ["dist", "assets/icon", "assets/mark", "assets/wordmark", "assets/fonts/reading", "css"]) cpSync(at(dir), join(OUT, dir), { recursive: true });
 mkdirSync(join(OUT, "specimens"), { recursive: true });
-for (const f of ["index.html", "components.html", "reading-en.html", "reading-en-reverse.html"]) cpSync(at(`specimens/${f}`), join(OUT, "specimens", f));
+for (const f of ["index.html", "components.html", "reading-en.html", "reading-en-reverse.html", "brand-icon.html"]) cpSync(at(`specimens/${f}`), join(OUT, "specimens", f));
 writeFileSync(join(OUT, ".nojekyll"), "");
 console.log(`site: wrote _site/ (${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")})`);

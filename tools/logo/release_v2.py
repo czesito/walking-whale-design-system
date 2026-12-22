@@ -17,7 +17,7 @@ from fontTools.svgLib.path import parse_path
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import DecodedStreamObject, NameObject
 
-from approval_v2 import signed_artwork
+from approval_v2 import PROOF, signed_artwork
 from build_logo import ASSETS, PRIMARY, ROOT, SPEC, approved
 from print_sheet_v2 import sheet
 
@@ -112,8 +112,12 @@ def pack(files, folder=ARCHIVE + "/"):
 def offline(archive, files, plates):
     def url(mime, data):
         return f"data:{mime};base64," + base64.b64encode(data).decode()
-    values = {"css": (ROOT/"dist/ww.css").read_text(encoding="utf8"),
-              "zip": url("application/zip", archive)}
+    # generate() authenticates the independent DR-021 proof before this
+    # step. Reuse its stylesheet, so later design-system changes do not
+    # alter the archived primary-logo release.
+    proof = PROOF.read_text(encoding="utf8")
+    css = re.search(r'<style data-ww-system>\n(.*?)</style>', proof, re.S)[1]
+    values = {"css": css, "zip": url("application/zip", archive)}
     for name in COLORS:
         values[name] = url("image/svg+xml", plates[name])
     types = {".svg": "image/svg+xml", ".png": "image/png", ".pdf": "application/pdf"}
