@@ -1,6 +1,8 @@
 # Walking Whale　共用視覺語言 01
 
-**階段提案，等候回饋。** 這一輪比較圖版、取景、分類和四個操作的分工。沿用 [B5 × G3](../../../decisions/DR-021-b5-g3.md)、[英文排印](../../../decisions/DR-022-english-reading.md)與[圖文格線](../../../decisions/DR-023-composition.md)。所有圖形都是原繪的示例，尚未加入正式圖示庫。
+**已收到回饋。** [DR-024](../../../decisions/DR-024-visual-language.md) 採用 P2 留隙、依內容取景、M2 接面、U2 分筆。四個操作均能辨認。延伸圖稿與品牌小圖示見[下一輪](../icons-01/README.md)。
+
+以下保留當時的提案和比較選項。這一輪沿用 [B5 × G3](../../../decisions/DR-021-b5-g3.md)、[英文排印](../../../decisions/DR-022-english-reading.md)與[圖文格線](../../../decisions/DR-023-composition.md)。原繪的共用路徑移至 [tools/graphics/reference](../../../tools/graphics/reference)，校樣輸出維持原樣。
 
 [下載離線提案與問卷](../ww-cis-language-01.zip)　·　[手機預覽](mobile.png)　·　[九張圖版](directions.png)　·　[回看第一輪](../structure-01/README.md)
 

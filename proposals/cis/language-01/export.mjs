@@ -1,8 +1,8 @@
 // Export only to a caller-supplied study directory, never to the icon library.
 import {mkdirSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
-import {ids,styles} from "./drawing.mjs";
-import {actions,glyph,sizes} from "./marks.mjs";
+import {ids,styles} from "../../../tools/graphics/reference/drawing.mjs";
+import {actions,glyph,sizes} from "../../../tools/graphics/reference/marks.mjs";
 const out=process.argv[2];
 if(!out)throw Error("Specify a scratch folder for the study files.");
 mkdirSync(join(out,"symbols"),{recursive:true});

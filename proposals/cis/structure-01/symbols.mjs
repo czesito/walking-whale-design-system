@@ -1,9 +1,6 @@
 // Category studies, not replacements for the primary mark or app icon.
-export const sizes={
-  16:{line:1.25,inset:1.5,chip:4,pins:2},
-  24:{line:1.5,inset:2,chip:5.75,pins:3},
-  32:{line:2,inset:3,chip:8,pins:4}
-};
+import {sizes} from "../../../tools/graphics/reference/sizes.mjs";
+export {sizes};
 const ink=d=>`<path d="${d}"/>`;
 const circle=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
 const bySize={

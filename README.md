@@ -10,6 +10,8 @@
 
 [圖文編排與共用圖形](foundations/visual-language.md) · [版面與圖形手冊 01](proposals/cis/structure-01/README.md) · [離線 HTML](proposals/cis/ww-cis-structure-01.zip) · [可編輯 SVG 與原稿](proposals/cis/ww-cis-structure-source-01.zip)
 
+[圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip) · [品牌小圖示提案 01](proposals/cis/icons-01/README.md)
+
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 
 ## 內容
@@ -33,7 +35,7 @@
 
 ## 使用
 
-圖文版面可從[圖文編排範例](patterns/plate/plate.html)開始。`ww-composition` 依內容可用寬度切換 4、8、12 欄，細節見 [DR-023](decisions/DR-023-composition.md)。三組分類圖形供試作，尚未納入通用圖示庫。
+圖文版面可從[圖文編排範例](patterns/plate/plate.html)開始。`ww-composition` 依內容可用寬度切換 4、8、12 欄，細節見 [DR-023](decisions/DR-023-composition.md)。圖版、分類與操作採 [DR-024](decisions/DR-024-visual-language.md)，新頁面從[圖庫](specimens/graphics.html)取用獨立尺寸的 SVG。
 
 英文文章和長文案例採用 [DR-022](decisions/DR-022-english-reading.md)。複製[英文原稿](components/prose/reading-en.html)，以 `lang="en"` 和 `ww-reading` 包住篇名與內文，載入 `css/reading-fonts.css` 和 `dist/ww.css`。配套字型隨檔提供。
 

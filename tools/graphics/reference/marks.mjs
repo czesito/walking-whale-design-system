@@ -1,4 +1,4 @@
-import {sizes} from "../structure-01/symbols.mjs";
+import {sizes} from "./sizes.mjs";
 import {fmt} from "./drawing.mjs";
 export {sizes};
 export const actions=["find","filter","switch","check"];

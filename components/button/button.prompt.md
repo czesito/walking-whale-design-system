@@ -22,7 +22,7 @@
 | `ww-btn--sm / --lg` | 36px／52px 高 |
 | `ww-btn--block` | 滿版寬度 |
 | `ww-btn--icon` | 只有圖示的正方形按鈕，必須加 `aria-label` |
-| `ww-icon` | Lucide 圖示的 inline SVG |
+| `ww-icon` | 舊版 Lucide 圖示，僅供既有頁面相容 |
 | `ww-icon--arrow` | 箭頭，hover 時往右移 2px |
 | `ww-link` | 內文連結 |
 | `ww-link--quiet` | 繼承文字顏色 |
@@ -36,10 +36,11 @@
 ## 規則
 
 - Abyss 底上，primary 自動換成 Pearl 底。
-- 圖示用 Lucide 的路徑，`viewBox="0 0 24 24"`，不加 fill 與 stroke 屬性，顏色由 class 控制。
+- 新按鈕使用 [DR-024 的 U2 分筆圖示](../../foundations/graphics.md)。從[圖庫](../../specimens/graphics.html)複製行內 SVG，保留圖稿的寬高、筆畫與 `currentColor`。按鈕旁有動詞時，重複的圖形設 `aria-hidden="true"`。
+- `ww-icon` 會把筆端改成圓頭，並覆寫原寸稿的尺寸和線寬。此 class 只供舊圖示使用。僅有圖示的按鈕應保留 44 × 44 px 操作區與 `aria-label`。
 
 ## 最小範例
 
 ```html
-<a class="ww-btn ww-btn--primary" href="#contact">開始對話<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="ww-btn ww-btn--primary" href="#contact">開始對話<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></a>
 ```

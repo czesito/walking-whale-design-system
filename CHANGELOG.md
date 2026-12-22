@@ -4,6 +4,11 @@
 
 ## 尚未發布
 
+### 圖庫與圖版
+
+- [DR-024](decisions/DR-024-visual-language.md) 採用 P2 留隙、M2 接面和 U2 分筆。水線、全貌與局部依內容選擇。
+- [共用圖庫](assets/downloads/Walking-Whale-Graphics-v1.zip) 提供 24 個動作與 6 個分類，各有 16、24、32 px，另附 18 張深淺底圖版。舊頁面、主標誌及現用的品牌小圖示保持原樣。
+
 ### 圖文編排與共用圖形
 
 - [DR-023](decisions/DR-023-composition.md) 新增 `ww-composition`、`ww-columns` 和[圖文編排](patterns/plate/plate.prompt.md)。文章、圖版和對照資料依可用寬度分欄，原有版面不變。

@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "decision": "DR-024",
+  "codes": {
+    "illustration": "P2",
+    "framing": "contextual",
+    "category": "M2",
+    "action": "U2"
+  },
+  "sizes": {
+    "16": {
+      "line": 1.25,
+      "inset": 1.5
+    },
+    "24": {
+      "line": 1.5,
+      "inset": 2
+    },
+    "32": {
+      "line": 2,
+      "inset": 3
+    }
+  },
+  "linejoin": "round",
+  "linecap": "butt",
+  "minTarget": 44,
+  "groups": [
+    {
+      "id": "find",
+      "en": "Find and view",
+      "zh": "查找與檢視"
+    },
+    {
+      "id": "move",
+      "en": "Navigation",
+      "zh": "移動與導覽"
+    },
+    {
+      "id": "edit",
+      "en": "Editing",
+      "zh": "編輯與確認"
+    },
+    {
+      "id": "keep",
+      "en": "Keep and share",
+      "zh": "儲存與分享"
+    },
+    {
+      "id": "category",
+      "en": "Categories",
+      "zh": "分類"
+    }
+  ],
+  "entries": [
+    {
+      "id": "search",
+      "en": "Search",
+      "zh": "查找",
+      "group": "find",
+      "role": "U2",
+      "origin": "reference",
+      "compare": "filter",
+      "note": "鏡圈與握柄分開，留出一條乾淨的縫。輸入關鍵字時用查找，縮小現有結果的範圍時用篩選。",
+      "files": {
+        "16": "actions/search-16.svg",
+        "24": "actions/search-24.svg",
+        "32": "actions/search-32.svg"
+      }
+    },
+    {
+      "id": "filter",
+      "en": "Filter",
+      "zh": "篩選",
+      "group": "find",
+      "role": "U2",
+      "origin": "reference",
+      "compare": "search",
+      "note": "把漏斗上緣和斜邊分開。即使縮到 16 px，下端仍保留短頸，讓人看得出條件逐步收窄。",
+      "files": {
+        "16": "actions/filter-16.svg",
+        "24": "actions/filter-24.svg",
+        "32": "actions/filter-32.svg"
+      }
+    },
+    {
+      "id": "sort",
+      "en": "Sort",
+      "zh": "排序",
+      "group": "find",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "list",
+      "note": "三行由長到短，箭頭標示順序。排序會改變先後，切換成清單只改變排列方式。",
+      "files": {
+        "16": "actions/sort-16.svg",
+        "24": "actions/sort-24.svg",
+        "32": "actions/sort-32.svg"
+      }
+    },
+    {
+      "id": "grid",
+      "en": "Grid view",
+      "zh": "格狀檢視",
+      "group": "find",
+      "role": "U2",
+      "origin": "reference",
+      "compare": "list",
+      "note": "四格等寬，只讓左上角實心。這一格是圖形的固定特徵，目前使用哪種檢視由按鈕狀態另行表示。",
+      "files": {
+        "16": "actions/grid-16.svg",
+        "24": "actions/grid-24.svg",
+        "32": "actions/grid-32.svg"
+      }
+    },
+    {
+      "id": "list",
+      "en": "List view",
+      "zh": "清單檢視",
+      "group": "find",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "sort",
+      "note": "每行都有圓點，三行保持等長。排序才需要長短差與方向箭頭。",
+      "files": {
+        "16": "actions/list-16.svg",
+        "24": "actions/list-24.svg",
+        "32": "actions/list-32.svg"
+      }
+    },
+    {
+      "id": "open",
+      "en": "Open externally",
+      "zh": "開啟外部連結",
+      "group": "find",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "share",
+      "note": "右上角開口，斜箭頭離開外框。用在會開啟另一個頁面或外部服務的連結，分享動作另外標示。",
+      "files": {
+        "16": "actions/open-16.svg",
+        "24": "actions/open-24.svg",
+        "32": "actions/open-32.svg"
+      }
+    },
+    {
+      "id": "back",
+      "en": "Back",
+      "zh": "返回",
+      "group": "move",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "undo",
+      "note": "返回用直軸，箭頭與軸線間透出底色。回到前一頁時不暗示內容會被撤銷。",
+      "files": {
+        "16": "actions/back-16.svg",
+        "24": "actions/back-24.svg",
+        "32": "actions/back-32.svg"
+      }
+    },
+    {
+      "id": "forward",
+      "en": "Forward",
+      "zh": "向前",
+      "group": "move",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "redo",
+      "note": "前進和返回左右對稱，兩者都保留直軸。重新執行剛才撤銷的操作，才使用彎回來的箭頭。",
+      "files": {
+        "16": "actions/forward-16.svg",
+        "24": "actions/forward-24.svg",
+        "32": "actions/forward-32.svg"
+      }
+    },
+    {
+      "id": "expand",
+      "en": "Expand",
+      "zh": "展開",
+      "group": "move",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "download",
+      "note": "一筆畫完向下的折角。展開只改變眼前內容的可見範圍，下載另有箭桿和承接線。",
+      "files": {
+        "16": "actions/expand-16.svg",
+        "24": "actions/expand-24.svg",
+        "32": "actions/expand-32.svg"
+      }
+    },
+    {
+      "id": "collapse",
+      "en": "Collapse",
+      "zh": "收起",
+      "group": "move",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "upload",
+      "note": "上折角與展開共用一條中線。收起內容後，操作名稱要跟著改成展開。",
+      "files": {
+        "16": "actions/collapse-16.svg",
+        "24": "actions/collapse-24.svg",
+        "32": "actions/collapse-32.svg"
+      }
+    },
+    {
+      "id": "undo",
+      "en": "Undo",
+      "zh": "復原",
+      "group": "move",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "back",
+      "note": "箭身回彎，末端留在起點下方。用於撤銷剛才的變更，返回上一頁則使用直箭頭。",
+      "files": {
+        "16": "actions/undo-16.svg",
+        "24": "actions/undo-24.svg",
+        "32": "actions/undo-32.svg"
+      }
+    },
+    {
+      "id": "redo",
+      "en": "Redo",
+      "zh": "重做",
+      "group": "move",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "forward",
+      "note": "沿著復原的弧度往右回彎。直箭頭表示向前瀏覽，彎箭頭表示再做一次剛撤銷的操作。",
+      "files": {
+        "16": "actions/redo-16.svg",
+        "24": "actions/redo-24.svg",
+        "32": "actions/redo-32.svg"
+      }
+    },
+    {
+      "id": "add",
+      "en": "Add",
+      "zh": "新增",
+      "group": "edit",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "remove",
+      "note": "縱筆連續，橫筆在交會處讓開。小尺寸仍能看清十字中心，減去縱向筆畫時要把橫線接回。",
+      "files": {
+        "16": "actions/add-16.svg",
+        "24": "actions/add-24.svg",
+        "32": "actions/add-32.svg"
+      }
+    },
+    {
+      "id": "remove",
+      "en": "Remove",
+      "zh": "移除",
+      "group": "edit",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "close",
+      "note": "只保留一條水平線。移除項目時寫明對象，關閉視窗則使用兩條斜線。",
+      "files": {
+        "16": "actions/remove-16.svg",
+        "24": "actions/remove-24.svg",
+        "32": "actions/remove-32.svg"
+      }
+    },
+    {
+      "id": "edit",
+      "en": "Edit",
+      "zh": "編輯",
+      "group": "edit",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "pen",
+      "note": "筆桿末端加重，與筆身之間留一道斜縫。編輯保留斜削的筆尖，鋼筆分類另有中縫與氣孔。",
+      "files": {
+        "16": "actions/edit-16.svg",
+        "24": "actions/edit-24.svg",
+        "32": "actions/edit-32.svg"
+      }
+    },
+    {
+      "id": "copy",
+      "en": "Copy",
+      "zh": "複製",
+      "group": "edit",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "link",
+      "note": "前一張紙保留完整四邊，後一張紙只露出一角。若動作是複製網址，直接寫出「複製連結」。",
+      "files": {
+        "16": "actions/copy-16.svg",
+        "24": "actions/copy-24.svg",
+        "32": "actions/copy-32.svg"
+      }
+    },
+    {
+      "id": "confirm",
+      "en": "Confirm",
+      "zh": "確認",
+      "group": "edit",
+      "role": "U2",
+      "origin": "reference",
+      "compare": "close",
+      "note": "短筆和向上挑起的長筆在轉折處分開。標示已完成的狀態時，旁邊仍要寫出狀態名稱。",
+      "files": {
+        "16": "actions/confirm-16.svg",
+        "24": "actions/confirm-24.svg",
+        "32": "actions/confirm-32.svg"
+      }
+    },
+    {
+      "id": "close",
+      "en": "Close",
+      "zh": "關閉",
+      "group": "edit",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "remove",
+      "note": "兩筆交叉，左下到右上的一筆在交點讓開。關閉面板時保留原內容，移除項目另用減號。",
+      "files": {
+        "16": "actions/close-16.svg",
+        "24": "actions/close-24.svg",
+        "32": "actions/close-32.svg"
+      }
+    },
+    {
+      "id": "download",
+      "en": "Download",
+      "zh": "下載",
+      "group": "keep",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "expand",
+      "note": "箭頭和承接線之間留白，底部兩端向上折。只有需要取得檔案時才加上這個承接的形狀。",
+      "files": {
+        "16": "actions/download-16.svg",
+        "24": "actions/download-24.svg",
+        "32": "actions/download-32.svg"
+      }
+    },
+    {
+      "id": "upload",
+      "en": "Upload",
+      "zh": "上傳",
+      "group": "keep",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "download",
+      "note": "承接線維持原位，只有箭頭改向上方。成對放置時，兩個動作的下緣對齊。",
+      "files": {
+        "16": "actions/upload-16.svg",
+        "24": "actions/upload-24.svg",
+        "32": "actions/upload-32.svg"
+      }
+    },
+    {
+      "id": "share",
+      "en": "Share",
+      "zh": "分享",
+      "group": "keep",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "open",
+      "note": "連線停在三個節點之前。要把內容傳給別人時用分享，單純前往另一頁則讓箭頭越出外框。",
+      "files": {
+        "16": "actions/share-16.svg",
+        "24": "actions/share-24.svg",
+        "32": "actions/share-32.svg"
+      }
+    },
+    {
+      "id": "link",
+      "en": "Link",
+      "zh": "連結",
+      "group": "keep",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "copy",
+      "note": "用一條斜線串起兩個開口。建立連結和複製內容可能出現在同一處，請搭配明確動詞。",
+      "files": {
+        "16": "actions/link-16.svg",
+        "24": "actions/link-24.svg",
+        "32": "actions/link-32.svg"
+      }
+    },
+    {
+      "id": "bookmark",
+      "en": "Bookmark",
+      "zh": "加入書籤",
+      "group": "keep",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "archive",
+      "note": "用底部內凹保留書籤的剪影。留待回看用書籤，將內容移出日常清單時用封存。",
+      "files": {
+        "16": "actions/bookmark-16.svg",
+        "24": "actions/bookmark-24.svg",
+        "32": "actions/bookmark-32.svg"
+      }
+    },
+    {
+      "id": "archive",
+      "en": "Archive",
+      "zh": "封存",
+      "group": "keep",
+      "role": "U2",
+      "origin": "extension",
+      "compare": "bookmark",
+      "note": "盒蓋與盒身之間留一道水平縫。封存動作應交代之後從哪裡找回資料。",
+      "files": {
+        "16": "actions/archive-16.svg",
+        "24": "actions/archive-24.svg",
+        "32": "actions/archive-32.svg"
+      }
+    },
+    {
+      "id": "camera",
+      "en": "Camera",
+      "zh": "相機",
+      "group": "category",
+      "role": "M2",
+      "origin": "reference",
+      "compare": "circuit",
+      "note": "鏡圈外留白，把左右兩塊機身分開。16 px 先捨去觀景窗和鏡心，保留圓形鏡頭與機頂。",
+      "files": {
+        "16": "categories/camera-16.svg",
+        "24": "categories/camera-24.svg",
+        "32": "categories/camera-32.svg"
+      }
+    },
+    {
+      "id": "pen",
+      "en": "Fountain pen",
+      "zh": "鋼筆",
+      "group": "category",
+      "role": "M2",
+      "origin": "reference",
+      "compare": "edit",
+      "note": "用圓孔收住筆尖中央的細縫。要表示鋼筆這件物品時留住它，編輯動作則以斜削鉛筆示意。",
+      "files": {
+        "16": "categories/pen-16.svg",
+        "24": "categories/pen-24.svg",
+        "32": "categories/pen-32.svg"
+      }
+    },
+    {
+      "id": "pear",
+      "en": "Pear",
+      "zh": "梨",
+      "group": "category",
+      "role": "M2",
+      "origin": "reference",
+      "compare": "bowl",
+      "note": "果皮右側加重，兩顆種子留在中央。曲線沿著果實收向上方，和有平底圈足的器皿分開。",
+      "files": {
+        "16": "categories/pear-16.svg",
+        "24": "categories/pear-24.svg",
+        "32": "categories/pear-32.svg"
+      }
+    },
+    {
+      "id": "book",
+      "en": "Book",
+      "zh": "書冊",
+      "group": "category",
+      "role": "M2",
+      "origin": "extension",
+      "compare": "bookmark",
+      "note": "兩頁向書溝傾斜。16 px 拿掉紙頁內側的短筆，讓書溝和翻開的外緣保持清楚。",
+      "files": {
+        "16": "categories/book-16.svg",
+        "24": "categories/book-24.svg",
+        "32": "categories/book-32.svg"
+      }
+    },
+    {
+      "id": "bowl",
+      "en": "Bowl",
+      "zh": "瓷碗",
+      "group": "category",
+      "role": "M2",
+      "origin": "extension",
+      "compare": "pear",
+      "note": "圈足和碗身分開。16 px 將口沿收成水平線，24 與 32 px 才讓讀者看見橢圓形的碗口。",
+      "files": {
+        "16": "categories/bowl-16.svg",
+        "24": "categories/bowl-24.svg",
+        "32": "categories/bowl-32.svg"
+      }
+    },
+    {
+      "id": "circuit",
+      "en": "Circuit board",
+      "zh": "電路板",
+      "group": "category",
+      "role": "M2",
+      "origin": "extension",
+      "compare": "camera",
+      "note": "接腳和晶片之間留白。16、24、32 px 每邊依次用兩、三、四支接腳。需要核對實物的工程圖仍按實際數量繪製。",
+      "files": {
+        "16": "categories/circuit-16.svg",
+        "24": "categories/circuit-24.svg",
+        "32": "categories/circuit-32.svg"
+      }
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "camera",
+      "frame": "whole",
+      "ground": "pearl",
+      "file": "illustrations/camera-whole-pearl.svg"
+    },
+    {
+      "id": "camera",
+      "frame": "whole",
+      "ground": "abyss",
+      "file": "illustrations/camera-whole-abyss.svg"
+    },
+    {
+      "id": "camera",
+      "frame": "waterline",
+      "ground": "pearl",
+      "file": "illustrations/camera-waterline-pearl.svg"
+    },
+    {
+      "id": "camera",
+      "frame": "waterline",
+      "ground": "abyss",
+      "file": "illustrations/camera-waterline-abyss.svg"
+    },
+    {
+      "id": "camera",
+      "frame": "detail",
+      "ground": "pearl",
+      "file": "illustrations/camera-detail-pearl.svg"
+    },
+    {
+      "id": "camera",
+      "frame": "detail",
+      "ground": "abyss",
+      "file": "illustrations/camera-detail-abyss.svg"
+    },
+    {
+      "id": "pen",
+      "frame": "whole",
+      "ground": "pearl",
+      "file": "illustrations/pen-whole-pearl.svg"
+    },
+    {
+      "id": "pen",
+      "frame": "whole",
+      "ground": "abyss",
+      "file": "illustrations/pen-whole-abyss.svg"
+    },
+    {
+      "id": "pen",
+      "frame": "waterline",
+      "ground": "pearl",
+      "file": "illustrations/pen-waterline-pearl.svg"
+    },
+    {
+      "id": "pen",
+      "frame": "waterline",
+      "ground": "abyss",
+      "file": "illustrations/pen-waterline-abyss.svg"
+    },
+    {
+      "id": "pen",
+      "frame": "detail",
+      "ground": "pearl",
+      "file": "illustrations/pen-detail-pearl.svg"
+    },
+    {
+      "id": "pen",
+      "frame": "detail",
+      "ground": "abyss",
+      "file": "illustrations/pen-detail-abyss.svg"
+    },
+    {
+      "id": "pear",
+      "frame": "whole",
+      "ground": "pearl",
+      "file": "illustrations/pear-whole-pearl.svg"
+    },
+    {
+      "id": "pear",
+      "frame": "whole",
+      "ground": "abyss",
+      "file": "illustrations/pear-whole-abyss.svg"
+    },
+    {
+      "id": "pear",
+      "frame": "waterline",
+      "ground": "pearl",
+      "file": "illustrations/pear-waterline-pearl.svg"
+    },
+    {
+      "id": "pear",
+      "frame": "waterline",
+      "ground": "abyss",
+      "file": "illustrations/pear-waterline-abyss.svg"
+    },
+    {
+      "id": "pear",
+      "frame": "detail",
+      "ground": "pearl",
+      "file": "illustrations/pear-detail-pearl.svg"
+    },
+    {
+      "id": "pear",
+      "frame": "detail",
+      "ground": "abyss",
+      "file": "illustrations/pear-detail-abyss.svg"
+    }
+  ]
+}

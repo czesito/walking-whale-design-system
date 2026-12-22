@@ -1,6 +1,6 @@
-import {actions,strokes,descriptions} from "./marks.mjs";
-import {ref,definitions,framed} from "./framing.mjs";
-import {names,zh,ids,styles} from "./drawing.mjs";
+import {actions,strokes,descriptions} from "../../../tools/graphics/reference/marks.mjs";
+import {ref,definitions,framed} from "../../../tools/graphics/reference/framing.mjs";
+import {names,zh,ids,styles} from "../../../tools/graphics/reference/drawing.mjs";
 import {subjects as earlier,ids as oldIds,marked} from "../structure-01/subjects.mjs";
 import {symbol} from "../structure-01/symbols.mjs";
 const row=v=>styles.indexOf(v)+1;

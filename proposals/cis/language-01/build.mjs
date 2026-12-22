@@ -2,8 +2,8 @@ import {writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {validate,definedClasses} from "../../../scripts/validate-output.mjs";
 import {lintText} from "../../../scripts/copy-lint.mjs";
-import {names,ids,styles} from "./drawing.mjs";
-import {descriptions,actions,sizes} from "./marks.mjs";
+import {names,ids,styles} from "../../../tools/graphics/reference/drawing.mjs";
+import {descriptions,actions,sizes} from "../../../tools/graphics/reference/marks.mjs";
 import {model,logic,read,file,css,license,faces,logos} from "./catalog.mjs";
 import {art,stories,deck,letter,classes,join,shelf,samples,combined,keyset,code,studiesForPrint,nine,preferred} from "./proofs.mjs";
 

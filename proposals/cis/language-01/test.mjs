@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {model,engine,read} from "./catalog.mjs";
-import {glyph,actions} from "./marks.mjs";
-import {ids,styles} from "./drawing.mjs";
+import {glyph,actions} from "../../../tools/graphics/reference/marks.mjs";
+import {ids,styles} from "../../../tools/graphics/reference/drawing.mjs";
 const {items,byId,evaluate,newDraft,recalculate,updateChoice,setMemo,summary,changes}=model;
 const copy=v=>JSON.parse(JSON.stringify(v));
 assert.equal(items.length,9);
