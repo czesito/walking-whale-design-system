@@ -14,6 +14,8 @@
 
 [圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip)
 
+[主視覺提案 01　玩與讀](proposals/cis/key-visual-01/README.md) · [離線 HTML 問卷](proposals/cis/ww-cis-key-visual-01.zip) · [24 秒動態樣片](proposals/cis/key-visual-01/motion.mp4) · [四款對照](proposals/cis/key-visual-01/proof.png) · [英文合樣](proposals/cis/key-visual-01/print.png)
+
 <details>
 <summary>品牌小圖示的選稿過程</summary>
 
