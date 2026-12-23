@@ -1,5 +1,11 @@
 # 從任務找規格
 
+## 決定下一個動作
+
+[按鈕與連結](../components/button/button.html) · [工具欄位](../components/form/form.html) · [動態與暫停](motion.md) · [繁體中文網頁](typography.md#繁體中文網頁)
+
+前往詳細內容與傳送一句話都用分筆箭頭。需要確認的最後一步才用落款。停用狀態保留動詞，等待狀態改寫正在做的事。欄位出錯時，說明如何修正並保留已填文字。回覆與復原留在原動作旁，操作不等慢收動畫完成。
+
 ## 開啟章節
 
 [章節導覽](../components/chapter-nav/chapter-nav.html) · `components/chapter-nav/chapter-nav.prompt.md`

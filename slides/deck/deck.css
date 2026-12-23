@@ -1,3 +1,18 @@
+/* Preserve the typesetting of the existing fixed-size deck templates. */
+.ww-deck:lang(en), .ww-deck :lang(en) {
+  --ww-font-family-display: "Cormorant Garamond", "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --ww-font-family-body: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+  --ww-font-weight-display: 500;
+  --ww-font-weight-heading: 600;
+  --ww-font-weight-emphasis: 500;
+  --ww-font-style-emphasis: italic;
+  --ww-line-height-display: 1;
+  --ww-line-height-heading: 1.15;
+  --ww-letter-spacing-display: -.03em;
+  --ww-letter-spacing-heading: -.01em;
+  --ww-layout-measure-body: 68ch;
+}
+
 /* Deck engine (DR-019). A fixed 1500 × 1000 (3:2) stage. ww-deck.js scales it to the window and
    adds the modes: stage, overview and read. Without the script every slide shows at full
    size, one under another, and printing still gives one slide per page. */

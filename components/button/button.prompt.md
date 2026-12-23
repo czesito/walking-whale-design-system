@@ -1,57 +1,26 @@
-# 按鈕與連結 Button and link
+# 按鈕與連結
 
-## 英文控制項
+[中英範例](button.html) · [分筆圖庫](../../specimens/graphics.html) · [動態](../../foundations/motion.md) · [輸入欄位](../form/form.prompt.md)
 
-[DR-029](../../decisions/DR-029-controls.md) 已採用。新頁面先在共用容器加 `ww-controls`。取用[英文範例](button.html)中 `sample-en` 的結構和分筆 SVG。較早的 `ww-btn` 與 `ww-link` 仍可沿用。
+將 `ww-controls` 放在控制項共同的外層。從範例的 `sample-zh` 或 `sample-en` 取用完整標記與原寸 SVG。先決定按下後的結果，再選形狀。
 
-- N0 前進用 `ww-action`。先寫動詞，後接 `ww-action__lead` 與原寸 U2 箭頭。前往錨點用連結，在原地換段用按鈕。兩端保留空隙，不加起點或長引線。
-- C1 確認用 `ww-confirm` 和 `ww-confirm__end` 裡的分筆勾。等待時顯示動詞與 `aria-busy`，程式也要防止重複確認。執行結果以文字告知，失敗時保留草稿。
-- L0 內文用 `a.ww-reference`，潮藍加實底線。連結文字說明所指資料。若展開出處，保留回到原句的方法。
-- `ww-dispatch` 的封面與聊天範例都沿用 N0 的箭頭。外層按鈕設 `aria-label="Send message"`，空白時停用。操作範圍至少 44 × 44 px。銅橘留給插圖。
-- M2 慢收只控制視覺收尾。先處理操作，下一次動作可以中斷動畫。依裝置的減少動態設定直接定位。
-- [第 10 輪](../../proposals/cis/plates-10/README.md)有完整離線試用頁。下方是舊有頁面仍支援的按鈕層級。
+| 想做的事 | 用法 | 例子 |
+|---|---|---|
+| 前往另一段 | `a.ww-action` 接 `ww-action__lead` 和分筆箭頭 | 看一次櫃台操作 |
+| 在原處進到下一步 | `button.ww-action`，明寫 `type="button"` | 預覽內容 |
+| 確認會改變資料的動作 | `button.ww-confirm` 加 `ww-confirm__end` 和分筆勾 | 確認暫留 |
+| 傳送一句話 | `button.ww-dispatch` 接同一款分筆箭頭，有可讀的 `aria-label` | 送出訊息 |
+| 內文指出出處或聯絡方式 | `a.ww-reference`，文字底線常駐 | 閱讀原始資料 |
+| 篩選、展開、暫停或復原 | `button.ww-press`，依用途標示 `aria-expanded` 或 `aria-pressed` | 篩選、復原暫留 |
 
-## 何時使用
+## 完成一次操作
 
-- `ww-btn--primary`：一個畫面裡最主要的動作，最多一個。Topbar 的按鈕不用 primary
-- `ww-btn--secondary`：次要動作。
-- `ww-btn--ghost`：低強調的動作、工具列與圖示按鈕。
-- `ww-btn--signal`：Biolum 的強調動作，一頁最多一次。
-- `ww-link`：內文中的連結；`ww-link--arrow`：區塊結尾的「閱讀更多」。
+1. 前進或傳送用分筆。只有承諾資料變動的最後一步用落款。同一區只放一個需要明確確認的動作。
+2. 無法操作用原生 `disabled`。需要保留焦點的等待狀態用 `aria-disabled="true"` 與 `aria-busy="true"`，同時顯示「正在核對」。實際提交函式也要檢查等待狀態，涵蓋按鈕、Enter 和程式送出。
+3. 在原動作旁放 `.ww-reply[role=status]`。成功寫清結果及下一步，可逆時附復原。中斷先查原紀錄。明確失敗後才重新開放提交，保留草稿。
+4. 鍵盤焦點要清楚可見。面板收合回到原按鈕，選章後交給目標段落。對話框內的補註在原視窗閱讀，並提供回到原句的方法。
+5. 淺色底用深藍落款。深藍區加 `ww-on-dark`，改用珍珠白落款，停用時只保留外框。圖示按鈕至少 44 × 44 px。U2 圖稿保留原寸與 `currentColor`。文字已說明的圖示用 `aria-hidden="true"`。
 
-## 何時不用
+## 其他控制項
 
-- 導覽到別頁時用 `<a>`，在頁面內執行動作時用 `<button>`，不要互換。
-- 不要用按鈕包住整張卡片，請用 `ww-card__link`。
-
-## Class 與屬性
-
-| Class 或屬性 | 用途 |
-|---|---|
-| `ww-btn` | 基本樣式，最小高度 44px |
-| `ww-btn--primary / --secondary / --ghost / --signal` | 四種強調程度 |
-| `ww-btn--sm / --lg` | 36px／52px 高 |
-| `ww-btn--block` | 滿版寬度 |
-| `ww-btn--icon` | 只有圖示的正方形按鈕，必須加 `aria-label` |
-| `ww-icon` | 舊版 Lucide 圖示，僅供既有頁面相容 |
-| `ww-icon--arrow` | 箭頭，hover 時往右移 2px |
-| `ww-link` | 內文連結 |
-| `ww-link--quiet` | 繼承文字顏色 |
-| `ww-link--arrow` | 帶箭頭的連結 |
-
-## 無障礙
-
-- 停用時用 `disabled`（button）或 `aria-disabled="true"`（a）。
-- 按鈕文字是動作，例如「開始對話」，不寫「點這裡」。
-
-## 規則
-
-- Abyss 底上，primary 自動換成 Pearl 底。
-- 新按鈕使用 [DR-024 的 U2 分筆圖示](../../foundations/graphics.md)。從[圖庫](../../specimens/graphics.html)複製行內 SVG，保留圖稿的寬高、筆畫與 `currentColor`。按鈕旁有動詞時，重複的圖形設 `aria-hidden="true"`。
-- `ww-icon` 會把筆端改成圓頭，並覆寫原寸稿的尺寸和線寬。此 class 只供舊圖示使用。僅有圖示的按鈕應保留 44 × 44 px 操作區與 `aria-label`。
-
-## 最小範例
-
-```html
-<a class="ww-btn ww-btn--primary" href="#contact">開始對話<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></a>
-```
+`ww-btn` 具有 `--primary`、`--secondary`、`--ghost`、`--signal`、`--icon`、`--block` 與大小選項。`ww-link` 可加 `ww-link--quiet` 或 `ww-link--arrow`。範例的展開區列出各形狀。新品牌頁面優先使用上表的控制項。狀態色附上文字，銅橘只點出圖中的重點。

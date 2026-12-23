@@ -4,6 +4,8 @@
 
 **先從工作找入口**　[Codex 組裝指引](SKILL.md) · [導覽、轉介、平台狀態與合作文件](foundations/applications.md) · [元件清單](components/index.json) · [版型清單](patterns/index.json)
 
+[下載網頁元件與操作範例](assets/downloads/Walking-Whale-Web.zip) · [中英文排印](foundations/typography.md) · [動態與暫停](foundations/motion.md)
+
 [下載 Walking Whale 主標誌 v2](assets/downloads/Walking-Whale-Logo-v2.zip) · [離線下載頁](proposals/logo/ww-logo-final-v2.html) · [配色與使用規格](foundations/logo.md)
 
 [下載 B13 × D10 頭像與分頁小圖](assets/downloads/Walking-Whale-Icon-v1.zip) · [正色、反白與原寸](assets/downloads/Walking-Whale-Icon-v1.png) · [離線取用頁](specimens/brand-icon.html) · [使用規範](foundations/logo.md#頭像與分頁小圖)
@@ -16,6 +18,8 @@
 
 <details>
 <summary>設計分支工作區與歷次校樣</summary>
+
+[繁中網頁與共用互動 14](proposals/cis/interactions-14/README.md) · [試字、試按與填答](proposals/cis/ww-cis-review-14.zip) · [完整繁中網頁校樣](proposals/cis/ww-cis-hant-14.zip)
 
 [CIS 結案盤點 13](proposals/cis/close-13/README.md) · [單檔問卷](proposals/cis/ww-cis-review-13.zip) · [英文工作合樣與兩款紙本樣張](proposals/cis/ww-cis-edition-13.zip)
 

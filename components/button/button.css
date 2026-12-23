@@ -114,7 +114,7 @@
 .ww-action:active .ww-action__lead { transform: translateX(1px); transition-duration: .11s; }
 .ww-confirm {
   background: var(--ww-color-abyss); color: var(--ww-color-pearl); padding: .72rem 1.12rem; min-height: 50px;
-  gap: 1.24rem; font-weight: 500; text-align: start; transition: background-color .3s;
+  gap: 1.24rem; font-weight: 500; text-align: start; transition: background-color var(--ww-motion-duration-instant) var(--ww-motion-ease);
 }
 .ww-confirm__end { display: inline-flex; position: relative; align-items: center; flex: none; justify-content: end; }
 .ww-confirm:hover { background: var(--ww-color-tidal); }
@@ -157,20 +157,94 @@ a.ww-reference:hover { color: var(--ww-color-abyss); text-decoration-thickness: 
 /* DR-029. N0, C1, L0, and the same split arrow for the two message inputs.
    .ww-controls opts in. Older comparison pages retain their original ink. */
 .ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead {
-  width: 24px; justify-content: center; transition-duration: .91s;
+  width: 24px; justify-content: center; transition-duration: var(--ww-motion-duration-settle);
 }
 .ww-controls .ww-action__lead::before,
 .ww-controls .ww-action__lead>span,.ww-controls .ww-action__join { display: none; }
 .ww-controls .ww-dispatch .ww-action__lead { transform: none; }
 .ww-controls .ww-dispatch:enabled:where(:hover,:focus-visible) .ww-action__lead { transform: translateX(3px); }
-.ww-controls :is(.ww-action,.ww-dispatch):active .ww-action__lead { transform: translateX(1px); transition-duration: .09s; }
-.ww-controls .ww-confirm .ww-confirm__end { transition: transform .91s cubic-bezier(.2,.7,.24,1); }
-.ww-controls .ww-confirm:active .ww-confirm__end { transition-duration: .09s; }
+.ww-controls :is(.ww-action,.ww-dispatch):active .ww-action__lead { transform: translateX(1px); transition-duration: var(--ww-motion-duration-press); }
+.ww-controls .ww-confirm .ww-confirm__end { transition: transform var(--ww-motion-duration-settle) var(--ww-motion-settling); }
+.ww-controls .ww-confirm:active .ww-confirm__end { transition-duration: var(--ww-motion-duration-press); }
 .ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm)[aria-disabled="true"] { cursor: progress; }
 @media(prefers-reduced-motion: reduce) {
   .ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead,.ww-controls .ww-confirm .ww-confirm__end {
     transition: none; transform: none !important;
   }
 }
+
+/* Forward, commit and dispatch have the same immediate press, with a slower release.
+   These selectors work without the optional page wrapper. */
+:is(.ww-action,.ww-dispatch) .ww-action__lead:not(:has(>span)) {
+  width: 24px;
+  justify-content: center;
+  transition: transform var(--ww-motion-duration-settle) var(--ww-motion-settling);
+}
+:is(.ww-action,.ww-dispatch) .ww-action__lead:not(:has(>span))::before { display: none; }
+:is(.ww-action,.ww-dispatch):active .ww-action__lead:not(:has(>span)) { transition-duration: var(--ww-motion-duration-press); }
 .ww-controls button.ww-confirm { color: var(--ww-color-pearl); }
-.ww-controls :is(.ww-on-dark,.ww-fw__dark) button.ww-confirm { color: var(--ww-color-abyss); }
+:is(.ww-controls .ww-on-dark,.ww-controls .ww-fw__dark,.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark) button.ww-confirm { color: var(--ww-color-abyss); }
+.ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm):is(:disabled,[aria-disabled=true]) {
+  cursor: not-allowed;
+  color: var(--ww-color-slate);
+}
+.ww-controls .ww-confirm:is(:disabled,[aria-disabled=true]):not([aria-busy=true]) {
+  background: var(--ww-color-mist);
+  box-shadow: inset 0 0 0 1px var(--ww-color-border-control);
+}
+.ww-controls button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-pearl);
+  background: var(--ww-color-abyss);
+  cursor: progress;
+}
+:is(.ww-on-dark,.ww-fw__dark) .ww-controls button.ww-confirm[aria-busy=true],
+.ww-controls :is(.ww-on-dark,.ww-fw__dark) button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-abyss);
+  background: var(--ww-color-pearl);
+}
+:is(.ww-on-dark,.ww-fw__dark) :is(.ww-action,.ww-dispatch):is(:disabled,[aria-disabled=true]) {
+  color: var(--ww-color-surface);
+}
+:is(.ww-action,.ww-confirm,.ww-dispatch):is(:disabled,[aria-disabled=true],[aria-busy=true]) :is(.ww-action__lead,.ww-confirm__end) {
+  transform: none !important;
+  transition: none;
+}
+.ww-controls .ww-btn--sm, .ww-controls :is(a,button).ww-chip { min-height: 44px; }
+.ww-controls .ww-btn--sm.ww-btn--icon { width: 44px; }
+.ww-controls button.ww-chip { min-width: 44px; }
+.ww-controls .ww-link:not(.ww-link--quiet) { color: var(--ww-color-tidal); }
+.ww-controls .ww-on-dark .ww-link { color: var(--ww-color-pearl); }
+.ww-controls button.ww-confirm { white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+@media (hover: none) {
+  .ww-controls :is(.ww-action,.ww-dispatch):not(:active,:focus-visible) .ww-action__lead { transform: none; }
+}
+:is(.ww-controls .ww-on-dark,.ww-controls .ww-fw__dark,.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark,.ww-on-dark .ww-controls,.ww-fw__dark .ww-controls)
+button.ww-confirm:is(:disabled,[aria-disabled=true]):not([aria-busy=true]) {
+  color: var(--ww-color-surface);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ww-color-tidal);
+}
+:is(.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark) button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-abyss);
+  background: var(--ww-color-pearl);
+}
+@media (forced-colors: active) {
+  .ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm):is(:disabled,[aria-disabled=true]) {
+    color: GrayText !important;
+    border: 1px solid GrayText;
+  }
+}
+
+/* Local toggles and disclosure controls. */
+.ww-press {
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; padding:.46rem .1rem;
+  gap:.46rem; background:none; color:var(--ww-color-tidal); border:0; min-height:44px; min-width:44px;
+  font:500 .9375rem/1.52 var(--ww-font-family-ui); text-align:start; text-decoration-thickness:1px;
+  text-underline-offset:.36rem; cursor:pointer; transition:color var(--ww-motion-duration-instant);
+}
+.ww-press:is(:hover,[aria-pressed="true"],[aria-expanded="true"]) { color:var(--ww-color-abyss); text-decoration:underline; }
+.ww-press[aria-pressed="true"] { text-decoration-thickness:2px; }
+.ww-press:disabled { color:var(--ww-color-slate); cursor:not-allowed; text-decoration:none; }
+.ww-chapters--dark .ww-press,.ww-on-dark .ww-press { color:var(--ww-color-surface); }
+.ww-press svg { flex:none; }
+.ww-press[aria-pressed=true] svg { color:inherit; }

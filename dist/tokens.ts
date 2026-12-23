@@ -75,8 +75,8 @@ export const tokens = {
   },
   "font": {
     "family": {
-      "display": "\"Cormorant Garamond\", \"Noto Serif TC\", \"Georgia\", \"Times New Roman\", serif",
-      "body": "\"Source Serif 4\", \"Noto Serif TC\", \"Georgia\", serif",
+      "display": "\"Marcellus\", \"Noto Serif TC\", \"Georgia\", serif",
+      "body": "\"Libre Baskerville\", \"Noto Serif TC\", \"Georgia\", serif",
       "ui": "\"Inter\", \"Noto Sans TC\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
       "mono": "\"IBM Plex Mono\", \"Noto Sans TC\", ui-monospace, \"SFMono-Regular\", \"Menlo\", monospace",
       "kicker": "\"IBM Plex Mono\", \"Noto Sans TC\", ui-monospace, \"SFMono-Regular\", \"Menlo\", monospace"
@@ -86,20 +86,20 @@ export const tokens = {
       "medium": 500,
       "semibold": 600,
       "bold": 700,
-      "display": 500,
-      "heading": 600,
-      "emphasis": 500
+      "display": 400,
+      "heading": 400,
+      "emphasis": 400
     },
     "style": {
-      "emphasis": "italic"
+      "emphasis": "normal"
     },
     "size": {
-      "hero": "clamp(2.6rem, 7vw, 4.6rem)",
-      "h1": "clamp(2rem, 5vw, 3rem)",
-      "h2": "clamp(1.6rem, 4vw, 2.2rem)",
-      "h3": "1.5rem",
-      "h4": "1.25rem",
-      "lede": "clamp(1.0625rem, 2vw, 1.25rem)",
+      "hero": "clamp(2.625rem, 7vw, 4rem)",
+      "h1": "clamp(2.125rem, 5vw, 3rem)",
+      "h2": "clamp(1.625rem, 4vw, 2.125rem)",
+      "h3": "clamp(1.3125rem, 3vw, 1.5625rem)",
+      "h4": "1.0625rem",
+      "lede": "1.1875rem",
       "body": "1.0625rem",
       "ui": "0.9375rem",
       "sm": "0.8125rem",
@@ -110,19 +110,48 @@ export const tokens = {
     }
   },
   "line-height": {
-    "display": 1,
-    "heading": 1.15,
-    "lede": 1.35,
+    "display": 1.1,
+    "heading": 1.18,
+    "lede": 1.46,
     "body": 1.62,
     "ui": 1.4
   },
   "letter-spacing": {
-    "display": "-0.03em",
-    "heading": "-0.01em",
+    "display": "-0.01em",
+    "heading": "0em",
     "body": "0em",
     "ui": "0em",
     "kicker": "0.1em",
     "label": "0.08em"
+  },
+  "hant": {
+    "size": {
+      "display": "clamp(2.25rem, 1.65rem + 2.55vw, 3.75rem)",
+      "title": "clamp(1.875rem, 1.47rem + 1.83vw, 2.75rem)",
+      "heading": "clamp(1.5rem, 1.21rem + 1.27vw, 2rem)",
+      "sub": "clamp(1.25rem, 1.08rem + .76vw, 1.5rem)",
+      "lead": "1.1875rem",
+      "body": "1.0625rem",
+      "note": "0.875rem",
+      "index": "0.8125rem"
+    },
+    "line": {
+      "display": 1.28,
+      "title": 1.34,
+      "lead": 1.66,
+      "body": 1.85,
+      "note": 1.62,
+      "label": 1.55,
+      "index": 1.48
+    },
+    "spacing": {
+      "title": "0.035em",
+      "body": "0.02em",
+      "note": "0.015em",
+      "label": "0.09em",
+      "index": "0.06em"
+    },
+    "measure": "34em"
   },
   "reading": {
     "family": {
@@ -164,7 +193,7 @@ export const tokens = {
     }
   },
   "layout": {
-    "measure-body": "68ch",
+    "measure-body": "52ch",
     "container": "1180px",
     "container-narrow": "940px",
     "section-gap": "56px"
@@ -195,7 +224,18 @@ export const tokens = {
   },
   "motion": {
     "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "settling": "cubic-bezier(0.2, 0.7, 0.24, 1)",
+    "sheet": "cubic-bezier(0.21, 0.66, 0.24, 1)",
     "duration": {
+      "press": "90ms",
+      "stagger": "80ms",
+      "sheet-in": "310ms",
+      "sheet-out": "215ms",
+      "sheet-go": "155ms",
+      "story": "580ms",
+      "seam": "790ms",
+      "settle": "910ms",
+      "plate": "1040ms",
       "instant": "150ms",
       "base": "220ms",
       "reveal": "600ms",
@@ -217,6 +257,8 @@ export const tokensZh = {
       "kicker": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif"
     },
     "weight": {
+      "display": 500,
+      "heading": 600,
       "emphasis": 700
     },
     "style": {

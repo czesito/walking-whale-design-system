@@ -16,7 +16,7 @@ const counts = {
   components: json("components/index.json").items.length,
   patterns: json("patterns/index.json").items.length,
   pairs: json("tokens/contrast-pairs.json").pairs.reduce((n, p) => n + p.bg.length, 0),
-  decisions: readdirSync(at("decisions")).filter((f) => /^DR-\d+/.test(f)).length,
+  symbols: json("assets/graphics/manifest.json").entries.length,
 };
 
 rmSync(OUT, { recursive: true, force: true });
@@ -27,6 +27,16 @@ for (const f of readdirSync(at("site")).filter((f) => f.endsWith(".html"))) {
   writeFileSync(join(OUT, f), html);
 }
 for (const dir of ["dist", "assets/icon", "assets/mark", "assets/wordmark", "assets/graphics", "assets/fonts/reading", "css"]) cpSync(at(dir), join(OUT, dir), { recursive: true });
+// Copy only downloads selected for the documentation pages.
+const downloads = new Set();
+for (const name of ["index.html", "en.html"]) {
+  const source = readFileSync(join(OUT, name), "utf8");
+  for (const [, filename] of source.matchAll(/href="(assets\/downloads\/[a-zA-Z0-9-]+\.zip)" download/g)) {
+    downloads.add(filename);
+  }
+}
+mkdirSync(join(OUT, "assets/downloads"), {recursive: true});
+for (const entry of downloads) cpSync(at(entry), join(OUT, entry));
 mkdirSync(join(OUT, "specimens"), { recursive: true });
 for (const f of ["index.html", "components.html", "reading-en.html", "reading-en-reverse.html", "brand-icon.html", "graphics.html"]) cpSync(at(`specimens/${f}`), join(OUT, "specimens", f));
 writeFileSync(join(OUT, ".nojekyll"), "");

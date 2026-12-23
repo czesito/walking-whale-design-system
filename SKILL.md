@@ -25,7 +25,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 | 做英文案例、長文、索引、轉介與清單 | [應用規格](foundations/applications.md)、[清單](components/table/table.prompt.md)和[英文閱讀](components/prose/reading-en.html) |
 | 編排初談、提案、報價與簽署頁 | [合作文件](foundations/applications.md#編排合作文件)和[紙本識別](foundations/logo.md) |
 | 設計服務剖面、工具教學、初談索引和資料輸入 | [DR-030](decisions/DR-030-plates-stories-and-fields.md) 說明 D1、L1、G3，S1 與 S3 的情境和搜尋、選項、數量、回應的分工。首頁初談輪播在第一次操作後停止。 |
-| 製作英文前進、確認、連結、訊息與工具欄位 | 依 [DR-029](decisions/DR-029-controls.md) 在 `ww-controls` 內用[分筆與落款](components/button/button.prompt.md)、[嵌題與就地改正](components/form/form.prompt.md)。線條的慢收可以中斷。 |
+| 製作中英文前進、確認、連結、訊息與工具欄位 | 依 [DR-029](decisions/DR-029-controls.md) 在 `ww-controls` 內用[分筆與落款](components/button/button.prompt.md)、[嵌題與就地改正](components/form/form.prompt.md)。線條的慢收可以中斷。依[任務與節奏](foundations/motion.md)設定停用、等待及減少動態。 |
 | 設計有章節的首頁，或從服務連到案例 | [章節導覽](components/chapter-nav/chapter-nav.prompt.md)、[故事切換](components/story-switch/story-switch.prompt.md)和[案例標籤](components/project-meta/project-meta.prompt.md)。章名排得下的寬桌機用整列，觸控平板和窄欄只在右上角提供素頁入口。用預設值，關閉鍵放在頁首，目前章名加底線 |
 | 放品牌頭像、分頁或主畫面圖示 | [DR-025 小圖規範](foundations/logo.md#頭像與分頁小圖)與[引用範例](tools/icon/USAGE.md)。共用 `assets/icon/` 的 B13 × D10 方形稿。保留全幅和全部骨節，依底色選用深藍或珍珠白。 |
 | 選顏色或字體 | [foundations/color.md](foundations/color.md)、[foundations/typography.md](foundations/typography.md)。只能用 token，不能自己調色 |
@@ -58,7 +58,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 </html>
 ```
 
-英文閱讀區加 `lang="en"` 與 `ww-reading`。控制項用 `ww-controls`，標題、正文與操作字各有用途。繁體中文頁面改用 `lang="zh-Hant"`，載入 `css/fonts.css`。混排時同時載入所需字型，在換語言的區塊標示 `lang`。單用 `lang` 不會啟用英文閱讀排印。
+英文閱讀區加 `lang="en"` 與 `ww-reading`。控制項用 `ww-controls`，標題、正文與操作字各有用途。繁中網頁使用 `lang="zh-Hant"` 和 `ww-hant`，載入 `css/fonts.css`。取用[繁中網頁](foundations/typography.md#繁體中文網頁)的層級與[中英範例](components/type/type.html)。網站主署名使用 Walking Whale，中文品牌名稱只在頁尾輔助署名。混排時同時載入所需字型，在換語言的區塊標示 `lang`。單用 `lang` 不會啟用英文閱讀排印。
 
 ### 英文文章和案例
 
@@ -102,10 +102,10 @@ node scripts/copy-lint.mjs page.html
 - 先用 [版面與圖形規範](foundations/visual-language.md) 決定留白和取景。紙卡保留細線和小圓角，卡片不用陰影。
 - 招牌元素是**耳塞年層**（`ww-layers`），只在承載資訊時出現：讀者正在進行的步驟（最多 7 步）、頁碼、閱讀進度、時間軸。不可以當裝飾，狀態一定同時寫成文字（DR-014）。介紹一個固定流程（例如合作的三個階段）不算進度，用 `steps` 模式。
 - 新文章靠題記與留白分節。已有短線的頁面可沿用 38 × 4 的 Bone 色 `ww-rule`。
-- 英文前進和送出用分筆，確認才用落款，內文連結保留底線。沿用 `ww-btn` 的畫面最多一個 `ww-btn--primary`，`ww-btn--signal` 一頁最多一次。
+- 中英文前進和送出用分筆，確認才用落款，內文連結保留底線。沿用 `ww-btn` 的畫面最多一個 `ww-btn--primary`，`ww-btn--signal` 一頁最多一次。
 - 服務剖面與教學圖版先拆兩版，用短引線和書旁小註。靜態圖解需要把文字帶到圖外時，再採斜線接托線。
 - Logo 不重排、不拉伸、不加效果。淺色底用 `-abyss`，Abyss 底用 `-pearl`，黑白印刷用 `-black`。見 [Logo 規格](foundations/logo.md)。
-- 中文強調用字重加 Tidal 色，絕不用斜體（DR-007）。`<em>` 與 `ww-em` 會自動處理。
+- 中文強調維持正體。標題只換一個詞的顏色，長文用字重與色彩標出語意。
 
 ### 文字
 

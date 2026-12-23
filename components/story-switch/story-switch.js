@@ -19,12 +19,12 @@
     const cycle = root.hasAttribute("data-ww-rotate")&&window.IntersectionObserver?root.querySelector("[data-ww-cycle]"):null;
     const live = root.querySelector("[data-ww-pages]");
     const interval = Math.max(6000,Number(root.dataset.wwRotate)||9000);
-    let entered=false, stopped=false, timer=0;
+    let entered=false, stopped=false, timer=0, reading=false;
     function plan() {
       clearTimeout(timer);
       if (!cycle) return;
       const quiet=reduced.matches||root.closest("[data-paused]");
-      const run=entered&&!stopped&&!quiet&&!document.hidden&&!root.closest("[inert]")&&!document.querySelector("dialog[open]");
+      const run=entered&&!reading&&!stopped&&!quiet&&!document.hidden&&!root.closest("[inert]")&&!document.querySelector("dialog[open]");
       cycle.hidden=!!quiet;
       root.dataset.wwPlayback=stopped?"stopped":run?"playing":"waiting";
       cycle.textContent=stopped?cycle.dataset.wwStart:cycle.dataset.wwPause;
@@ -32,7 +32,7 @@
       if (!run) return;
       timer=setTimeout(()=>{
         if(!document.hidden&&!root.closest("[inert],[data-paused]")&&!document.querySelector("dialog[open]")&&
-           entered&&!stopped&&!reduced.matches) select((index+1)%tabs.length,"0",false,"cycle");
+           entered&&!reading&&!stopped&&!reduced.matches) select((index+1)%tabs.length,"0",false,"cycle");
         plan();
       },interval);
     }
@@ -41,9 +41,24 @@
       stopped=true;
       plan();
     }
+    const activeMotion = new Set();
+    const stopMotion = () => { for (const a of activeMotion) a.cancel(); activeMotion.clear(); };
+    const home = getComputedStyle(root);
+    const length = (key,fallback) => {
+      const s = home.getPropertyValue("--ww-motion-duration-"+key).trim();
+      return s.endsWith("ms")?parseFloat(s):s.endsWith("s")?parseFloat(s)*1000:fallback;
+    };
+    const quietNow=()=>{ if(reduced.matches||document.hidden||root.closest("[data-paused]"))stopMotion(); };
+    reduced.addEventListener?.("change",quietNow);
+    document.addEventListener("visibilitychange",quietNow);
+    new MutationObserver(quietNow).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["data-paused"]});
     const animate = (n,keys,ms,delay=0) => {
       if (!n || reduced.matches || root.closest("[data-paused]")) return;
-      n.animate?.(keys,{duration:ms,delay,fill:"backwards",easing:"cubic-bezier(.2,.65,.25,1)"});
+      const a=n.animate?.(keys,{duration:ms,delay,fill:"backwards",easing:home.getPropertyValue("--ww-motion-settling").trim()||"ease-out"});
+      if (a) {
+        activeMotion.add(a);
+        a.onfinish=a.oncancel=()=>activeMotion.delete(a);
+      }
     };
     function select(i, frame="0", focus=false, source="tab") {
       if (!tabs[i]) return;
@@ -62,11 +77,12 @@
       for (const item of pieces[i]) item.hidden = item.dataset.wwFrame !== frame;
       if (focus) tabs[i].focus({preventScroll:true});
       if (!changed || old === -1) return;
+      stopMotion();
       if (source !== "link") {
         const rise = [{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}];
-        if (old !== i) animate(panels[i],rise,580);
-        else for (const n of pieces[i]) if (!n.hidden) animate(n,rise,580,n.hasAttribute("data-ww-after")?148:0);
-        animate(panels[i].querySelector("[data-ww-seam]"),[{clipPath:"inset(0 46%)",opacity:.35},{clipPath:"inset(0 0)",opacity:1}],790);
+        if (old !== i) animate(panels[i],rise,length("story",580));
+        else for (const n of pieces[i]) if (!n.hidden) animate(n,rise,length("story",580),n.hasAttribute("data-ww-after")?length("instant",150):0);
+        animate(panels[i].querySelector("[data-ww-seam]"),[{clipPath:"inset(0 46%)",opacity:.35},{clipPath:"inset(0 0)",opacity:1}],length("seam",790));
       }
       root.dispatchEvent(new CustomEvent("ww:story",{bubbles:true,detail:{panel:panels[i],tab:tabs[i],frame,source}}));
     }
@@ -110,7 +126,9 @@
       // A service link or even a press on the current story ends the preview.
       // Re-entering the viewport never resets that choice.
       for(const name of ["pointerdown","focusin","keydown","click"])root.addEventListener(name,idle,true);
-      cycle.addEventListener("click",()=>{stopped=!stopped;plan();});
+      root.addEventListener("pointerenter",e=>{ if (e.pointerType==="mouse"){ reading=true;plan(); } });
+      root.addEventListener("pointerleave",()=>{ if (reading) {reading=false;plan();} });
+      cycle.addEventListener("click",()=>{stopped=!stopped;reading=false;plan();});
       reduced.addEventListener?.("change",plan);
       document.addEventListener("visibilitychange",plan);
       new IntersectionObserver(([entry])=>{

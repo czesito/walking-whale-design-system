@@ -10,6 +10,8 @@
     },
     "weight": {
       "$type": "fontWeight",
+      "display": { "$value": 500 },
+      "heading": { "$value": 600 },
       "emphasis": { "$value": 700, "$description": "zh emphasis is weight plus color, never italic (DR-007)." }
     },
     "style": {

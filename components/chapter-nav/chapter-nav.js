@@ -74,16 +74,21 @@
     }
     function track(n, keys, begin=0, end=1) {
       if (!n.animate) return;
-      const animation = n.animate(keys, {duration:1000,easing:"cubic-bezier(.21,.66,.24,1)",fill:"both"});
+      const animation = n.animate(keys, {duration:1000,easing:style.getPropertyValue("--ww-motion-sheet").trim()||"cubic-bezier(.21,.66,.24,1)",fill:"both"});
       animation.pause();
       tracks.push({animation,begin,end});
     }
     // Animate the entire page as a unit. Read the attributes again on
     // each opening so a specimen can switch treatments in place.
     const cut = () => root.dataset.wwCut;
+    const style = getComputedStyle(root);
+    const ms = (name,fallback) => {
+      const value = style.getPropertyValue("--ww-motion-duration-"+name).trim();
+      return value.endsWith("ms") ? parseFloat(value) : value.endsWith("s") ? 1000*parseFloat(value) : fallback;
+    };
     function pace(kind,original) {
       if (!cut()) return original;
-      const times = {t1:[220,165,130], t2:[310,215,155], t3:[130,105,90], t4:[0,0,0]};
+      const times = {t1:[220,165,130], t2:[ms("sheet-in",310),ms("sheet-out",215),ms("sheet-go",155)], t3:[130,105,90], t4:[0,0,0]};
       return (times[root.dataset.wwTempo] || times.t2)[kind];
     }
     function prepare() {
@@ -316,7 +321,7 @@
     const settle = () => {if (still()) finish?.();};
     reduce.addEventListener?.("change",settle);
     document.addEventListener("visibilitychange",settle);
-    new MutationObserver(settle).observe(document.body,{attributes:true,attributeFilter:["data-paused"]});
+    new MutationObserver(settle).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["data-paused"]});
   }
   document.querySelectorAll("[data-ww-chapters]").forEach(chapters);
 })();

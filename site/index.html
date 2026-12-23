@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>走路鯨魚設計系統</title>
-<meta name="description" content="走路鯨魚所有數位輸出的唯一源頭：tokens、元件、頁面模式與中英寫作規範。">
+<title>Walking Whale 設計系統</title>
+<meta name="description" content="Walking Whale 的標誌、圖形、網頁元件與中英文排印。提供下載與可編輯的範例。">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/walking-whale-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/walking-whale-favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icon/walking-whale-icon-abyss.svg">
@@ -13,49 +13,95 @@
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="dist/ww.css">
 </head>
-<body>
+<body class="ww-controls ww-hant">
 <a class="ww-skip-link" href="#main">跳到主要內容</a>
-<header class="ww-topbar">
-  <div class="ww-container ww-topbar__inner">
-    <a class="ww-topbar__brand" href="index.html"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"></a>
-    <nav class="ww-topbar__nav" aria-label="主要導覽">
-      <a class="ww-topbar__link" href="specimens/components.html">元件</a>
-      <a class="ww-topbar__link" href="specimens/index.html">色彩與字體</a>
-      <a class="ww-topbar__link" href="dist/deck-zh.html">簡報</a>
-      <a class="ww-topbar__link" href="https://github.com/czesito/walking-whale-design-system/tree/main/decisions">決策紀錄</a>
-    </nav>
-    <div class="ww-topbar__actions">
-      <div class="ww-lang"><a href="index.html" lang="zh-Hant" aria-label="中文" aria-current="true">中</a><a href="en.html" lang="en" aria-label="English" aria-current="false">EN</a></div>
-      <a class="ww-btn ww-btn--secondary ww-btn--sm ww-topbar__cta" href="https://github.com/czesito/walking-whale-design-system">GitHub</a>
-      <button class="ww-btn ww-btn--ghost ww-btn--icon ww-topbar__menu" type="button" data-ww-open="menu" aria-expanded="false" aria-label="開啟選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<header class="ww-chapters" data-ww-chapters data-ww-track>
+  <div class="ww-chapters__rail">
+    <a class="ww-chapters__brand" href="#main"><img class="ww-chapters__mark" src="assets/mark/walking-whale-navigation-abyss.svg" alt="Walking Whale，回頁首" width="136" height="36"></a>
+    <a class="ww-press" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    <div class="ww-chapters__row">
+      <nav class="ww-chapters__links" aria-label="章節" data-ww-here="目前位置">
+        <a href="#main" data-ww-surface aria-current="location">回頁首</a>
+        <a href="#downloads">下載</a>
+        <a href="#contents">清單</a>
+        <a href="#principles">原則</a>
+        <a href="#layers">年層</a>
+        <a href="#claude">組裝</a>
+      </nav>
     </div>
+    <button class="ww-chapters__trigger" type="button" hidden aria-expanded="false" aria-haspopup="dialog" aria-controls="menu">選單 <svg aria-hidden="true" viewBox="0 0 30 24" width="30" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M2 6H16Q22 6 28 4M2 12H28M2 18H11Q19 18 26 20"/></svg></button>
   </div>
-</header>
-<dialog class="ww-drawer" id="menu" aria-label="選單">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="關閉選單"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-  <nav class="ww-drawer__nav" aria-label="主要導覽"><a href="specimens/components.html">元件</a><a href="specimens/index.html">色彩與字體</a><a href="dist/deck-zh.html">簡報</a><a href="https://github.com/czesito/walking-whale-design-system/tree/main/decisions">決策紀錄</a></nav>
-  <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="https://github.com/czesito/walking-whale-design-system">GitHub</a><div class="ww-lang"><a href="index.html" lang="zh-Hant" aria-current="true">中</a><a href="en.html" lang="en" aria-current="false">EN</a></div></div>
-</dialog>
+  <dialog id="menu" class="ww-chapters__sheet" aria-label="章節">
+    <div class="ww-chapters__drawer">
+      <div class="ww-chapters__head">
+        <button type="button" class="ww-chapters__close">關閉 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.5L19.5 19.5M4.5 19.5L10.25 13.75M13.75 10.25L19.5 4.5"/></svg></button>
+      </div>
+      <div class="ww-chapters__slot"></div>
+      <div class="ww-chapters__end"></div>
+    </div>
+  </dialog></header>
 
 <main id="main">
   <div class="ww-container">
     <section class="ww-masthead ww-masthead--split">
       <div class="ww-masthead__text">
-        <p class="ww-kicker">Walking Whale Design System</p>
-        <h1 class="ww-hero">走路鯨魚的<span class="ww-em">設計系統</span></h1>
-        <hr class="ww-rule">
-        <p class="ww-lede">我們所有數位輸出的唯一源頭：網站、產品、簡報與文件。中文與英文同等重要，每一條規則都能被機器檢查。</p>
-        <div class="ww-masthead__actions"><a class="ww-btn ww-btn--primary ww-btn--lg" href="specimens/components.html">瀏覽元件<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="ww-btn ww-btn--secondary ww-btn--lg" href="https://github.com/czesito/walking-whale-design-system#readme">閱讀規範</a></div>
+        <p class="ww-kicker" lang="en">Walking Whale</p>
+        <h1 class="ww-hant__display">設計系統</h1>
+        <p class="ww-lede">從署名的留白，到按下確認後的那一筆。這裡收錄我們製作網頁時使用的圖稿、文字與操作範例。</p>
+        <div class="ww-masthead__actions ww-cluster ww-cluster--lg"><a class="ww-action" href="specimens/components.html"><span>瀏覽元件</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a><a class="ww-reference" href="#downloads">下載素材</a></div>
       </div>
       <figure class="ww-plate">
-        <img src="assets/mark/walking-whale-mark-abyss.svg" alt="">
-        <figcaption class="ww-plate__caption"><span>Fig. 01</span><span>骨架標誌</span></figcaption>
+        <span class="ww-logo-slot"><img class="ww-logo ww-logo--stacked" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"></span>
+        <figcaption class="ww-plate__caption"><span>圖 01</span><span>英文主標誌</span></figcaption>
       </figure>
     </section>
   </div>
+
+  <section class="ww-section" id="downloads">
+    <div class="ww-container ww-stack ww-stack--lg">
+      <header class="ww-opener">
+        <p class="ww-kicker">素材下載</p>
+        <h2 class="ww-hant__title">依工作取用素材</h2>
+        <p class="ww-lede">每一項都可單獨下載。製作網頁時，先從元件包的 README 開始。</p>
+      </header>
+      <div class="ww-grid ww-grid--3">
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Web.zip" download><span>網頁元件與操作 · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">從 HTML 範例開始，內含 CSS、JavaScript、圖示和設計數值。</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Logo-v2.zip" download><span>英文主標誌 · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">取用完整署名、反白圖稿和黑白印刷檔。</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Icon-v1.zip" download><span>頭像與分頁小圖 · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">用在方形、小尺寸或圓形裁切的位置。</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Graphics-v1.zip" download><span>圖版與分筆圖示 · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">依工作查找圖形，按實際尺寸取用 SVG。</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Illustrations-09.zip" download><span>插圖與配色 · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">以銅橘標示圖中正在查看的位置。</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-English-Reading-source-v1.zip" download><span>英文閱讀排印 · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">對照淺底與反白的文章，保留相同的閱讀節奏。</p>
+        </div>
+      </div>
+      <div class="ww-cluster ww-cluster--lg">
+        <a class="ww-reference" href="specimens/components.html">元件與頁面模式</a>
+        <a class="ww-reference" href="specimens/index.html">色彩與字體</a>
+        <a class="ww-reference" href="specimens/graphics.html">圖庫</a>
+        <a class="ww-reference" href="specimens/reading-en.html">英文長文</a>
+        <a class="ww-reference" href="specimens/brand-icon.html">品牌小圖</a>
+      </div>
+    </div>
+  </section>
 
   <section class="ww-section ww-section--wash" id="contents">
     <div class="ww-container">
@@ -65,7 +111,7 @@
         <hr class="ww-rule">
         <p class="ww-lede">數字在每次發布時從 repo 自動計算。</p>
       </header>
-      <div class="ww-grid ww-grid--4"><div class="ww-stat"><p class="ww-stat__value">{{components}}<span class="ww-stat__unit">個</span></p><p class="ww-stat__label">元件</p><p class="ww-stat__note">來源：components/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{patterns}}<span class="ww-stat__unit">個</span></p><p class="ww-stat__label">頁面模式</p><p class="ww-stat__note">來源：patterns/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{pairs}}<span class="ww-stat__unit">組</span></p><p class="ww-stat__label">色彩組合通過 WCAG 2.2 AA</p><p class="ww-stat__note">來源：tokens/contrast-pairs.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{decisions}}<span class="ww-stat__unit">份</span></p><p class="ww-stat__label">決策紀錄</p><p class="ww-stat__note">來源：decisions/</p></div></div>
+      <div class="ww-grid ww-grid--4"><div class="ww-stat"><p class="ww-stat__value">{{components}}<span class="ww-stat__unit">個</span></p><p class="ww-stat__label">元件</p><p class="ww-stat__note">來源：components/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{patterns}}<span class="ww-stat__unit">個</span></p><p class="ww-stat__label">頁面模式</p><p class="ww-stat__note">來源：patterns/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{pairs}}<span class="ww-stat__unit">組</span></p><p class="ww-stat__label">色彩組合通過 WCAG 2.2 AA</p><p class="ww-stat__note">來源：tokens/contrast-pairs.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{symbols}}</p><p class="ww-stat__label">圖形與操作圖示</p><p class="ww-stat__note">來源：assets/graphics/manifest.json</p></div></div>
     </div>
   </section>
 
@@ -76,7 +122,7 @@
         <h2>三條貫穿整個系統的原則</h2>
         <hr class="ww-rule">
       </header>
-      <ul class="ww-grid ww-grid--3"><li class="ww-card"><p class="ww-card__no">01</p><h3 class="ww-card__title">讓線條帶路</h3><p class="ww-card__body">細線分開條目，引線指出值得觀察的位置。圖版移動時，文字的起線保持穩定。</p><p class="ww-card__meta">DR-013</p></li><li class="ww-card"><p class="ww-card__no">02</p><h3 class="ww-card__title">招牌元素只在有資訊時出現</h3><p class="ww-card__body">耳塞年層用來標示步驟、頁碼、閱讀進度與時間軸，從不當裝飾。</p><p class="ww-card__meta">DR-014</p></li><li class="ww-card"><p class="ww-card__no">03</p><h3 class="ww-card__title">能檢查的規則才會被遵守</h3><p class="ww-card__body">顏色對比、中文排版、文案用字與元件契約，每次推送都由 CI 檢查。</p><p class="ww-card__meta">DR-016 · DR-017</p></li></ul>
+      <ul class="ww-grid ww-grid--3"><li class="ww-card"><p class="ww-card__no">01</p><h3 class="ww-card__title">讓線條帶路</h3><p class="ww-card__body">細線分開條目，引線指出值得觀察的位置。圖版移動時，文字的起線保持穩定。</p></li><li class="ww-card"><p class="ww-card__no">02</p><h3 class="ww-card__title">招牌元素只在有資訊時出現</h3><p class="ww-card__body">耳塞年層用來標示步驟、頁碼、閱讀進度與時間軸，從不當裝飾。</p></li><li class="ww-card"><p class="ww-card__no">03</p><h3 class="ww-card__title">能檢查的規則才會被遵守</h3><p class="ww-card__body">顏色對比、中文排版、文案用字與元件契約，在提交合併前一併檢查。</p></li></ul>
     </div>
   </section>
 
@@ -100,10 +146,9 @@
   <section class="ww-section" id="claude">
     <div class="ww-container ww-split">
       <header class="ww-opener">
-        <p class="ww-kicker"><span class="ww-kicker__no">No. 04</span>給 Claude 使用</p>
-        <h2>讀 SKILL.md，產出，再自我檢查</h2>
-        <hr class="ww-rule">
-        <p class="ww-lede">Claude 是這套系統的第一順位讀者。頁面只能用系統的 class 組成，寫完後由驗證器與文案 lint 檢查。</p>
+        <p class="ww-kicker"><span class="ww-kicker__no">No. 04</span>網頁組裝</p>
+        <h2>從範例開始，交付前檢查</h2>
+        <p class="ww-lede">製作網頁或交給 Codex 組裝時，先讀<a class="ww-reference" href="https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md">SKILL.md</a>，再從元件清單取用 HTML。在設計系統的原始碼目錄執行兩項檢查。</p>
       </header>
       <figure class="ww-code"><figcaption class="ww-code__label">終端機</figcaption><pre><code>node scripts/validate-output.mjs page.html
 node scripts/copy-lint.mjs page.html</code></pre></figure>
@@ -113,11 +158,11 @@ node scripts/copy-lint.mjs page.html</code></pre></figure>
   <section class="ww-section ww-on-dark">
     <div class="ww-container ww-cta">
       <div class="ww-cta__text">
-        <p class="ww-kicker"><span class="ww-kicker__no">No. 05</span>走路鯨魚</p>
+        <p class="ww-kicker"><span class="ww-kicker__no">No. 05</span>Walking Whale</p>
         <h2>先與人同行，再著手系統</h2>
         <p class="ww-lede">這套設計系統，是我們做事方式的縮影。</p>
       </div>
-      <div class="ww-cta__actions"><a class="ww-btn ww-btn--primary ww-btn--lg" href="https://walking-whales.com">認識走路鯨魚<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="ww-cta__actions"><a class="ww-action" href="https://walking-whales.com"><span>認識我們</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
     </div>
   </section>
 </main>
@@ -125,9 +170,9 @@ node scripts/copy-lint.mjs page.html</code></pre></figure>
 <footer class="ww-footer">
   <div class="ww-container">
     <div class="ww-footer__grid">
-      <div class="ww-footer__brand"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="走路鯨魚"><p class="ww-footer__line">理性為骨，人性為聲，生命為動</p></div>
+      <div class="ww-footer__brand"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><p class="ww-footer__line">理性為骨，人性為聲，生命為動</p></div>
       <nav aria-label="系統"><p class="ww-footer__title">系統</p><ul class="ww-footer__links"><li><a href="specimens/components.html">元件與頁面模式</a></li><li><a href="specimens/index.html">色彩與字體</a></li><li><a href="specimens/brand-icon.html">品牌小圖</a></li><li><a href="dist/deck-zh.html">範例簡報</a></li></ul></nav>
-      <nav aria-label="原始碼"><p class="ww-footer__title">原始碼</p><ul class="ww-footer__links"><li><a href="https://github.com/czesito/walking-whale-design-system">GitHub</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/tree/main/decisions">決策紀錄</a></li></ul></nav>
+      <nav aria-label="原始碼"><p class="ww-footer__title">原始碼</p><ul class="ww-footer__links"><li><a href="https://github.com/czesito/walking-whale-design-system">GitHub</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/blob/main/foundations/motion.md">動態規範</a></li></ul></nav>
       <nav aria-label="公司"><p class="ww-footer__title">公司</p><ul class="ww-footer__links"><li><a href="https://walking-whales.com">walking-whales.com</a></li><li><a href="mailto:agiblida@gmail.com">agiblida@gmail.com</a></li></ul></nav>
     </div>
     <div class="ww-footer__legal"><p>© 2026 走路鯨魚數位體驗有限公司</p><p>程式碼 MIT 授權；名稱與標誌保留所有權利</p></div>

@@ -26,9 +26,12 @@
    goal=bound(v);cancelAnimationFrame(frame);
    button.textContent=goal>.17?button.dataset.wwStack:button.dataset.wwSeparate;
    if(!animate||quiet.matches||root.closest("[data-paused]")||Math.abs(goal-at)<.001)return paint(goal);
+   const ms=getComputedStyle(root).getPropertyValue("--ww-motion-duration-plate").trim();
+   const duration=ms.endsWith("ms")?parseFloat(ms):ms.endsWith("s")?parseFloat(ms)*1000:1040;
+   if(!(duration>0))return paint(goal);
    const start=performance.now(),from=at;
    function settle(now){
-    const t=bound((now-start)/1040);
+    const t=bound((now-start)/duration);
     if(t===1||quiet.matches||document.hidden||root.closest("[data-paused]"))return paint(goal);
     paint(from+(goal-from)*t*t*t*(10+t*(6*t-15)));
     frame=requestAnimationFrame(settle);
@@ -46,6 +49,14 @@
    new MutationObserver(()=>{if(pin.getAttribute("aria-pressed")==="true"&&root.dataset.wwActive!==String(i))choose(i);})
     .observe(pin,{attributes:true,attributeFilter:["aria-pressed"]});
   }
+  const finish=()=>{
+   if(!quiet.matches&&!document.hidden&&!root.closest("[data-paused]"))return;
+   cancelAnimationFrame(frame);
+   paint(goal);
+  };
+  quiet.addEventListener?.("change",finish);
+  document.addEventListener("visibilitychange",finish);
+  new MutationObserver(finish).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["data-paused"]});
   button.addEventListener("click",()=>open(goal>.17?0:1));
   slider.addEventListener("input",()=>open(Number(slider.value)/100,false));
   stage.addEventListener("pointerdown",e=>{

@@ -87,13 +87,13 @@ Some of the best work we know happens out of sight. We want to take that step wi
 |---|---|
 | 走路鯨魚數位體驗有限公司 | 合約、發票、報價單、法律文件 |
 | Walking Whale Co., Ltd. | 英文合約、英文發票 |
-| 走路鯨魚 | 所有中文對外內容 |
-| Walking Whale | 所有英文對外內容 |
+| 走路鯨魚 | 中文官網頁尾的輔助署名、中文敘事中談到名字的由來 |
+| Walking Whale | 官網各語言的主署名、英文對外內容 |
 | WW | 只用於內部：檔名、程式碼、內部文件，不出現在對外內容 |
 
 規則：
 
-1. 中文內容的標題或頁首第一次出現時，可以寫「走路鯨魚 Walking Whale」；內文只寫「走路鯨魚」。
+1. 繁中官網的標誌、導覽與主要署名沿用 Walking Whale。正文以「我們」稱呼自己，頁尾用較小的字標示「走路鯨魚」。正式文件按用途使用公司全稱。
 2. 英文一律寫 Walking Whale。不寫 the Walking Whale、WalkingWhale、Walking Whales，內文也不寫成全大寫。全大寫只出現在 logo 與區塊標籤。
 3. 不另外翻譯或改寫名字，例如不寫「行走的鯨魚」。
 4. 官方網域是 walking-whales.com（DR-012）。網域是複數並加了連字號，但品牌名是單數的 Walking Whale，不要依網域改寫品牌名。

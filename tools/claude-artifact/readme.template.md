@@ -39,7 +39,7 @@
 ### 字體
 
 - 英文文章與案例使用 `ww-reading`，標題選 Marcellus 400，內文選 Libre Baskerville。標題以潮藍正體強調，正文用原生斜體。
-- `ww-reading` 以外的基礎樣式使用 Cormorant Garamond 500 與 Source Serif 4。中文語境用思源宋體。
+- 英文網頁採 Marcellus 400 與 Libre Baskerville。繁中網頁須指定 `lang="zh-Hant"`，操作字以思源黑體為主。
 - 介面用 Inter 與思源黑體，編號和日期用 IBM Plex Mono。
 - 中文強調用字重加 `ww-color-text-emphasis`，絕不用斜體（DR-007）。中文字級不小於 13px。
 - 英文 kicker 是等寬大寫加字距；中文 kicker 改用介面字體、不轉大小寫。

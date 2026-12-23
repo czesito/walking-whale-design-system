@@ -276,3 +276,10 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
  .ww-lab12__bar>.ww-switch12 .ww-experiment12 { flex-direction: column; gap: .1rem; padding: .3rem .2rem; }
  .ww-lab12__tuning .ww-experiment12 { flex-direction: column; }
 }
+
+/* Leave space for a language link while keeping a clear margin around the bone. */
+@container ww-navigation (max-width: 480px) {
+  .ww-chapters .ww-chapters__brand .ww-chapters__mark { width:106px; }
+  .ww-chapters .ww-chapters__rail { padding-inline:16px; }
+  .ww-chapters .ww-chapters__trigger { gap:.35rem; }
+}

@@ -68,8 +68,8 @@
   --ww-color-chart-other: #8A8578;
   --ww-color-chart-grid: rgba(200, 185, 154, 0.349);
   --ww-color-chart-label: var(--ww-color-slate);
-  --ww-font-family-display: "Cormorant Garamond", "Noto Serif TC", "Georgia", "Times New Roman", serif;
-  --ww-font-family-body: "Source Serif 4", "Noto Serif TC", "Georgia", serif;
+  --ww-font-family-display: "Marcellus", "Noto Serif TC", "Georgia", serif;
+  --ww-font-family-body: "Libre Baskerville", "Noto Serif TC", "Georgia", serif;
   --ww-font-family-ui: "Inter", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ww-font-family-mono: "IBM Plex Mono", "Noto Sans TC", ui-monospace, "SFMono-Regular", "Menlo", monospace;
   --ww-font-family-kicker: var(--ww-font-family-mono);
@@ -77,32 +77,53 @@
   --ww-font-weight-medium: 500;
   --ww-font-weight-semibold: 600;
   --ww-font-weight-bold: 700;
-  --ww-font-weight-display: 500;
-  --ww-font-weight-heading: 600;
-  --ww-font-weight-emphasis: 500;
-  --ww-font-style-emphasis: italic;
-  --ww-font-size-hero: clamp(2.6rem, 7vw, 4.6rem);
-  --ww-font-size-h1: clamp(2rem, 5vw, 3rem);
-  --ww-font-size-h2: clamp(1.6rem, 4vw, 2.2rem);
-  --ww-font-size-h3: 1.5rem;
-  --ww-font-size-h4: 1.25rem;
-  --ww-font-size-lede: clamp(1.0625rem, 2vw, 1.25rem);
+  --ww-font-weight-display: 400;
+  --ww-font-weight-heading: 400;
+  --ww-font-weight-emphasis: 400;
+  --ww-font-style-emphasis: normal;
+  --ww-font-size-hero: clamp(2.625rem, 7vw, 4rem);
+  --ww-font-size-h1: clamp(2.125rem, 5vw, 3rem);
+  --ww-font-size-h2: clamp(1.625rem, 4vw, 2.125rem);
+  --ww-font-size-h3: clamp(1.3125rem, 3vw, 1.5625rem);
+  --ww-font-size-h4: 1.0625rem;
+  --ww-font-size-lede: 1.1875rem;
   --ww-font-size-body: 1.0625rem;
   --ww-font-size-ui: 0.9375rem;
   --ww-font-size-sm: 0.8125rem;
   --ww-font-size-kicker: 0.75rem;
   --ww-font-transform-kicker: uppercase;
-  --ww-line-height-display: 1;
-  --ww-line-height-heading: 1.15;
-  --ww-line-height-lede: 1.35;
+  --ww-line-height-display: 1.1;
+  --ww-line-height-heading: 1.18;
+  --ww-line-height-lede: 1.46;
   --ww-line-height-body: 1.62;
   --ww-line-height-ui: 1.4;
-  --ww-letter-spacing-display: -0.03em;
-  --ww-letter-spacing-heading: -0.01em;
+  --ww-letter-spacing-display: -0.01em;
+  --ww-letter-spacing-heading: 0em;
   --ww-letter-spacing-body: 0em;
   --ww-letter-spacing-ui: 0em;
   --ww-letter-spacing-kicker: 0.1em;
   --ww-letter-spacing-label: 0.08em;
+  --ww-hant-size-display: clamp(2.25rem, 1.65rem + 2.55vw, 3.75rem);
+  --ww-hant-size-title: clamp(1.875rem, 1.47rem + 1.83vw, 2.75rem);
+  --ww-hant-size-heading: clamp(1.5rem, 1.21rem + 1.27vw, 2rem);
+  --ww-hant-size-sub: clamp(1.25rem, 1.08rem + .76vw, 1.5rem);
+  --ww-hant-size-lead: var(--ww-font-size-lede);
+  --ww-hant-size-body: var(--ww-font-size-body);
+  --ww-hant-size-note: 0.875rem;
+  --ww-hant-size-index: var(--ww-font-size-sm);
+  --ww-hant-line-display: 1.28;
+  --ww-hant-line-title: 1.34;
+  --ww-hant-line-lead: 1.66;
+  --ww-hant-line-body: 1.85;
+  --ww-hant-line-note: 1.62;
+  --ww-hant-line-label: 1.55;
+  --ww-hant-line-index: 1.48;
+  --ww-hant-spacing-title: 0.035em;
+  --ww-hant-spacing-body: 0.02em;
+  --ww-hant-spacing-note: 0.015em;
+  --ww-hant-spacing-label: 0.09em;
+  --ww-hant-spacing-index: 0.06em;
+  --ww-hant-measure: 34em;
   --ww-reading-family-display: "Marcellus", "Georgia", serif;
   --ww-reading-family-body: "Libre Baskerville", "Georgia", serif;
   --ww-reading-size-hero: clamp(2.625rem, 2.625rem + (100cqi - 28rem) * 22 / 448, 4rem);
@@ -130,7 +151,7 @@
   --ww-reading-gap-after: var(--ww-space-3);
   --ww-reading-gap-paragraph: 1em;
   --ww-reading-gap-caption: 0.3125rem;
-  --ww-layout-measure-body: 68ch;
+  --ww-layout-measure-body: 52ch;
   --ww-layout-container: 1180px;
   --ww-layout-container-narrow: 940px;
   --ww-layout-section-gap: 56px;
@@ -153,6 +174,17 @@
   --ww-shadow-md: 0px 12px 40px 0px rgba(13, 31, 60, 0.071);
   --ww-shadow-lg: 0px 16px 45px 0px rgba(13, 31, 60, 0.09);
   --ww-motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ww-motion-settling: cubic-bezier(0.2, 0.7, 0.24, 1);
+  --ww-motion-sheet: cubic-bezier(0.21, 0.66, 0.24, 1);
+  --ww-motion-duration-press: 90ms;
+  --ww-motion-duration-stagger: 80ms;
+  --ww-motion-duration-sheet-in: 310ms;
+  --ww-motion-duration-sheet-out: 215ms;
+  --ww-motion-duration-sheet-go: 155ms;
+  --ww-motion-duration-story: 580ms;
+  --ww-motion-duration-seam: 790ms;
+  --ww-motion-duration-settle: 910ms;
+  --ww-motion-duration-plate: 1040ms;
   --ww-motion-duration-instant: 150ms;
   --ww-motion-duration-base: 220ms;
   --ww-motion-duration-reveal: 600ms;
@@ -166,6 +198,8 @@
   --ww-font-family-body: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --ww-font-family-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --ww-font-family-kicker: var(--ww-font-family-ui);
+  --ww-font-weight-display: 500;
+  --ww-font-weight-heading: 600;
   --ww-font-weight-emphasis: 700;
   --ww-font-style-emphasis: normal;
   --ww-font-size-kicker: 0.8125rem;
@@ -186,26 +220,28 @@
 
 /* English inside Chinese content gets the base values back */
 :lang(en) {
-  --ww-font-family-display: "Cormorant Garamond", "Noto Serif TC", "Georgia", "Times New Roman", serif;
-  --ww-font-family-body: "Source Serif 4", "Noto Serif TC", "Georgia", serif;
+  --ww-font-family-display: "Marcellus", "Noto Serif TC", "Georgia", serif;
+  --ww-font-family-body: "Libre Baskerville", "Noto Serif TC", "Georgia", serif;
   --ww-font-family-ui: "Inter", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ww-font-family-kicker: var(--ww-font-family-mono);
-  --ww-font-weight-emphasis: 500;
-  --ww-font-style-emphasis: italic;
+  --ww-font-weight-display: 400;
+  --ww-font-weight-heading: 400;
+  --ww-font-weight-emphasis: 400;
+  --ww-font-style-emphasis: normal;
   --ww-font-size-kicker: 0.75rem;
   --ww-font-transform-kicker: uppercase;
-  --ww-line-height-display: 1;
-  --ww-line-height-heading: 1.15;
-  --ww-line-height-lede: 1.35;
+  --ww-line-height-display: 1.1;
+  --ww-line-height-heading: 1.18;
+  --ww-line-height-lede: 1.46;
   --ww-line-height-body: 1.62;
   --ww-line-height-ui: 1.4;
-  --ww-letter-spacing-display: -0.03em;
-  --ww-letter-spacing-heading: -0.01em;
+  --ww-letter-spacing-display: -0.01em;
+  --ww-letter-spacing-heading: 0em;
   --ww-letter-spacing-body: 0em;
   --ww-letter-spacing-ui: 0em;
   --ww-letter-spacing-kicker: 0.1em;
   --ww-letter-spacing-label: 0.08em;
-  --ww-layout-measure-body: 68ch;
+  --ww-layout-measure-body: 52ch;
 }
 
 /* ============================================================
@@ -292,11 +328,20 @@ code, kbd, samp, pre {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
+/* Local pause has the same precedence as the system preference. */
+[data-paused], [data-paused] *, [data-paused] *::before, [data-paused] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* ============================================================
    Walking Whale — text styles
@@ -549,6 +594,71 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
   margin: 0;
 }
 
+/* ---- components/type ---- */
+/* Chinese reading and bilingual typesetting. Use lang=zh-Hant on the actual
+   content boundary. A page may supply a local, licensed display family. */
+.ww-hant {
+  --hant-title: var(--ww-font-family-display);
+  --hant-body: var(--ww-font-family-body);
+  --hant-ui: var(--ww-font-family-ui);
+  --hant-index: var(--ww-font-family-mono);
+  font: 400 var(--ww-hant-size-body)/var(--ww-hant-line-body) var(--hant-body);
+  letter-spacing: var(--ww-hant-spacing-body);
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  font-synthesis: none;
+}
+.ww-hant :where(p,li,dd,blockquote):lang(zh) { text-wrap: pretty; }
+.ww-hant :is(.ww-hant__display,.ww-hant__title,.ww-hant__heading,.ww-hant__sub):lang(zh) {
+  font-family: var(--hant-title);
+  line-height: var(--ww-hant-line-title);
+  letter-spacing: var(--ww-hant-spacing-title);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ww-hant .ww-hant__display:lang(zh) { font-size: var(--ww-hant-size-display); line-height: var(--ww-hant-line-display); }
+.ww-hant .ww-hant__title:lang(zh) { font-size: var(--ww-hant-size-title); }
+.ww-hant .ww-hant__heading:lang(zh) { font-size: var(--ww-hant-size-heading); }
+.ww-hant .ww-hant__sub:lang(zh) { font-size: var(--ww-hant-size-sub); }
+.ww-hant .ww-hant__lead:lang(zh) { font: 400 var(--ww-hant-size-lead)/var(--ww-hant-line-lead) var(--hant-body); letter-spacing: var(--ww-hant-spacing-note); }
+.ww-hant .ww-hant__prose:lang(zh) { font:400 var(--ww-hant-size-body)/var(--ww-hant-line-body) var(--hant-body); max-inline-size:var(--ww-hant-measure); letter-spacing:var(--ww-hant-spacing-body); }
+.ww-hant .ww-hant__prose > :is(p,ul,ol,blockquote) { margin:0; }
+.ww-hant .ww-hant__prose > * + :is(p,ul,ol) { margin-block-start: 1em; }
+.ww-hant .ww-hant__prose > :is(h2,h3) { margin-block: 2.25rem .75rem; }
+.ww-hant .ww-hant__prose > :is(h2,h3)+p { margin-block-start:0; }
+.ww-hant .ww-hant__note:lang(zh) { font: 400 var(--ww-hant-size-note)/var(--ww-hant-line-note) var(--hant-ui); letter-spacing: var(--ww-hant-spacing-note); }
+.ww-hant .ww-hant__label:lang(zh) { font: 500 var(--ww-hant-size-note)/var(--ww-hant-line-label) var(--hant-ui); letter-spacing: var(--ww-hant-spacing-label); }
+.ww-hant .ww-hant__no { font:400 var(--ww-hant-size-index)/var(--ww-hant-line-index) var(--hant-index); letter-spacing: var(--ww-hant-spacing-index); font-variant-numeric:tabular-nums; }
+.ww-hant .ww-hant__prose :is(em,strong):lang(zh) { font-style: normal; font-weight: 600; }
+.ww-hant :is(.ww-hant__title,.ww-hant__display,.ww-hant__heading,.ww-hant__sub) em { color:var(--ww-color-tidal); font:inherit; }
+.ww-hant .ww-on-dark :is(.ww-hant__title,.ww-hant__display,.ww-hant__heading,.ww-hant__sub,.ww-hant__prose) em { color:var(--ww-color-surface); }
+.ww-hant :is(.ww-hant__prose,.ww-hant__lead) :lang(en) {
+  font: 400 .94em/1.35 var(--ww-reading-family-body);
+  letter-spacing: normal;
+}
+.ww-hant :is(.ww-hant__display,.ww-hant__title,.ww-hant__heading,.ww-hant__sub) :lang(en) {
+  font: 400 1.04em/1.15 var(--ww-reading-family-display);
+  letter-spacing: normal;
+}
+.ww-hant :is(button,input,select,textarea,.ww-action,.ww-confirm,.ww-dispatch,.ww-entry>label,.ww-chapters__trigger,.ww-chapters__close):lang(zh) {
+  font-family:var(--hant-ui);
+  letter-spacing:var(--ww-hant-spacing-note);
+}
+.ww-hant :is(input,select,textarea) { font-size:max(1rem,16px); }
+.ww-hant .ww-chapters__slot .ww-chapters__label:lang(zh),
+.ww-hant .ww-stories__tabs .ww-stories__tab:lang(zh) { font-family:var(--hant-title); font-weight:500; }
+.ww-hant .ww-chapters__row .ww-chapters__links:lang(zh) a { font-family:var(--hant-ui); font-size:.9375rem; letter-spacing:.045em; }
+.ww-hant .ww-hant__phrase { display:inline-block; max-inline-size:100%; }
+.ww-hant :where(time,code,.ww-mono) { font-variant-numeric: tabular-nums; }
+.ww-hant :where(p,li,h1,h2,h3,h4,label,button,summary,legend) { text-spacing-trim: trim-start; }
+:lang(en):is(h1,h2,h3,.ww-hero) { font-synthesis:none; }
+:lang(en):is(h1,h2,h3,.ww-hero) em { font:inherit; color:var(--ww-color-tidal); }
+.ww-on-dark :lang(en):is(h1,h2,h3,.ww-hero) em { color:var(--ww-color-surface); }
+h4:lang(en) { font-family:var(--ww-font-family-body); font-size:var(--ww-font-size-h4); line-height:var(--ww-line-height-body); letter-spacing:var(--ww-letter-spacing-body); font-weight:600; }
+
 /* ---- components/logo ---- */
 /* DR-020: size the primary English lockup by width. Keep height utilities for older files. */
 .ww-logo { display: block; height: var(--_h, 32px); width: auto; max-width: 100%; flex: none; }
@@ -573,6 +683,9 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 }
 .ww-logo-slot--sm { width: 160px; padding: 18px; }
 .ww-logo-slot > .ww-logo--stacked { width: 100%; height: auto; }
+.ww-plate > .ww-logo-slot:not(.ww-logo-slot--sm) {
+  width:clamp(160px,100% - 48px,220px);
+}
 
 /* ---- components/kicker ---- */
 /* .ww-kicker itself lives in css/type.css. This adds the B1 number (DR-013). */
@@ -610,18 +723,18 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 
    Hidden states use opacity, never a zero-size clip, so the IntersectionObserver can see them. */
 
-.ww-js .ww-rise:not(.is-revealed),
-.ww-js .ww-reveal:not(.is-revealed),
-.ww-js .ww-stagger:not(.is-revealed) > * { opacity: 0; }
+.ww-js .ww-rise.is-awaiting,
+.ww-js .ww-reveal.is-awaiting,
+.ww-js .ww-stagger.is-awaiting > * { opacity: 0; }
 
-.ww-js .ww-rise.is-revealed { animation: ww-rise var(--ww-motion-duration-rise) var(--ww-motion-ease) both; }
-.ww-js .ww-reveal.is-revealed { animation: ww-reveal var(--ww-motion-duration-reveal) var(--ww-motion-ease) both; }
-.ww-js .ww-stagger.is-revealed > * { animation: ww-rise var(--ww-motion-duration-rise) var(--ww-motion-ease) both; }
-.ww-js .ww-stagger.is-revealed > :nth-child(2) { animation-delay: 80ms; }
-.ww-js .ww-stagger.is-revealed > :nth-child(3) { animation-delay: 160ms; }
-.ww-js .ww-stagger.is-revealed > :nth-child(4) { animation-delay: 240ms; }
-.ww-js .ww-stagger.is-revealed > :nth-child(5) { animation-delay: 320ms; }
-.ww-js .ww-stagger.is-revealed > :nth-child(n + 6) { animation-delay: 400ms; }
+.ww-js .ww-rise.is-revealed,
+.ww-js .ww-stagger.is-revealed > * { animation: ww-rise var(--ww-motion-duration-rise) var(--ww-motion-ease) backwards; }
+.ww-js .ww-reveal.is-revealed { animation: ww-reveal var(--ww-motion-duration-reveal) var(--ww-motion-ease) backwards; }
+.ww-js .ww-stagger.is-revealed > :nth-child(2) { animation-delay: var(--ww-motion-duration-stagger); }
+.ww-js .ww-stagger.is-revealed > :nth-child(3) { animation-delay: calc(2 * var(--ww-motion-duration-stagger)); }
+.ww-js .ww-stagger.is-revealed > :nth-child(4) { animation-delay: calc(3 * var(--ww-motion-duration-stagger)); }
+.ww-js .ww-stagger.is-revealed > :nth-child(5) { animation-delay: calc(4 * var(--ww-motion-duration-stagger)); }
+.ww-js .ww-stagger.is-revealed > :nth-child(n + 6) { animation-delay: calc(5 * var(--ww-motion-duration-stagger)); }
 
 @keyframes ww-rise {
   from { opacity: 0; transform: translateY(var(--ww-motion-distance-rise)); }
@@ -633,11 +746,31 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 }
 
 /* Press: a 1px nudge on buttons and chips. */
-.ww-btn:active:not(:disabled), button.ww-chip:active { transform: translateY(1px); }
+.ww-btn:active:not(:disabled,[aria-disabled="true"]), button.ww-chip:active:not(:disabled,[aria-disabled="true"]) { transform: translateY(1px); }
 
 /* Printing and full-page captures show everything, whether or not it has scrolled into view. */
 @media print {
   .ww-js .ww-rise, .ww-js .ww-reveal, .ww-js .ww-stagger > * { opacity: 1 !important; animation: none !important; }
+}
+
+/* Immediate states take precedence over reveal effects and stagger delays. */
+.ww-js :is(.ww-rise,.ww-reveal,.ww-stagger):focus-within,
+.ww-js .ww-stagger:focus-within > *,
+.ww-js [data-paused] :is(.ww-rise,.ww-reveal,.ww-stagger > *) {
+  opacity: 1 !important;
+  animation: none !important;
+}
+[data-paused] :is(.ww-btn,.ww-chip,.ww-icon--arrow,.ww-action__lead,.ww-confirm__end,.ww-stories__drawing) {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ww-js :is(.ww-rise,.ww-reveal,.ww-stagger > *), .ww-spinner, .ww-skeleton {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  :is(.ww-btn,.ww-chip,.ww-icon--arrow,.ww-action__lead,.ww-confirm__end,.ww-stories__drawing) {
+    transform: none !important;
+  }
 }
 
 /* ---- components/layers ---- */
@@ -829,7 +962,7 @@ ol.ww-list li::marker { font-family: var(--ww-font-family-mono); font-size: var(
 .ww-action:active .ww-action__lead { transform: translateX(1px); transition-duration: .11s; }
 .ww-confirm {
   background: var(--ww-color-abyss); color: var(--ww-color-pearl); padding: .72rem 1.12rem; min-height: 50px;
-  gap: 1.24rem; font-weight: 500; text-align: start; transition: background-color .3s;
+  gap: 1.24rem; font-weight: 500; text-align: start; transition: background-color var(--ww-motion-duration-instant) var(--ww-motion-ease);
 }
 .ww-confirm__end { display: inline-flex; position: relative; align-items: center; flex: none; justify-content: end; }
 .ww-confirm:hover { background: var(--ww-color-tidal); }
@@ -872,23 +1005,97 @@ a.ww-reference:hover { color: var(--ww-color-abyss); text-decoration-thickness: 
 /* DR-029. N0, C1, L0, and the same split arrow for the two message inputs.
    .ww-controls opts in. Older comparison pages retain their original ink. */
 .ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead {
-  width: 24px; justify-content: center; transition-duration: .91s;
+  width: 24px; justify-content: center; transition-duration: var(--ww-motion-duration-settle);
 }
 .ww-controls .ww-action__lead::before,
 .ww-controls .ww-action__lead>span,.ww-controls .ww-action__join { display: none; }
 .ww-controls .ww-dispatch .ww-action__lead { transform: none; }
 .ww-controls .ww-dispatch:enabled:where(:hover,:focus-visible) .ww-action__lead { transform: translateX(3px); }
-.ww-controls :is(.ww-action,.ww-dispatch):active .ww-action__lead { transform: translateX(1px); transition-duration: .09s; }
-.ww-controls .ww-confirm .ww-confirm__end { transition: transform .91s cubic-bezier(.2,.7,.24,1); }
-.ww-controls .ww-confirm:active .ww-confirm__end { transition-duration: .09s; }
+.ww-controls :is(.ww-action,.ww-dispatch):active .ww-action__lead { transform: translateX(1px); transition-duration: var(--ww-motion-duration-press); }
+.ww-controls .ww-confirm .ww-confirm__end { transition: transform var(--ww-motion-duration-settle) var(--ww-motion-settling); }
+.ww-controls .ww-confirm:active .ww-confirm__end { transition-duration: var(--ww-motion-duration-press); }
 .ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm)[aria-disabled="true"] { cursor: progress; }
 @media(prefers-reduced-motion: reduce) {
   .ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead,.ww-controls .ww-confirm .ww-confirm__end {
     transition: none; transform: none !important;
   }
 }
+
+/* Forward, commit and dispatch have the same immediate press, with a slower release.
+   These selectors work without the optional page wrapper. */
+:is(.ww-action,.ww-dispatch) .ww-action__lead:not(:has(>span)) {
+  width: 24px;
+  justify-content: center;
+  transition: transform var(--ww-motion-duration-settle) var(--ww-motion-settling);
+}
+:is(.ww-action,.ww-dispatch) .ww-action__lead:not(:has(>span))::before { display: none; }
+:is(.ww-action,.ww-dispatch):active .ww-action__lead:not(:has(>span)) { transition-duration: var(--ww-motion-duration-press); }
 .ww-controls button.ww-confirm { color: var(--ww-color-pearl); }
-.ww-controls :is(.ww-on-dark,.ww-fw__dark) button.ww-confirm { color: var(--ww-color-abyss); }
+:is(.ww-controls .ww-on-dark,.ww-controls .ww-fw__dark,.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark) button.ww-confirm { color: var(--ww-color-abyss); }
+.ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm):is(:disabled,[aria-disabled=true]) {
+  cursor: not-allowed;
+  color: var(--ww-color-slate);
+}
+.ww-controls .ww-confirm:is(:disabled,[aria-disabled=true]):not([aria-busy=true]) {
+  background: var(--ww-color-mist);
+  box-shadow: inset 0 0 0 1px var(--ww-color-border-control);
+}
+.ww-controls button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-pearl);
+  background: var(--ww-color-abyss);
+  cursor: progress;
+}
+:is(.ww-on-dark,.ww-fw__dark) .ww-controls button.ww-confirm[aria-busy=true],
+.ww-controls :is(.ww-on-dark,.ww-fw__dark) button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-abyss);
+  background: var(--ww-color-pearl);
+}
+:is(.ww-on-dark,.ww-fw__dark) :is(.ww-action,.ww-dispatch):is(:disabled,[aria-disabled=true]) {
+  color: var(--ww-color-surface);
+}
+:is(.ww-action,.ww-confirm,.ww-dispatch):is(:disabled,[aria-disabled=true],[aria-busy=true]) :is(.ww-action__lead,.ww-confirm__end) {
+  transform: none !important;
+  transition: none;
+}
+.ww-controls .ww-btn--sm, .ww-controls :is(a,button).ww-chip { min-height: 44px; }
+.ww-controls .ww-btn--sm.ww-btn--icon { width: 44px; }
+.ww-controls button.ww-chip { min-width: 44px; }
+.ww-controls .ww-link:not(.ww-link--quiet) { color: var(--ww-color-tidal); }
+.ww-controls .ww-on-dark .ww-link { color: var(--ww-color-pearl); }
+.ww-controls button.ww-confirm { white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+@media (hover: none) {
+  .ww-controls :is(.ww-action,.ww-dispatch):not(:active,:focus-visible) .ww-action__lead { transform: none; }
+}
+:is(.ww-controls .ww-on-dark,.ww-controls .ww-fw__dark,.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark,.ww-on-dark .ww-controls,.ww-fw__dark .ww-controls)
+button.ww-confirm:is(:disabled,[aria-disabled=true]):not([aria-busy=true]) {
+  color: var(--ww-color-surface);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ww-color-tidal);
+}
+:is(.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark) button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-abyss);
+  background: var(--ww-color-pearl);
+}
+@media (forced-colors: active) {
+  .ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm):is(:disabled,[aria-disabled=true]) {
+    color: GrayText !important;
+    border: 1px solid GrayText;
+  }
+}
+
+/* Local toggles and disclosure controls. */
+.ww-press {
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; padding:.46rem .1rem;
+  gap:.46rem; background:none; color:var(--ww-color-tidal); border:0; min-height:44px; min-width:44px;
+  font:500 .9375rem/1.52 var(--ww-font-family-ui); text-align:start; text-decoration-thickness:1px;
+  text-underline-offset:.36rem; cursor:pointer; transition:color var(--ww-motion-duration-instant);
+}
+.ww-press:is(:hover,[aria-pressed="true"],[aria-expanded="true"]) { color:var(--ww-color-abyss); text-decoration:underline; }
+.ww-press[aria-pressed="true"] { text-decoration-thickness:2px; }
+.ww-press:disabled { color:var(--ww-color-slate); cursor:not-allowed; text-decoration:none; }
+.ww-chapters--dark .ww-press,.ww-on-dark .ww-press { color:var(--ww-color-surface); }
+.ww-press svg { flex:none; }
+.ww-press[aria-pressed=true] svg { color:inherit; }
 
 /* ---- components/card ---- */
 /* B1 specimen card (DR-013): hairline, 2px corners, 2px Abyss top edge, mono metadata. */
@@ -3237,6 +3444,13 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
  .ww-lab12__tuning .ww-experiment12 { flex-direction: column; }
 }
 
+/* Leave space for a language link while keeping a clear margin around the bone. */
+@container ww-navigation (max-width: 480px) {
+  .ww-chapters .ww-chapters__brand .ww-chapters__mark { width:106px; }
+  .ww-chapters .ww-chapters__rail { padding-inline:16px; }
+  .ww-chapters .ww-chapters__trigger { gap:.35rem; }
+}
+
 /* ---- components/footer ---- */
 /* Footer on Sediment: brand line, link columns, legal line in mono. */
 .ww-footer {
@@ -3258,7 +3472,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   color: var(--ww-color-text-secondary);
 }
 .ww-footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ww-space-2); font-family: var(--ww-font-family-ui); font-size: var(--ww-font-size-ui); }
-.ww-footer__links a { color: var(--ww-color-text-primary); text-decoration: none; }
+.ww-footer__links a { overflow-wrap: anywhere; color: var(--ww-color-text-primary); text-decoration: none; }
 .ww-footer__links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .ww-footer__legal {
   display: flex;
@@ -3277,6 +3491,9 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 @media (max-width: 860px) {
   .ww-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ww-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) {
+  .ww-footer__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---- patterns/hero ---- */

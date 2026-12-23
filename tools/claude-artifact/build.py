@@ -15,7 +15,7 @@ SHA = subprocess.check_output(["git", "-C", R, "rev-parse", "HEAD"], text=True).
 GH = f"https://github.com/czesito/walking-whale-design-system/blob/{SHA}/"
 VERSION = json.load(open(os.path.join(R, "package.json"), encoding="utf-8"))["version"]
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap"
 
 # DR-021 and DR-025. Never resolve new artwork through a superseded upload.
 LOGOS = (
@@ -77,9 +77,12 @@ SH_USE = {"sm": "Reserved; unused in v0.1. Cards never cast shadows (DR-013).", 
 shadows = [{"name": name(("shadow", k)), "value": shadow(t["$value"]), "usage": SH_USE[k]} for (k,), t in leaves(T["shadow"])]
 LAYOUT_USE = {"measure-body": "Maximum line length of running text; 34em under Chinese (about 34 characters).", "container": "Maximum width of a page (ww-container).", "container-narrow": "Articles and forms (ww-container--narrow).", "section-gap": "Vertical padding of a section (ww-section)."}
 layout = [{"name": name(("layout", k)), "value": t["$value"], "usage": LAYOUT_USE.get(k, t.get("$description", ""))} for (k,), t in leaves(T["layout"])]
-durations = [{"name": name(("motion", "duration", k)), "value": t["$value"], "usage": {"instant": "Hover and press.", "base": "State changes, drawer, toast.", "reveal": "Left-to-right reveal of growth layers and lines.", "rise": "Fade and rise of sections and staggered cards."}[k]} for p_, t in leaves(T["motion"]) if len(p_) == 2 and p_[0] == "duration" for k in [p_[1]]]
-easing = [{"name": "ww-motion-ease", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "usage": "The one curve every motion uses."},
-          {"name": "ww-motion-distance-rise", "value": "14px", "usage": "How far a section rises as it fades in."}]
+durations = [{"name": name(("motion", "duration", k)), "value": t["$value"], "usage": t.get("$description","")} for k,t in T["motion"]["duration"].items() if "$value" in t]
+easing = [{"name": "ww-motion-"+key,
+           "value": "cubic-bezier("+", ".join(map(str, T["motion"][key]["$value"]))+")",
+           "usage": use}
+          for key, use in [("settling", "Release the pressed stroke."), ("sheet", "Chapter navigation."), ("ease", "Standard transition curve.")]]
+easing.append({"name": "ww-motion-distance-rise", "value": T["motion"]["distance"]["rise"]["$value"], "usage": "How far a section rises as it fades in."})
 def stack(v): return ", ".join(f'"{f}"' if " " in f else f for f in v)
 fam = {k: stack(t["$value"]) for (k,), t in leaves(T["font"]["family"]) if isinstance(t["$value"], list)}
 zfam = {k: stack(t["$value"]) for (k,), t in leaves(ZH["font"]["family"]) if isinstance(t.get("$value"), list)}
@@ -89,33 +92,54 @@ families = {"display": fam["display"], "body": fam["body"], "ui": fam["ui"], "mo
             "display-zh": zfam.get("display", fam["display"]), "body-zh": zfam.get("body", fam["body"]), "ui-zh": zfam.get("ui", fam["ui"])}
 EN_HERO = "We work with people before we work on systems"
 ZH_HERO = "先與人同行，再著手系統"
+def role(key, sample, usage, zh=False):
+    # The preview shows the wide size. Usage keeps the exact fluid range.
+    size=ZH["font"].get("size",{}).get(key, T["font"]["size"][key])["$value"] if zh else T["font"]["size"][key]["$value"]
+    family="ui" if key in ("ui","sm","kicker") else "body" if key in ("lede","body","h4") else "display"
+    leading="display" if key=="hero" else "heading" if key in ("h1","h2","h3") else "body" if key=="h4" else "ui" if family=="ui" else key
+    space="kicker" if key=="kicker" else "body" if key=="lede" else leading
+    weight="semibold" if key=="h4" else "heading" if key=="h3" else "display" if family=="display" else "medium" if key in ("ui","kicker") else "regular"
+    def value(group,k):
+        data=T
+        overlay=ZH if zh else {}
+        for part in group.split("."):
+            data=data[part]
+            overlay=overlay.get(part,{})
+        return overlay.get(k,data[k])["$value"]
+    fluid=size.startswith("clamp(")
+    return {"name": key+("-zh" if zh else ""), "family": family+"-zh" if zh else ("mono" if key=="kicker" else family),
+            "fontSize":size.rsplit(",",1)[-1].strip(" )") if fluid else size,
+            "fontWeight":value("font.weight",weight), "lineHeight":value("line-height",leading),
+            "letterSpacing":value("letter-spacing",space), "sample":sample,
+            "usage":usage+(" Fluid size: "+size+"." if fluid else "")}
+
 groups = [
  {"name": "Reading titles", "family": "reading-display", "styles": [
    {"name": "reading-h1", "fontSize": "3rem", "lineHeight": 1.18, "letterSpacing": "0em", "fontWeight": 400, "sample": "What we notice", "usage": T["reading"]["size"]["h1"]["$value"]}]},
  {"name": "Reading text", "family": "reading-body", "styles": [
    {"name": "reading-body", "fontSize": T["font"]["size"]["body"]["$value"], "lineHeight": 1.62, "letterSpacing": "0em", "fontWeight": 400, "sample": "We start with a question.", "usage": "English reading on a 52 ch measure."}]},
  {"name": "Display", "family": "display", "styles": [
-   {"name": "hero", "fontSize": "4.6rem", "lineHeight": 1.0, "letterSpacing": "-0.03em", "fontWeight": 500, "sample": EN_HERO, "usage": "ww-hero. Fluid: clamp(2.6rem, 7vw, 4.6rem). Once per page."},
-   {"name": "h1", "fontSize": "3rem", "lineHeight": 1.15, "letterSpacing": "-0.01em", "fontWeight": 500, "sample": "Why we talk about process first", "usage": "Page titles. Fluid: clamp(2rem, 5vw, 3rem)."},
-   {"name": "h2", "fontSize": "2.2rem", "lineHeight": 1.15, "letterSpacing": "-0.01em", "fontWeight": 500, "sample": "The face you show", "usage": "Section headings. Fluid: clamp(1.6rem, 4vw, 2.2rem)."},
-   {"name": "h3", "fontSize": "1.5rem", "lineHeight": 1.15, "letterSpacing": "-0.01em", "fontWeight": 600, "sample": "Meet, understand, shape", "usage": "Sub-sections."},
-   {"name": "h4", "fontSize": "1.25rem", "lineHeight": 1.15, "letterSpacing": "-0.01em", "fontWeight": 600, "sample": "The systems you run on", "usage": "Card titles."}]},
+   role("hero",EN_HERO,"One opening statement."),
+   role("h1","Why we talk about process first","Page titles."),
+   role("h2","The face you show","Section headings."),
+   role("h3","Meet, understand, shape","Subsections.")]},
  {"name": "Text", "family": "body", "styles": [
-   {"name": "lede", "fontSize": "1.25rem", "lineHeight": 1.35, "fontWeight": 400, "sample": "Walking Whale is a selective systems partner.", "usage": "ww-lede under a headline, in ww-color-text-muted. Fluid: clamp(1.0625rem, 2vw, 1.25rem)."},
-   {"name": "body", "fontSize": "1.0625rem", "lineHeight": 1.62, "fontWeight": 400, "sample": "Every large system begins as an early form.", "usage": "Running text (ww-body, ww-prose)."}]},
+   role("h4","The systems you run on","Run-in title in the text face."),
+   role("lede","Walking Whale is a selective systems partner.","Opening paragraph."),
+   role("body","Show us something you do in seconds that took years to learn.","Running text up to 52 ch.")]},
  {"name": "Interface", "family": "ui", "styles": [
-   {"name": "ui", "fontSize": "0.9375rem", "lineHeight": 1.4, "fontWeight": 500, "sample": "Start a conversation", "usage": "Buttons, navigation, controls (ww-ui)."},
-   {"name": "sm", "fontSize": "0.8125rem", "lineHeight": 1.4, "fontWeight": 400, "sample": "Captions and helper text", "usage": "Captions and helper text in ww-color-text-muted (ww-sm)."}]},
+   role("ui","Start a conversation","Buttons, navigation and controls."),
+   role("sm","Helper text","Field hints and short labels.")]},
  {"name": "Mono", "family": "mono", "styles": [
-   {"name": "kicker", "fontSize": "0.75rem", "lineHeight": 1.4, "letterSpacing": "0.1em", "fontWeight": 500, "sample": "No. 01 WHAT WE DO", "usage": "ww-kicker in English: uppercase via CSS, written in sentence case."},
-   {"name": "mono", "fontSize": "0.8125rem", "lineHeight": 1.4, "fontWeight": 400, "sample": "No. 01 · 2026-10-07 · 03 / 07", "usage": "Numbers, dates, metadata (ww-mono, card meta, figure numbers)."}]},
+   role("kicker","No. 01 WHAT WE DO","General section label."),
+   {"name":"mono","fontSize":T["font"]["size"]["sm"]["$value"],"lineHeight":T["line-height"]["ui"]["$value"],"fontWeight":400,"sample":"No. 01 · 2026-10-07 · 03 / 07","usage":"Numbers and dates."}]},
  {"name": "Chinese", "family": "display-zh", "styles": [
-   {"name": "hero-zh", "fontSize": "4.6rem", "lineHeight": 1.25, "letterSpacing": "0.04em", "fontWeight": 500, "sample": ZH_HERO, "usage": "ww-hero under :lang(zh): CJK face first, looser leading and tracking (DR-005, DR-006)."},
-   {"name": "h2-zh", "fontSize": "2.2rem", "lineHeight": 1.25, "letterSpacing": "0.04em", "fontWeight": 500, "sample": "對外的門面，對內的系統", "usage": "Section headings under :lang(zh)."},
-   {"name": "h3-zh", "family": "display-zh", "fontSize": "1.5rem", "lineHeight": 1.35, "letterSpacing": "0.04em", "fontWeight": 600, "sample": "相識、理解、成形", "usage": "Sub-sections under :lang(zh)."},
-   {"name": "body-zh", "family": "body-zh", "fontSize": "1.0625rem", "lineHeight": 1.85, "letterSpacing": "0.02em", "fontWeight": 400, "sample": "所有大型系統都從一個早期的形態開始。", "usage": "Running text under :lang(zh). Measure 34em."},
-   {"name": "ui-zh", "family": "ui-zh", "fontSize": "0.9375rem", "lineHeight": 1.6, "letterSpacing": "0.02em", "fontWeight": 500, "sample": "開始對話", "usage": "Interface text under :lang(zh)."},
-   {"name": "kicker-zh", "family": "ui-zh", "fontSize": "0.8125rem", "lineHeight": 1.6, "letterSpacing": "0.12em", "fontWeight": 500, "sample": "我們做什麼", "usage": "ww-kicker under :lang(zh): UI face, no case change, 13px minimum."}]},
+   role("hero",ZH_HERO,"Opening statement under :lang(zh).",True),
+   role("h2","對外的門面，對內的系統","Section headings under :lang(zh).",True),
+   role("h3","相識、理解、成形","Subsections.",True),
+   role("body","讓我們陪您看一次，從哪一步開始需要多問一句。","Chinese text up to 34 em.",True),
+   role("ui","開始對話","Interface text.",True),
+   role("kicker","我們做什麼","Section label.",True)]},
 ]
 tokens = {"name": "Walking Whale", "version": 1,
   "meta": {"source": "github", "repo": "czesito/walking-whale-design-system", "ref": SHA, "paths": {"tokens": ["tokens/tokens.json", "tokens/lang-zh.json"], "assets": ["assets/"], "docs": ["SKILL.md", "content/", "foundations/", "components/", "patterns/", "slides/"]}, "synced": NOW[:10]},

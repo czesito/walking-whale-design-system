@@ -1,6 +1,6 @@
 # Walking Whale Logo
 
-對外使用鯨骨在上、WALKING WHALE 在下的完整標誌。第二版採用 [B5 × G3 定稿](../decisions/DR-021-b5-g3.md)。中英文頁面共用這份英文圖稿，替代文字依頁面語言撰寫。
+對外使用鯨骨在上、WALKING WHALE 在下的完整標誌。第二版採用 [B5 × G3 定稿](../decisions/DR-021-b5-g3.md)。中英文頁面共用這份英文圖稿。主標誌的替代文字為 `Walking Whale`。若連結已有完整名稱，內部圖片使用空白替代文字。繁中官網僅在頁尾另以輔助文字標示「走路鯨魚」，保留圖稿的保護區。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/wordmark/walking-whale-wordmark-stacked-pearl.svg">

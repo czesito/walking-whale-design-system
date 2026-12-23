@@ -21,3 +21,6 @@
 }
 .ww-logo-slot--sm { width: 160px; padding: 18px; }
 .ww-logo-slot > .ww-logo--stacked { width: 100%; height: auto; }
+.ww-plate > .ww-logo-slot:not(.ww-logo-slot--sm) {
+  width:clamp(160px,100% - 48px,220px);
+}

@@ -13,49 +13,95 @@
 <link rel="alternate" hreflang="zh-Hant" href="index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="dist/ww.css">
 </head>
-<body>
+<body class="ww-controls">
 <a class="ww-skip-link" href="#main">Skip to content</a>
-<header class="ww-topbar">
-  <div class="ww-container ww-topbar__inner">
-    <a class="ww-topbar__brand" href="en.html"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"></a>
-    <nav class="ww-topbar__nav" aria-label="Main">
-      <a class="ww-topbar__link" href="specimens/components.html">Components</a>
-      <a class="ww-topbar__link" href="specimens/index.html">Color and type</a>
-      <a class="ww-topbar__link" href="dist/deck-en.html">Slides</a>
-      <a class="ww-topbar__link" href="https://github.com/czesito/walking-whale-design-system/tree/main/decisions">Decisions</a>
-    </nav>
-    <div class="ww-topbar__actions">
-      <div class="ww-lang"><a href="index.html" lang="zh-Hant" aria-label="中文" aria-current="false">中</a><a href="en.html" lang="en" aria-label="English" aria-current="true">EN</a></div>
-      <a class="ww-btn ww-btn--secondary ww-btn--sm ww-topbar__cta" href="https://github.com/czesito/walking-whale-design-system">GitHub</a>
-      <button class="ww-btn ww-btn--ghost ww-btn--icon ww-topbar__menu" type="button" data-ww-open="menu" aria-expanded="false" aria-label="Open menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<header class="ww-chapters" data-ww-chapters data-ww-track>
+  <div class="ww-chapters__rail">
+    <a class="ww-chapters__brand" href="#main"><img class="ww-chapters__mark" src="assets/mark/walking-whale-navigation-abyss.svg" alt="Walking Whale, back to the top" width="136" height="36"></a>
+    <a class="ww-press" href="index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    <div class="ww-chapters__row">
+      <nav class="ww-chapters__links" aria-label="Chapters" data-ww-here="Here">
+        <a href="#main" data-ww-surface aria-current="location">Overview</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#contents">Inventory</a>
+        <a href="#principles">Principles</a>
+        <a href="#layers">Reading progress</a>
+        <a href="#claude">Implementation</a>
+      </nav>
     </div>
+    <button class="ww-chapters__trigger" type="button" hidden aria-expanded="false" aria-haspopup="dialog" aria-controls="menu">Menu <svg aria-hidden="true" viewBox="0 0 30 24" width="30" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M2 6H16Q22 6 28 4M2 12H28M2 18H11Q19 18 26 20"/></svg></button>
   </div>
-</header>
-<dialog class="ww-drawer" id="menu" aria-label="Menu">
-  <div class="ww-drawer__head"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><button class="ww-btn ww-btn--ghost ww-btn--icon" type="button" data-ww-close aria-label="Close menu"><svg class="ww-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-  <nav class="ww-drawer__nav" aria-label="Main"><a href="specimens/components.html">Components</a><a href="specimens/index.html">Color and type</a><a href="dist/deck-en.html">Slides</a><a href="https://github.com/czesito/walking-whale-design-system/tree/main/decisions">Decisions</a></nav>
-  <div class="ww-drawer__foot"><a class="ww-btn ww-btn--primary ww-btn--block" href="https://github.com/czesito/walking-whale-design-system">GitHub</a><div class="ww-lang"><a href="index.html" lang="zh-Hant" aria-current="false">中</a><a href="en.html" lang="en" aria-current="true">EN</a></div></div>
-</dialog>
+  <dialog id="menu" class="ww-chapters__sheet" aria-label="Chapters">
+    <div class="ww-chapters__drawer">
+      <div class="ww-chapters__head">
+        <button type="button" class="ww-chapters__close">Close <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.5L19.5 19.5M4.5 19.5L10.25 13.75M13.75 10.25L19.5 4.5"/></svg></button>
+      </div>
+      <div class="ww-chapters__slot"></div>
+      <div class="ww-chapters__end"></div>
+    </div>
+  </dialog></header>
 
 <main id="main">
   <div class="ww-container">
     <section class="ww-masthead ww-masthead--split">
       <div class="ww-masthead__text">
-        <p class="ww-kicker">Walking Whale Design System</p>
-        <h1 class="ww-hero">The Walking Whale <span class="ww-em">design system</span></h1>
-        <hr class="ww-rule">
-        <p class="ww-lede">The single source for everything we make: websites, products, slides and documents. Chinese and English are equals, and every rule can be checked by a machine.</p>
-        <div class="ww-masthead__actions"><a class="ww-btn ww-btn--primary ww-btn--lg" href="specimens/components.html">Browse components<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="ww-btn ww-btn--secondary ww-btn--lg" href="https://github.com/czesito/walking-whale-design-system#readme">Read the docs</a></div>
+        <p class="ww-kicker" lang="en">Walking Whale</p>
+        <h1 class="ww-hero">Design system</h1>
+        <p class="ww-lede">From the space around the signature to the last stroke of a confirmation mark, these are the details we use to build a page.</p>
+        <div class="ww-masthead__actions ww-cluster ww-cluster--lg"><a class="ww-action" href="specimens/components.html"><span>Browse components</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a><a class="ww-reference" href="#downloads">Download assets</a></div>
       </div>
       <figure class="ww-plate">
-        <img src="assets/mark/walking-whale-mark-abyss.svg" alt="">
-        <figcaption class="ww-plate__caption"><span>Fig. 01</span><span>The skeleton mark</span></figcaption>
+        <span class="ww-logo-slot"><img class="ww-logo ww-logo--stacked" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"></span>
+        <figcaption class="ww-plate__caption"><span>Fig. 01</span><span>Primary signature</span></figcaption>
       </figure>
     </section>
   </div>
+
+  <section class="ww-section" id="downloads">
+    <div class="ww-container ww-stack ww-stack--lg">
+      <header class="ww-opener">
+        <p class="ww-kicker">Downloads</p>
+        <h2>Choose a file for the job</h2>
+        <p class="ww-lede">Each download stands on its own. For a web page, open the README in the components archive first.</p>
+      </header>
+      <div class="ww-grid ww-grid--3">
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Web.zip" download><span>Web components · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">Start with the HTML examples, stylesheets, scripts, icons and tokens.</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Logo-v2.zip" download><span>Primary signature · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">Use the signature in dark ink, in reverse or in print.</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Icon-v1.zip" download><span>Avatar and favicon · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">Use the compact skeleton for small, square or circular spaces.</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Graphics-v1.zip" download><span>Plates and symbols · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">Look up a task and choose an SVG at its intended size.</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-Illustrations-09.zip" download><span>Illustrations · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">Use copper to mark the detail someone is looking at.</p>
+        </div>
+        <div class="ww-stack ww-stack--xs">
+          <div class="ww-cluster"><a class="ww-action" href="assets/downloads/Walking-Whale-English-Reading-source-v1.zip" download><span>English typography · ZIP</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
+          <p class="ww-ui">Compare light and dark text settings with the same reading rhythm.</p>
+        </div>
+      </div>
+      <div class="ww-cluster ww-cluster--lg">
+        <a class="ww-reference" href="specimens/components.html">Component gallery</a>
+        <a class="ww-reference" href="specimens/index.html">Colors and type</a>
+        <a class="ww-reference" href="specimens/graphics.html">Graphic library</a>
+        <a class="ww-reference" href="specimens/reading-en.html">Reading specimen</a>
+        <a class="ww-reference" href="specimens/brand-icon.html">Brand icon</a>
+      </div>
+    </div>
+  </section>
 
   <section class="ww-section ww-section--wash" id="contents">
     <div class="ww-container">
@@ -65,7 +111,7 @@
         <hr class="ww-rule">
         <p class="ww-lede">These numbers are counted from the repository on every deploy.</p>
       </header>
-      <div class="ww-grid ww-grid--4"><div class="ww-stat"><p class="ww-stat__value">{{components}}</p><p class="ww-stat__label">components</p><p class="ww-stat__note">Source: components/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{patterns}}</p><p class="ww-stat__label">page patterns</p><p class="ww-stat__note">Source: patterns/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{pairs}}</p><p class="ww-stat__label">color pairings that pass WCAG 2.2 AA</p><p class="ww-stat__note">Source: tokens/contrast-pairs.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{decisions}}</p><p class="ww-stat__label">decision records</p><p class="ww-stat__note">Source: decisions/</p></div></div>
+      <div class="ww-grid ww-grid--4"><div class="ww-stat"><p class="ww-stat__value">{{components}}</p><p class="ww-stat__label">components</p><p class="ww-stat__note">Source: components/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{patterns}}</p><p class="ww-stat__label">page patterns</p><p class="ww-stat__note">Source: patterns/index.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{pairs}}</p><p class="ww-stat__label">color pairings that pass WCAG 2.2 AA</p><p class="ww-stat__note">Source: tokens/contrast-pairs.json</p></div><div class="ww-stat"><p class="ww-stat__value">{{symbols}}</p><p class="ww-stat__label">graphic symbols</p><p class="ww-stat__note">Source: assets/graphics/manifest.json</p></div></div>
     </div>
   </section>
 
@@ -76,7 +122,7 @@
         <h2>Three principles that run through it</h2>
         <hr class="ww-rule">
       </header>
-      <ul class="ww-grid ww-grid--3"><li class="ww-card"><p class="ww-card__no">01</p><h3 class="ww-card__title">A line should lead somewhere</h3><p class="ww-card__body">Use fine rules to separate entries and a leader to point out a detail. Keep the reading edge steady when an illustration moves.</p><p class="ww-card__meta">DR-013</p></li><li class="ww-card"><p class="ww-card__no">02</p><h3 class="ww-card__title">The signature element only appears when it informs</h3><p class="ww-card__body">Growth layers mark steps, pages, reading progress and timelines. Never decoration.</p><p class="ww-card__meta">DR-014</p></li><li class="ww-card"><p class="ww-card__no">03</p><h3 class="ww-card__title">Rules that can be checked get followed</h3><p class="ww-card__body">Contrast, Chinese typography, word choice and component contracts are checked on every push.</p><p class="ww-card__meta">DR-016 · DR-017</p></li></ul>
+      <ul class="ww-grid ww-grid--3"><li class="ww-card"><p class="ww-card__no">01</p><h3 class="ww-card__title">A line should lead somewhere</h3><p class="ww-card__body">Use fine rules to separate entries and a leader to point out a detail. Keep the reading edge steady when an illustration moves.</p></li><li class="ww-card"><p class="ww-card__no">02</p><h3 class="ww-card__title">The signature element only appears when it informs</h3><p class="ww-card__body">Growth layers mark steps, pages, reading progress and timelines. Never decoration.</p></li><li class="ww-card"><p class="ww-card__no">03</p><h3 class="ww-card__title">Rules that can be checked get followed</h3><p class="ww-card__body">Contrast, Chinese typography, word choice and component contracts are checked on every push.</p></li></ul>
     </div>
   </section>
 
@@ -100,10 +146,9 @@
   <section class="ww-section" id="claude">
     <div class="ww-container ww-split">
       <header class="ww-opener">
-        <p class="ww-kicker"><span class="ww-kicker__no">No. 04</span>Built for Claude</p>
-        <h2>Read SKILL.md, build, then check</h2>
-        <hr class="ww-rule">
-        <p class="ww-lede">Claude is the first reader of this system. Pages are built only from system classes, then checked by the validator and the copy lint.</p>
+        <p class="ww-kicker"><span class="ww-kicker__no">No. 04</span>Implementation</p>
+        <h2>Start with an example</h2>
+        <p class="ww-lede">To make a page yourself or with Codex, read <a class="ww-reference" href="https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md">SKILL.md</a> and take the HTML from the component gallery. Run both checks from the design system repository.</p>
       </header>
       <figure class="ww-code"><figcaption class="ww-code__label">Terminal</figcaption><pre><code>node scripts/validate-output.mjs page.html
 node scripts/copy-lint.mjs page.html</code></pre></figure>
@@ -117,7 +162,7 @@ node scripts/copy-lint.mjs page.html</code></pre></figure>
         <h2>We work with people before we work on systems</h2>
         <p class="ww-lede">This design system is a small picture of how we work.</p>
       </div>
-      <div class="ww-cta__actions"><a class="ww-btn ww-btn--primary ww-btn--lg" href="https://walking-whales.com">Meet Walking Whale<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="ww-cta__actions"><a class="ww-action" href="https://walking-whales.com"><span>Meet Walking Whale</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a></div>
     </div>
   </section>
 </main>
@@ -127,7 +172,7 @@ node scripts/copy-lint.mjs page.html</code></pre></figure>
     <div class="ww-footer__grid">
       <div class="ww-footer__brand"><img class="ww-logo ww-logo--stacked ww-logo--sm" src="assets/wordmark/walking-whale-wordmark-stacked-abyss.svg" alt="Walking Whale"><p class="ww-footer__line">Scientific in structure. Human in voice. Alive in motion.</p></div>
       <nav aria-label="System"><p class="ww-footer__title">System</p><ul class="ww-footer__links"><li><a href="specimens/components.html">Components and patterns</a></li><li><a href="specimens/index.html">Color and type</a></li><li><a href="specimens/brand-icon.html">Brand icon</a></li><li><a href="dist/deck-en.html">Sample deck</a></li></ul></nav>
-      <nav aria-label="Source"><p class="ww-footer__title">Source</p><ul class="ww-footer__links"><li><a href="https://github.com/czesito/walking-whale-design-system">GitHub</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/tree/main/decisions">Decision records</a></li></ul></nav>
+      <nav aria-label="Source"><p class="ww-footer__title">Source</p><ul class="ww-footer__links"><li><a href="https://github.com/czesito/walking-whale-design-system">GitHub</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/czesito/walking-whale-design-system/blob/main/foundations/motion.md">Motion guide</a></li></ul></nav>
       <nav aria-label="Company"><p class="ww-footer__title">Company</p><ul class="ww-footer__links"><li><a href="https://walking-whales.com">walking-whales.com</a></li><li><a href="mailto:agiblida@gmail.com">agiblida@gmail.com</a></li></ul></nav>
     </div>
     <div class="ww-footer__legal"><p>© 2026 Walking Whale Co., Ltd.</p><p>Code under MIT. Names and logos: all rights reserved</p></div>
