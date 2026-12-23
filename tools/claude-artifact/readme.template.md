@@ -4,7 +4,7 @@
 
 ## 組頁面的方式
 
-- 載入 `components/bundle.css`（即 repo 的 `dist/ww.css`）與下方的 Google Fonts，在 `<html>` 設定 `lang`。中文語境的字體、行高與字距會自動切換。
+- 載入 `components/bundle.css`（即 repo 的 `dist/ww.css`）與範例需要的字型，在 `<html>` 設定 `lang`。中文語境的字體、行高與字距會自動切換。
 - 只用系統的 `ww-` class 組頁面。不寫 CSS、不加 `style` 屬性、不用 hex 色（DR-016）。在 artifact 裡，把 bundle.css 原封不動放進 `<style data-ww-system>`。
 - 先選頁面模式（Patterns 群組），再放元件，最後用 `ww-container`、`ww-section`、`ww-stack`、`ww-grid`、`ww-split`、`ww-cluster` 排列。
 - 產出後用 repo 的 `scripts/validate-output.mjs` 與 `scripts/copy-lint.mjs` 檢查。驗證器也檢查元件契約（DR-017）：圖片要有 `alt`、圖示按鈕要有 `aria-label`、每個區塊最多一個 `ww-btn--primary`、`ww-stat` 要有來源、中文標題不超過 20 字、錯誤與警示不加入場動態。
@@ -38,12 +38,15 @@
 
 ### 字體
 
-- Display：Cormorant Garamond 500（中文語境換成思源宋體），用於 `ww-hero` 與 h1 到 h4。
-- 內文：Source Serif 4（思源宋體）。介面：Inter（思源黑體）。等寬：IBM Plex Mono，用於編號、日期、中繼資料。
+- 英文文章與案例使用 `ww-reading`，標題選 Marcellus 400，內文選 Libre Baskerville。標題以潮藍正體強調，正文用原生斜體。
+- `ww-reading` 以外的基礎樣式使用 Cormorant Garamond 500 與 Source Serif 4。中文語境用思源宋體。
+- 介面用 Inter 與思源黑體，編號和日期用 IBM Plex Mono。
 - 中文強調用字重加 `ww-color-text-emphasis`，絕不用斜體（DR-007）。中文字級不小於 13px。
 - 英文 kicker 是等寬大寫加字距；中文 kicker 改用介面字體、不轉大小寫。
 
-### 元件語言：B1 標本卡
+### 元件與導覽
+
+- 在 `ww-controls` 裡用分筆前進和送出，落款確認。章節較多時用 `chapter-nav`，窄螢幕為素頁，章名底線標示目前位置。
 
 - 卡片：`ww-color-background-card`、1px `ww-color-border-decorative`、`ww-radius-xs`（2px）圓角、2px Abyss 頂邊。卡片不用陰影（DR-013）。
 - 編號寫成 `No. 01`、`Fig. 01`，用等寬字與 `ww-color-text-muted`；編號必須代表真正的順序。
@@ -54,7 +57,7 @@
 
 - 間距只用 `ww-space-1` 到 `ww-space-10`。卡片內距與格線欄距是 `ww-space-5`，區塊上下是 `ww-layout-section-gap`。
 - 頁面最寬 `ww-layout-container`，文章 `ww-layout-container-narrow`，內文行長 `ww-layout-measure-body`。
-- 斷點固定三個：640px、860px、960px。
+- 依元件切換排列。章節導覽在窄於或等於 1024 px、主要輸入為觸控或文字放不下時改用右上選單。
 
 ### 招牌元素：耳塞年層
 
@@ -66,7 +69,7 @@
 ### 標題短線與引線標註
 
 - 標題下方用 38×4 的 Bone 短線 `ww-rule`。
-- 指出圖的局部時用引線標註：斜線接水平托線，標題在上、說明在下，線條 1px Abyss。圖寬小於 640px 時自動改成編號加圖說，一張圖最多 5 個標註（DR-015）。
+- 服務與教學圖版用短引線和書旁小註。靜態圖需要把標示引到圖外時可用斜線接水平托線，標題在上、說明在下，線條 1px Abyss。圖寬小於 640px 時自動改成編號加圖說，一張圖最多 5 個標註（DR-015）。
 
 ### 動態
 
@@ -75,7 +78,7 @@
 
 ## 圖示
 
-- 介面圖示用 Lucide，直接寫成 inline SVG：`viewBox="0 0 24 24"`、`class="ww-icon"`、`aria-hidden="true"`，不加 fill 與 stroke 屬性，顏色跟著 currentColor，線寬 1.75。
+- 新操作圖示採用分筆。從 `assets/graphics/actions/` 取原寸 SVG，保留尺寸、空隙與線寬。避免用舊 `ww-icon` 重設筆端與粗細。
 - 不用 emoji 當圖示。標誌檔案見 Logos 資產群組。
 
 ## 簡報
@@ -89,4 +92,4 @@
 - 元件是 CSS class 加 HTML，沒有 React 元件，所以沒有 `bundle.js`，預覽是靜態的；需要互動（Drawer、篩選、閱讀進度、入場動態）時，載入 repo 的 `dist/ww.js`。
 - `:lang(zh)` 的字體、行高、字距覆寫只存在於 bundle.css；tokens 中的 Chinese 群組是對照用。
 - 流體字級（clamp）在 tokens 中以最大值記錄，實際數值寫在各樣式的說明裡。
-- 同步自 repo 的 main@{{SHA}}。
+- 來源為 repo 的 `{{SHA}}`。

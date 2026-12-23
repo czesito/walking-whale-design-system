@@ -2,7 +2,7 @@
 
 ## 何時使用
 
-- 既有頁面和一般站點導覽。若需要全列章名與 A 潮線的章節導覽，請整組採用 [chapter-nav](../chapter-nav/chapter-nav.prompt.md)。本頁的 860 px 斷點只用於舊版頂欄。
+- 既有頁面和一般站點導覽。若需要全列章名與素頁選單的章節導覽，請整組採用 [chapter-nav](../chapter-nav/chapter-nav.prompt.md)。本頁的 860 px 斷點只用於舊版頂欄。
 
 ## 何時不用
 

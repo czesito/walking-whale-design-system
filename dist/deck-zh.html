@@ -2958,7 +2958,7 @@ html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var
 .ww-drawer__foot { display: grid; gap: var(--ww-space-3); padding: var(--ww-space-5); border-top: 1px solid var(--ww-color-border-decorative); }
 
 /* ---- components/chapter-nav ---- */
-/* DR-027. The rail and the native dialog share one chapter list.
+/* The rail and the native dialog share one chapter list.
    These names are independent of both the earlier drawer and the sea hero. */
 html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: none; }
 .ww-chapters {
@@ -3101,7 +3101,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   .ww-chapters__slot a svg { transition: none; }
 }
 
-/* Quiet studies. Without data-ww-cut, the existing rail and shore are intact. */
+/* The default narrow drawer uses one pearl surface and one current link. */
 .ww-chapters[data-ww-cut] .ww-chapters__sheet {
   --chap-ink: var(--ww-color-abyss); --chap-hint: var(--ww-color-tidal);
   --chap-leaf: var(--ww-color-pearl); --chap-inset: clamp(1.6rem,7vw,2.55rem);
@@ -9843,7 +9843,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
  }
 })();
 
-/* DR-027. Move one list of links between the rail and a modal. No copy of
+/* Move one list of links between the rail and a modal. No copy of
    the chapter data or permanent global page state is needed. */
 (() => {
   const coarse = matchMedia("(pointer: coarse)");
@@ -9855,7 +9855,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
     return n;
   }
 
-  // Same profile, pen positions and 22 contours as the chosen A drawing.
+  // The optional contour is allocated only when a comparison requests it.
   function shoreline() {
     const svg = svgNode("svg", {viewBox:"0 0 94 820", preserveAspectRatio:"none", "aria-hidden":"true"});
     svg.classList.add("ww-chapters__shore");
@@ -9881,8 +9881,12 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
     const links = Array.from(nav.querySelectorAll("a[href]"));
     if (!links.length) return;
     const first = links[0].hasAttribute("data-ww-surface") ? 0 : 1;
-    const stroke = shoreline();
-    page.prepend(stroke);
+    const settings = root.dataset;
+    settings.wwCut ||= "n2";
+    settings.wwTempo ||= "t2";
+    settings.wwLocator ||= "h1";
+    settings.wwEmblem ||= "k2";
+    let stroke;
     links.forEach((a,i) => {
       a.draggable = false;
       const no = document.createElement("span");
@@ -9919,13 +9923,13 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
       animation.pause();
       tracks.push({animation,begin,end});
     }
-    // Optional proofs. One plane, no stagger, no active shore. A drawer
-    // without a cut keeps the original DR-027 choreography and timings.
+    // Animate the entire page as a unit. Read the attributes again on
+    // each opening so a specimen can switch treatments in place.
     const cut = () => root.dataset.wwCut;
     function pace(kind,original) {
       if (!cut()) return original;
       const times = {t1:[220,165,130], t2:[310,215,155], t3:[130,105,90], t4:[0,0,0]};
-      return (times[root.dataset.wwTempo] || times.t1)[kind];
+      return (times[root.dataset.wwTempo] || times.t2)[kind];
     }
     function prepare() {
       if (cut()) {
@@ -9935,6 +9939,10 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
         track(page,[{opacity:fade||["n2","n3"].includes(cut())?0:1,transform:fade?"none":origin},
                     {opacity:1,transform:"none"}]);
         return;
+      }
+      if (!stroke) {
+        stroke = shoreline();
+        page.prepend(stroke);
       }
       track(box, [{backgroundColor:"transparent"}, {backgroundColor:getComputedStyle(box).backgroundColor}],0,.91);
       track(page, [{transform:"translateX(124%)"}, {transform:"translateX(0%)"}],0,.89);

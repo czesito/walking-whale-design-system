@@ -2958,7 +2958,7 @@ html:has(.ww-topbar .ww-logo--stacked) { scroll-padding-top: calc(64px + 2 * var
 .ww-drawer__foot { display: grid; gap: var(--ww-space-3); padding: var(--ww-space-5); border-top: 1px solid var(--ww-color-border-decorative); }
 
 /* ---- components/chapter-nav ---- */
-/* DR-027. The rail and the native dialog share one chapter list.
+/* The rail and the native dialog share one chapter list.
    These names are independent of both the earlier drawer and the sea hero. */
 html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: none; }
 .ww-chapters {
@@ -3101,7 +3101,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   .ww-chapters__slot a svg { transition: none; }
 }
 
-/* Quiet studies. Without data-ww-cut, the existing rail and shore are intact. */
+/* The default narrow drawer uses one pearl surface and one current link. */
 .ww-chapters[data-ww-cut] .ww-chapters__sheet {
   --chap-ink: var(--ww-color-abyss); --chap-hint: var(--ww-color-tidal);
   --chap-leaf: var(--ww-color-pearl); --chap-inset: clamp(1.6rem,7vw,2.55rem);

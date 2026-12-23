@@ -2,7 +2,7 @@
 
 走路鯨魚的設計系統，是 Walking Whale 所有數位輸出的唯一源頭：官網、數位服務與產品、簡報、文件。
 
-> 狀態：v0.1.0（2026-10-07）。變更見 [CHANGELOG.md](CHANGELOG.md)。
+**先從工作找入口**　[Codex 組裝指引](SKILL.md) · [導覽、轉介、平台狀態與合作文件](foundations/applications.md) · [元件清單](components/index.json) · [版型清單](patterns/index.json)
 
 [下載 Walking Whale 主標誌 v2](assets/downloads/Walking-Whale-Logo-v2.zip) · [離線下載頁](proposals/logo/ww-logo-final-v2.html) · [配色與使用規格](foundations/logo.md)
 
@@ -13,6 +13,11 @@
 [圖文編排與共用圖形](foundations/visual-language.md) · [版面與圖形手冊 01](proposals/cis/structure-01/README.md) · [離線 HTML](proposals/cis/ww-cis-structure-01.zip) · [可編輯 SVG 與原稿](proposals/cis/ww-cis-structure-source-01.zip)
 
 [圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip)
+
+<details>
+<summary>設計分支工作區與歷次校樣</summary>
+
+[CIS 結案盤點 13](proposals/cis/close-13/README.md) · [單檔問卷](proposals/cis/ww-cis-review-13.zip) · [英文工作合樣與兩款紙本樣張](proposals/cis/ww-cis-edition-13.zip)
 
 [側欄、轉介與共用系統 12](proposals/cis/transfer-12/README.md) · [四款選單](proposals/cis/transfer-12/menus.png) · [24 秒操作](proposals/cis/transfer-12/tour.mp4) · [單檔問卷](proposals/cis/ww-cis-review-12.zip) · [整套試稿](proposals/cis/ww-cis-transfer-12.zip) · [44 件手冊](proposals/cis/transfer-12/handbook.md) · [英文閱讀與清單 DR-031](decisions/DR-031-reading-and-registers.md)
 
@@ -47,6 +52,8 @@
 
 [官網與數位識別打樣 01](proposals/cis/digital-01/README.md) · [單檔回看](proposals/cis/ww-cis-digital-review-v1.zip) · [數位素材包](proposals/cis/ww-cis-digital-v1.zip)
 
+</details>
+
 ## 內容
 
 | 位置 | 內容 |
@@ -54,7 +61,7 @@
 | [`tokens/`](tokens/) | 唯一的 token 源頭：`tokens.json`（預設）、`lang-zh.json`（中文覆寫）、`contrast-pairs.json`（允許的色彩組合） |
 | [`css/`](css/) | 手寫的基礎樣式、文字樣式、字體載入，只使用 token |
 | [`dist/`](dist/) | 產生物，不要手改：`tokens.css`、`ww.css`（tokens、基礎樣式、所有元件與模式）、`tokens.ts`、`ww.js`；簡報用的 `ww-deck.css`、`ww-deck.js`，以及自帶樣式的範例簡報 `deck-zh.html`、`deck-en.html` |
-| [`components/`](components/) | 元件：每個目錄有 `.css`、中英範例 `.html`、給 Claude 的 `.prompt.md`；順序見 `index.json` |
+| [`components/`](components/) | 元件的中英範例與組裝規則見同名的 `.html` 和 `.prompt.md`。按 `index.json` 排列 |
 | [`patterns/`](patterns/) | 頁面模式包含 Hero、水面留白、案例圖版、圖文編排、區塊開頭、服務、流程步驟、案例、團隊、CTA 與聯絡 |
 | [`slides/`](slides/) | 3:2 簡報：引擎、16 種版型與頁內互動，各有 `.css` 與 `.prompt.md`；`src/` 是中英範例簡報的原始檔（DR-019） |
 | [`js/`](js/) | 選用的小型互動：浮現動畫、Drawer、篩選、閱讀進度、通知。沒有它頁面也能正常使用 |
@@ -94,10 +101,10 @@ node scripts/validate-output.mjs page.html
 
 簡報從 `dist/deck-zh.html` 或 `dist/deck-en.html` 複製，換掉 `slides:start` 與 `slides:end` 之間的頁面；或在頁面上載入 `dist/ww-deck.css` 與 `dist/ww-deck.js`。用法見 [slides/deck/deck.prompt.md](slides/deck/deck.prompt.md)。
 
-專案中安裝：
+在設計系統的乾淨副本執行 `git rev-parse HEAD`，取得要使用的完整提交碼。把下面的 `COMMIT_SHA` 換成該碼，在使用端安裝已推送的版本。需要 Codex 的組裝指引時，從同一提交讀取 [SKILL.md](SKILL.md) 與來源檔案。
 
 ```sh
-npm i github:czesito/walking-whale-design-system#v0.2.0
+npm install "git+https://github.com/czesito/walking-whale-design-system.git#COMMIT_SHA"
 ```
 
 ```css
@@ -117,9 +124,10 @@ Logo 母檔與色版由 [產生工具](tools/logo/README.md) 維護。更新主�
    - 元件與模式的範例、範例簡報是否通過輸出驗證器（DR-016、DR-019）
    - 文案 lint：中英空格、全形標點、中文標題句號、用字表的避用詞
    - 產生物是否已更新
-4. 推進 `main`（DR-003）。需要負責人判斷的設計決定，先提案、決定後再推送。
+4. 更新字體、識別或樣式時，核對相關下載包。英文閱讀包用 `python tools/reading/package.py` 重建，接著執行 `python tools/reading/package.py --check`。
+5. 在指定分支驗證變更，提交前核對差異。是否合併由負責人決定。
 
-需要 Node 20 以上，沒有其他相依套件。
+主要建置只需要 Node 20 以上。下載包與匯出工具另用 Python。
 
 負責人：Czesio。
 

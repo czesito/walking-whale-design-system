@@ -1,0 +1,828 @@
+{
+  "main": "7e31e31839f31f13d1e1bfff9953ce26f4669d3b",
+  "tip": "fe79cccb997dcaed8fff1c85bc839e3eee86b1db",
+  "ahead": 48,
+  "behind": 0,
+  "trees": {
+    "main": {
+      "files": 265,
+      "bytes": 3756295
+    },
+    "design": {
+      "files": 1339,
+      "bytes": 448734277
+    }
+  },
+  "folders": {
+    "main": {
+      ".": {
+        "files": 7,
+        "bytes": 23038
+      },
+      ".github": {
+        "files": 2,
+        "bytes": 1096
+      },
+      "assets": {
+        "files": 34,
+        "bytes": 1936488
+      },
+      "components": {
+        "files": 90,
+        "bytes": 159151
+      },
+      "content": {
+        "files": 6,
+        "bytes": 25240
+      },
+      "css": {
+        "files": 3,
+        "bytes": 6431
+      },
+      "decisions": {
+        "files": 20,
+        "bytes": 40279
+      },
+      "dist": {
+        "files": 8,
+        "bytes": 886417
+      },
+      "foundations": {
+        "files": 7,
+        "bytes": 28862
+      },
+      "js": {
+        "files": 1,
+        "bytes": 4806
+      },
+      "patterns": {
+        "files": 24,
+        "bytes": 34907
+      },
+      "scripts": {
+        "files": 6,
+        "bytes": 52011
+      },
+      "site": {
+        "files": 2,
+        "bytes": 21950
+      },
+      "slides": {
+        "files": 40,
+        "bytes": 148744
+      },
+      "specimens": {
+        "files": 4,
+        "bytes": 313689
+      },
+      "specs": {
+        "files": 1,
+        "bytes": 10127
+      },
+      "tokens": {
+        "files": 3,
+        "bytes": 15897
+      },
+      "tools": {
+        "files": 7,
+        "bytes": 47162
+      }
+    },
+    "design": {
+      ".": {
+        "files": 7,
+        "bytes": 38297
+      },
+      ".github": {
+        "files": 2,
+        "bytes": 1096
+      },
+      "assets": {
+        "files": 180,
+        "bytes": 9618454
+      },
+      "components": {
+        "files": 104,
+        "bytes": 338902
+      },
+      "content": {
+        "files": 6,
+        "bytes": 27123
+      },
+      "css": {
+        "files": 4,
+        "bytes": 7505
+      },
+      "decisions": {
+        "files": 32,
+        "bytes": 75001
+      },
+      "dist": {
+        "files": 8,
+        "bytes": 2734183
+      },
+      "foundations": {
+        "files": 9,
+        "bytes": 51919
+      },
+      "js": {
+        "files": 1,
+        "bytes": 4960
+      },
+      "patterns": {
+        "files": 35,
+        "bytes": 368457
+      },
+      "proposals": {
+        "files": 851,
+        "bytes": 429714238
+      },
+      "scripts": {
+        "files": 6,
+        "bytes": 57382
+      },
+      "site": {
+        "files": 2,
+        "bytes": 23069
+      },
+      "slides": {
+        "files": 40,
+        "bytes": 148707
+      },
+      "specimens": {
+        "files": 8,
+        "bytes": 5311982
+      },
+      "specs": {
+        "files": 1,
+        "bytes": 10127
+      },
+      "tokens": {
+        "files": 3,
+        "bytes": 17945
+      },
+      "tools": {
+        "files": 40,
+        "bytes": 184930
+      }
+    }
+  },
+  "diff": {
+    "added": 1074,
+    "removed": 0,
+    "changed": 108
+  },
+  "inventory": [
+    {
+      "group": "components",
+      "name": "layout",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "layout.css",
+        "layout.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "type",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "type.html",
+        "type.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "logo",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "logo.css",
+        "logo.html",
+        "logo.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "kicker",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "rule-accent",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "motion",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "layers",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "button",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "button.css",
+        "button.html",
+        "button.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "card",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "chip",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "project-meta",
+      "kind": "components",
+      "status": "new",
+      "files": [
+        "project-meta.css",
+        "project-meta.html",
+        "project-meta.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "status-badge",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "pull-quote",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "callout",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "tldr",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "stat",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "table",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "table.css",
+        "table.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "code",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "code.css"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "figure",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "figure.css",
+        "figure.html",
+        "figure.js",
+        "figure.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "prose",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "prose.css",
+        "prose.html",
+        "prose.prompt.md",
+        "reading-en.html"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "toc",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "toc.css",
+        "toc.html",
+        "toc.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "article-list",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "article-list.css",
+        "article-list.html",
+        "article-list.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "filter",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "filter.css"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "story-switch",
+      "kind": "components",
+      "status": "new",
+      "files": [
+        "story-switch.css",
+        "story-switch.html",
+        "story-switch.js",
+        "story-switch.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "form",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "form.css",
+        "form.html",
+        "form.js",
+        "form.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "loading",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "empty",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "error",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "error.css"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "toast",
+      "kind": "components",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "components",
+      "name": "topbar",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "topbar.css",
+        "topbar.html",
+        "topbar.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "drawer",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "drawer.css",
+        "drawer.html",
+        "drawer.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "chapter-nav",
+      "kind": "components",
+      "status": "new",
+      "files": [
+        "chapter-nav.css",
+        "chapter-nav.html",
+        "chapter-nav.js",
+        "chapter-nav.prompt.md"
+      ]
+    },
+    {
+      "group": "components",
+      "name": "footer",
+      "kind": "components",
+      "status": "modified",
+      "files": [
+        "footer.css",
+        "footer.html"
+      ]
+    },
+    {
+      "group": "patterns",
+      "name": "hero",
+      "kind": "patterns",
+      "status": "modified",
+      "files": [
+        "hero.html",
+        "hero.prompt.md"
+      ]
+    },
+    {
+      "group": "patterns",
+      "name": "waterline",
+      "kind": "patterns",
+      "status": "new",
+      "files": [
+        "opening.js",
+        "surface.mjs",
+        "waterline.css",
+        "waterline.html",
+        "waterline.prompt.md"
+      ]
+    },
+    {
+      "group": "patterns",
+      "name": "folio",
+      "kind": "patterns",
+      "status": "new",
+      "files": [
+        "folio.css",
+        "folio.html",
+        "folio.prompt.md"
+      ]
+    },
+    {
+      "group": "patterns",
+      "name": "plate",
+      "kind": "patterns",
+      "status": "new",
+      "files": [
+        "plate.css",
+        "plate.html",
+        "plate.prompt.md"
+      ]
+    },
+    {
+      "group": "patterns",
+      "name": "section-opener",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "patterns",
+      "name": "services",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "patterns",
+      "name": "steps",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "patterns",
+      "name": "case-list",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "patterns",
+      "name": "team",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "patterns",
+      "name": "cta",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "patterns",
+      "name": "contact",
+      "kind": "patterns",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "deck",
+      "kind": "engine",
+      "status": "modified",
+      "files": [
+        "deck.css"
+      ]
+    },
+    {
+      "group": "slides",
+      "name": "cover",
+      "kind": "layout",
+      "status": "modified",
+      "files": [
+        "cover.css",
+        "cover.prompt.md"
+      ]
+    },
+    {
+      "group": "slides",
+      "name": "agenda",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "section",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "statement",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "evidence",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "side",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "stats",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "grid",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "compare",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "flow",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "screen",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "chart",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "quote",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "image",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "next",
+      "kind": "layout",
+      "status": "same",
+      "files": []
+    },
+    {
+      "group": "slides",
+      "name": "end",
+      "kind": "layout",
+      "status": "modified",
+      "files": [
+        "end.css"
+      ]
+    },
+    {
+      "group": "slides",
+      "name": "interact",
+      "kind": "kit",
+      "status": "same",
+      "files": []
+    }
+  ],
+  "tokenDiff": {
+    "added": [
+      "color.illustration.accent",
+      "reading.family.body",
+      "reading.family.display",
+      "reading.gap.after",
+      "reading.gap.before",
+      "reading.gap.caption",
+      "reading.gap.paragraph",
+      "reading.gap.title",
+      "reading.line.body",
+      "reading.line.caption",
+      "reading.line.heading",
+      "reading.line.hero",
+      "reading.line.index",
+      "reading.line.lede",
+      "reading.line.quote",
+      "reading.measure",
+      "reading.size.body",
+      "reading.size.caption",
+      "reading.size.h1",
+      "reading.size.h2",
+      "reading.size.h3",
+      "reading.size.hero",
+      "reading.size.index",
+      "reading.size.lede",
+      "reading.size.quote",
+      "reading.tracking.category",
+      "reading.tracking.hero",
+      "reading.tracking.number"
+    ],
+    "removed": [],
+    "changed": []
+  },
+  "unchanged": {
+    "content": [
+      "content/services.md",
+      "content/zh-tw.md"
+    ],
+    "foundations": [
+      "foundations/accessibility.md",
+      "foundations/color-contrast.md"
+    ],
+    "css": [
+      "css/base.css",
+      "css/fonts.css",
+      "css/type.css"
+    ],
+    "js": [],
+    "tokens": [
+      "tokens/contrast-pairs.json",
+      "tokens/lang-zh.json"
+    ],
+    "scripts": [
+      "scripts/copy-lint.mjs",
+      "scripts/lib.mjs",
+      "scripts/validate-output.mjs"
+    ]
+  },
+  "base": {
+    "tokens": 119,
+    "zh": 20,
+    "pairs": 71,
+    "css": 73974,
+    "js": 4806
+  },
+  "design": {
+    "tokens": 147,
+    "zh": 20,
+    "pairs": 71,
+    "css": 494966,
+    "js": 32810
+  },
+  "subset": {
+    "files": 454,
+    "bytes": 18924152
+  },
+  "links": {
+    "hits": 144,
+    "sources": 27,
+    "targets": 92,
+    "byTargetGroup": {
+      "decisions": 59,
+      "proposals": 82,
+      "CHANGELOG.md": 1,
+      "specs": 2
+    }
+  },
+  "experiments": {
+    "main": "check+site",
+    "withoutProposals": "check+site",
+    "withoutHistory": "check fails on CHANGELOG.md, site fails on decisions/",
+    "patchedProbe": "build+check+site"
+  },
+  "package": {
+    "entries": 350,
+    "size": 2076046,
+    "unpacked": 6067287,
+    "omitted": [
+      "SKILL.md",
+      "scripts/",
+      "content/",
+      "foundations/",
+      "proposals/",
+      "assets/manifest.json",
+      "assets/source/",
+      "tools/"
+    ]
+  },
+  "notInPages": [
+    "graphics.html"
+  ],
+  "downloads": {
+    "Walking-Whale-Components-08.zip": 34,
+    "Walking-Whale-English-Reading-source-v1.zip": 19,
+    "Walking-Whale-English-Reading-v1.zip": 2,
+    "Walking-Whale-Graphics-v1.zip": 118,
+    "Walking-Whale-Icon-v1.zip": 27,
+    "Walking-Whale-Illustrations-09.zip": 32,
+    "Walking-Whale-Logo-v1.zip": 8,
+    "Walking-Whale-Logo-v2.zip": 9
+  }
+}

@@ -347,7 +347,7 @@
  }
 })();
 
-/* DR-027. Move one list of links between the rail and a modal. No copy of
+/* Move one list of links between the rail and a modal. No copy of
    the chapter data or permanent global page state is needed. */
 (() => {
   const coarse = matchMedia("(pointer: coarse)");
@@ -359,7 +359,7 @@
     return n;
   }
 
-  // Same profile, pen positions and 22 contours as the chosen A drawing.
+  // The optional contour is allocated only when a comparison requests it.
   function shoreline() {
     const svg = svgNode("svg", {viewBox:"0 0 94 820", preserveAspectRatio:"none", "aria-hidden":"true"});
     svg.classList.add("ww-chapters__shore");
@@ -385,8 +385,12 @@
     const links = Array.from(nav.querySelectorAll("a[href]"));
     if (!links.length) return;
     const first = links[0].hasAttribute("data-ww-surface") ? 0 : 1;
-    const stroke = shoreline();
-    page.prepend(stroke);
+    const settings = root.dataset;
+    settings.wwCut ||= "n2";
+    settings.wwTempo ||= "t2";
+    settings.wwLocator ||= "h1";
+    settings.wwEmblem ||= "k2";
+    let stroke;
     links.forEach((a,i) => {
       a.draggable = false;
       const no = document.createElement("span");
@@ -423,13 +427,13 @@
       animation.pause();
       tracks.push({animation,begin,end});
     }
-    // Optional proofs. One plane, no stagger, no active shore. A drawer
-    // without a cut keeps the original DR-027 choreography and timings.
+    // Animate the entire page as a unit. Read the attributes again on
+    // each opening so a specimen can switch treatments in place.
     const cut = () => root.dataset.wwCut;
     function pace(kind,original) {
       if (!cut()) return original;
       const times = {t1:[220,165,130], t2:[310,215,155], t3:[130,105,90], t4:[0,0,0]};
-      return (times[root.dataset.wwTempo] || times.t1)[kind];
+      return (times[root.dataset.wwTempo] || times.t2)[kind];
     }
     function prepare() {
       if (cut()) {
@@ -439,6 +443,10 @@
         track(page,[{opacity:fade||["n2","n3"].includes(cut())?0:1,transform:fade?"none":origin},
                     {opacity:1,transform:"none"}]);
         return;
+      }
+      if (!stroke) {
+        stroke = shoreline();
+        page.prepend(stroke);
       }
       track(box, [{backgroundColor:"transparent"}, {backgroundColor:getComputedStyle(box).backgroundColor}],0,.91);
       track(page, [{transform:"translateX(124%)"}, {transform:"translateX(0%)"}],0,.89);

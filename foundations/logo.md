@@ -53,10 +53,10 @@
 
 ## 章節導覽的鯨骨
 
-[DR-027](../decisions/DR-027-chapter-navigation.md) 允許在已完整署名的頁面，於重複出現的回頂連結和潮線選單上方單獨顯示主標誌中的鯨骨。用[深藍導覽圖](../assets/mark/walking-whale-navigation-abyss.svg)或[珍珠白導覽圖](../assets/mark/walking-whale-navigation-pearl.svg)。兩份向量檔由工具讀取 B5 × G3 母檔產生。請勿自行裁切字標、改變鯨骨比例或另排一行公司名稱。
+頁面已有完整署名時，可在重複出現的回頂連結單獨顯示主標誌中的鯨骨。用[深藍導覽圖](../assets/mark/walking-whale-navigation-abyss.svg)或[珍珠白導覽圖](../assets/mark/walking-whale-navigation-pearl.svg)。兩份向量檔由工具讀取 B5 × G3 母檔產生。請勿自行裁切字標、改變鯨骨比例或另排一行公司名稱。
 
-- 回頂連結和裝飾圖各有用途。連結要說明目的地，選單內重複的識別圖以空白替代文字處理。
-- 08 的章節列用 136 px 寬的鯨骨，換到窄欄時可縮至 106 px。保留至少半個鯨骨高度的淨空。章節列請直接使用[共用元件](../components/chapter-nav/chapter-nav.prompt.md)。
+- 回頂連結要說明目的地。素頁選單內的頁首只留關閉鍵。
+- 章節列用 136 px 寬的鯨骨，換到窄欄時可縮至 106 px。保留至少半個鯨骨高度的淨空。章節列請直接使用[共用元件](../components/chapter-nav/chapter-nav.prompt.md)。
 - 首次品牌露出、文件署名、提案與合約仍用完整英文字標組合。方形頭像與分頁沿用 B13 × D10。
 
 ## 螢幕與紙本

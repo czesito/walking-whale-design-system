@@ -7,7 +7,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 
 走路鯨魚所有數位輸出的唯一源頭。中文與英文同等重要。
 
-做任何 Walking Whale 的輸出之前先讀這份檔案。規則的出處標在括號裡，例如（DR-014）指 [decisions/DR-014](decisions/DR-014-signature-element.md)。
+先依[任務](foundations/applications.md)找範例和路徑，再讀各項的組裝說明。校樣、訪談、歷程與封存檔不作為組裝依據。
 
 ## 讀取順序
 
@@ -22,10 +22,11 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 | 圖文分欄、圖版與共用圖形 | [版面與圖形規範](foundations/visual-language.md)與[圖文編排](patterns/plate/plate.prompt.md)。依內容決定取景，水線只在適合時出現 |
 | 替服務、初談和案例圖版加色 | [DR-028](decisions/DR-028-illustration-ink.md) 的銅橘只放在圖面重點。人物圖用原印。可用[固定色 SVG](assets/downloads/Walking-Whale-Illustrations-09.zip)。不要把銅橘當作通用動作色 |
 | 畫圖版、用操作或分類圖示 | [圖庫規範](foundations/graphics.md)與[圖形清單](assets/graphics/manifest.json)。P2 留隙、M2 接面、U2 分筆各有用途。新圖示保留原寸 SVG 的筆畫，避免舊 `ww-icon` 覆寫。 |
-| 做英文案例、長文、轉介摘要與工作清單 | 依 [DR-031](decisions/DR-031-reading-and-registers.md) 選排法與操作。可查 [44 件元件手冊](proposals/cis/transfer-12/handbook.md) 核對範例和舊稿。第 12 輪的側欄與其他新提案仍待評。 |
+| 做英文案例、長文、索引、轉介與清單 | [應用規格](foundations/applications.md)、[清單](components/table/table.prompt.md)和[英文閱讀](components/prose/reading-en.html) |
+| 編排初談、提案、報價與簽署頁 | [合作文件](foundations/applications.md#編排合作文件)和[紙本識別](foundations/logo.md) |
 | 設計服務剖面、工具教學、初談索引和資料輸入 | [DR-030](decisions/DR-030-plates-stories-and-fields.md) 說明 D1、L1、G3，S1 與 S3 的情境和搜尋、選項、數量、回應的分工。首頁初談輪播在第一次操作後停止。 |
 | 製作英文前進、確認、連結、訊息與工具欄位 | 依 [DR-029](decisions/DR-029-controls.md) 在 `ww-controls` 內用[分筆與落款](components/button/button.prompt.md)、[嵌題與就地改正](components/form/form.prompt.md)。線條的慢收可以中斷。 |
-| 設計有章節的首頁，或從服務連到案例 | [章節導覽](components/chapter-nav/chapter-nav.prompt.md)、[故事切換](components/story-switch/story-switch.prompt.md)和[案例標籤](components/project-meta/project-meta.prompt.md)。章名排得下的寬桌機用整列，觸控平板和窄欄只在右上角提供 A 潮線入口。詳見 [DR-027](decisions/DR-027-chapter-navigation.md) |
+| 設計有章節的首頁，或從服務連到案例 | [章節導覽](components/chapter-nav/chapter-nav.prompt.md)、[故事切換](components/story-switch/story-switch.prompt.md)和[案例標籤](components/project-meta/project-meta.prompt.md)。章名排得下的寬桌機用整列，觸控平板和窄欄只在右上角提供素頁入口。用預設值，關閉鍵放在頁首，目前章名加底線 |
 | 放品牌頭像、分頁或主畫面圖示 | [DR-025 小圖規範](foundations/logo.md#頭像與分頁小圖)與[引用範例](tools/icon/USAGE.md)。共用 `assets/icon/` 的 B13 × D10 方形稿。保留全幅和全部骨節，依底色選用深藍或珍珠白。 |
 | 選顏色或字體 | [foundations/color.md](foundations/color.md)、[foundations/typography.md](foundations/typography.md)。只能用 token，不能自己調色 |
 | 改系統本身 | [README.md](README.md) 的「修改」與 [decisions/](decisions/README.md) |
@@ -36,19 +37,17 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 
 ```html
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>頁面標題 · 走路鯨魚</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<title>Page title · Walking Whale</title>
+<link rel="stylesheet" href="css/reading-fonts.css">
 <link rel="stylesheet" href="dist/ww.css">
 </head>
-<body>
-<a class="ww-skip-link" href="#main">跳到主要內容</a>
-<!-- components/topbar -->
+<body class="ww-controls">
+<a class="ww-skip-link" href="#main">Skip to content</a>
+<!-- components/chapter-nav -->
 <main id="main">
   <div class="ww-container"><!-- patterns/hero：直接放在容器裡，不包 ww-section --></div>
   <section class="ww-section" id="services"><div class="ww-container"><!-- 每個區塊：section-opener 加內容 --></div></section>
@@ -59,7 +58,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 </html>
 ```
 
-字體也可以改成連結 `css/fonts.css`，內容相同。英文頁把 `lang` 改成 `en`。同一頁混用兩種語言時，在換語言的元素上設定 `lang`，字體、行高、字距會自動切換（DR-006）。
+英文閱讀區加 `lang="en"` 與 `ww-reading`。控制項用 `ww-controls`，標題、正文與操作字各有用途。繁體中文頁面改用 `lang="zh-Hant"`，載入 `css/fonts.css`。混排時同時載入所需字型，在換語言的區塊標示 `lang`。單用 `lang` 不會啟用英文閱讀排印。
 
 ### 英文文章和案例
 
@@ -100,11 +99,11 @@ node scripts/copy-lint.mjs page.html
 
 ### 視覺
 
-- 視覺語言是 B1 標本卡：1px 細線、2px 圓角、可引用的單位加 2px Abyss 頂邊、編號與中繼資料用等寬字（DR-013）。卡片不用陰影。
+- 先用 [版面與圖形規範](foundations/visual-language.md) 決定留白和取景。紙卡保留細線和小圓角，卡片不用陰影。
 - 招牌元素是**耳塞年層**（`ww-layers`），只在承載資訊時出現：讀者正在進行的步驟（最多 7 步）、頁碼、閱讀進度、時間軸。不可以當裝飾，狀態一定同時寫成文字（DR-014）。介紹一個固定流程（例如合作的三個階段）不算進度，用 `steps` 模式。
-- 標題下方用 38×4 的 Bone 短線 `ww-rule`，它不是招牌元素（DR-014）。
-- 一個畫面最多一個 `ww-btn--primary`，第一個畫面的 primary 屬於 Hero，所以 topbar 的按鈕用 secondary。`ww-btn--signal` 一頁最多一次。
-- 引線標註用 L2 斜引線加托線，寫成一個 viewBox 寬 1200 的 SVG（DR-015）。
+- 新文章靠題記與留白分節。已有短線的頁面可沿用 38 × 4 的 Bone 色 `ww-rule`。
+- 英文前進和送出用分筆，確認才用落款，內文連結保留底線。沿用 `ww-btn` 的畫面最多一個 `ww-btn--primary`，`ww-btn--signal` 一頁最多一次。
+- 服務剖面與教學圖版先拆兩版，用短引線和書旁小註。靜態圖解需要把文字帶到圖外時，再採斜線接托線。
 - Logo 不重排、不拉伸、不加效果。淺色底用 `-abyss`，Abyss 底用 `-pearl`，黑白印刷用 `-black`。見 [Logo 規格](foundations/logo.md)。
 - 中文強調用字重加 Tidal 色，絕不用斜體（DR-007）。`<em>` 與 `ww-em` 會自動處理。
 
@@ -141,12 +140,13 @@ node scripts/copy-lint.mjs page.html
 | 文章 | `prose`、`toc`、`article-list`、`filter` |
 | 表單 | `form`（input、textarea、select、checkbox、radio、switch、驗證狀態） |
 | 狀態 | `loading`、`empty`、`error`、`toast` |
-| 頁框 | `topbar`、`drawer`、`footer` |
-| 頁面模式 | `hero`、`section-opener`、`services`、`steps`、`case-list`、`team`、`cta`、`contact` |
+| 頁框 | `chapter-nav`、`topbar`、`drawer`、`footer` |
+| 案例與切換 | `project-meta`、`story-switch` |
+| 頁面模式 | `waterline`、`folio`、`plate`、`hero`、`section-opener`、`services`、`steps`、`case-list`、`team`、`cta`、`contact` |
 | 簡報（slides/） | `deck`（引擎）、`cover`、`agenda`、`section`、`statement`、`evidence`、`side`、`stats`、`grid`、`compare`、`flow`、`screen`、`chart`、`quote`、`image`、`next`、`end`、`interact` |
 
 所有元件與模式的中英渲染：`specimens/components.html`。範例簡報：`dist/deck-zh.html`、`dist/deck-en.html`。
 
-## 還沒有的東西
+## 組裝邊界
 
-目前不涵蓋：深色模式、文件模板、產品介面元件（資料表格、儀表板）、Modal、AI agent 的對話語氣。簡報裡的 SVG 圖表見 slides/chart，網頁上還沒有圖表元件。遇到這些需求時，說明系統尚未涵蓋，用最接近的元件做，並列出缺口。範圍見 [specs/2026-10-07-v0.1-scope-spec.md](specs/2026-10-07-v0.1-scope-spec.md)。
+元件提供標記、樣式與指定的瀏覽器互動。引用文件時區分已定的排版規則、可取用的檔案與要由使用端接上的功能。交易、權限、實際聯絡、AI 對話與資料儲存需由產品提供。深色閱讀頁只支援指定配色。

@@ -6,16 +6,16 @@ Writes <out-dir>/project/… in the layout the Design System artifact type expec
 current SVGs. Only registered uploads are listed in BLOBS. Publish the folder with the Artifact tool
 (root = <out-dir>, file_path = <out-dir>/project/design-system.json, files = every other path).
 """
-import base64, json, os, re, datetime, shutil, sys
+import base64, json, os, re, datetime, shutil, subprocess, sys
 from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.normpath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(sys.argv[1], "project")
-GH = "https://github.com/czesito/walking-whale-design-system/blob/main/"
-SHA = os.popen(f"git -C {R} rev-parse --short HEAD").read().strip()
+SHA = subprocess.check_output(["git", "-C", R, "rev-parse", "HEAD"], text=True).strip()
+GH = f"https://github.com/czesito/walking-whale-design-system/blob/{SHA}/"
 VERSION = json.load(open(os.path.join(R, "package.json"), encoding="utf-8"))["version"]
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
 
 # DR-021 and DR-025. Never resolve new artwork through a superseded upload.
 LOGOS = (
@@ -25,6 +25,8 @@ LOGOS = (
     "mark/walking-whale-mark-abyss.svg",
     "mark/walking-whale-mark-pearl.svg",
     "mark/walking-whale-mark-bone.svg",
+    "mark/walking-whale-navigation-abyss.svg",
+    "mark/walking-whale-navigation-pearl.svg",
     "icon/walking-whale-icon-abyss.svg",
     "icon/walking-whale-icon-pearl.svg",
 )
@@ -82,10 +84,16 @@ def stack(v): return ", ".join(f'"{f}"' if " " in f else f for f in v)
 fam = {k: stack(t["$value"]) for (k,), t in leaves(T["font"]["family"]) if isinstance(t["$value"], list)}
 zfam = {k: stack(t["$value"]) for (k,), t in leaves(ZH["font"]["family"]) if isinstance(t.get("$value"), list)}
 families = {"display": fam["display"], "body": fam["body"], "ui": fam["ui"], "mono": fam["mono"],
+            "reading-display": stack(T["reading"]["family"]["display"]["$value"]),
+            "reading-body": stack(T["reading"]["family"]["body"]["$value"]),
             "display-zh": zfam.get("display", fam["display"]), "body-zh": zfam.get("body", fam["body"]), "ui-zh": zfam.get("ui", fam["ui"])}
 EN_HERO = "We work with people before we work on systems"
 ZH_HERO = "先與人同行，再著手系統"
 groups = [
+ {"name": "Reading titles", "family": "reading-display", "styles": [
+   {"name": "reading-h1", "fontSize": "3rem", "lineHeight": 1.18, "letterSpacing": "0em", "fontWeight": 400, "sample": "What we notice", "usage": T["reading"]["size"]["h1"]["$value"]}]},
+ {"name": "Reading text", "family": "reading-body", "styles": [
+   {"name": "reading-body", "fontSize": T["font"]["size"]["body"]["$value"], "lineHeight": 1.62, "letterSpacing": "0em", "fontWeight": 400, "sample": "We start with a question.", "usage": "English reading on a 52 ch measure."}]},
  {"name": "Display", "family": "display", "styles": [
    {"name": "hero", "fontSize": "4.6rem", "lineHeight": 1.0, "letterSpacing": "-0.03em", "fontWeight": 500, "sample": EN_HERO, "usage": "ww-hero. Fluid: clamp(2.6rem, 7vw, 4.6rem). Once per page."},
    {"name": "h1", "fontSize": "3rem", "lineHeight": 1.15, "letterSpacing": "-0.01em", "fontWeight": 500, "sample": "Why we talk about process first", "usage": "Page titles. Fluid: clamp(2rem, 5vw, 3rem)."},
@@ -110,7 +118,7 @@ groups = [
    {"name": "kicker-zh", "family": "ui-zh", "fontSize": "0.8125rem", "lineHeight": 1.6, "letterSpacing": "0.12em", "fontWeight": 500, "sample": "我們做什麼", "usage": "ww-kicker under :lang(zh): UI face, no case change, 13px minimum."}]},
 ]
 tokens = {"name": "Walking Whale", "version": 1,
-  "meta": {"source": "github", "repo": "czesito/walking-whale-design-system", "ref": f"main@{SHA}", "paths": {"tokens": ["tokens/tokens.json", "tokens/lang-zh.json"], "assets": ["assets/"], "docs": ["SKILL.md", "content/", "foundations/", "components/", "patterns/", "slides/"]}, "synced": NOW[:10]},
+  "meta": {"source": "github", "repo": "czesito/walking-whale-design-system", "ref": SHA, "paths": {"tokens": ["tokens/tokens.json", "tokens/lang-zh.json"], "assets": ["assets/"], "docs": ["SKILL.md", "content/", "foundations/", "components/", "patterns/", "slides/"]}, "synced": NOW[:10]},
   "color": {"themes": [{"id": "light", "name": "Light"}], "tokens": colors},
   "type": {"fonts": [], "families": families, "groups": groups},
   "spacing": {"tokens": spacing}, "radius": {"tokens": radius},
@@ -122,16 +130,19 @@ w("tokens.json", json.dumps(tokens, ensure_ascii=False, indent=2) + "\n")
 w("components/bundle.css", open(f"{R}/dist/ww.css", encoding="utf-8").read())
 
 # ---------------- components and patterns
-NAMES = {"layout": "Layout", "type": "Type", "logo": "Logo", "kicker": "Kicker", "rule-accent": "RuleAccent", "motion": "Motion", "layers": "Layers",
+NAMES = {"chapter-nav": "ChapterNav", "story-switch": "StorySwitch", "project-meta": "ProjectMeta",
+ "layout": "Layout", "type": "Type", "logo": "Logo", "kicker": "Kicker", "rule-accent": "RuleAccent", "motion": "Motion", "layers": "Layers",
  "button": "Button", "card": "Card", "chip": "Chip", "status-badge": "StatusBadge", "pull-quote": "PullQuote", "callout": "Callout", "tldr": "Tldr",
  "stat": "Stat", "table": "Table", "code": "Code", "figure": "Figure", "prose": "Prose", "toc": "Toc", "article-list": "ArticleList", "filter": "Filter",
  "form": "Form", "loading": "Loading", "empty": "EmptyState", "error": "ErrorState", "toast": "Toast", "topbar": "Topbar", "drawer": "Drawer", "footer": "Footer",
  "hero": "Hero", "waterline": "Waterline", "folio": "Folio", "plate": "Plate", "section-opener": "SectionOpener", "services": "Services", "steps": "Steps", "case-list": "CaseList", "team": "Team", "cta": "Cta", "contact": "Contact"}
-GROUP = {**{k: "Foundations" for k in ["layout", "type", "motion"]}, **{k: "Brand" for k in ["logo", "kicker", "rule-accent", "layers"]}, "button": "Actions",
+GROUP = {"chapter-nav": "Page frame", "story-switch": "Article", "project-meta": "Content",
+ **{k: "Foundations" for k in ["layout", "type", "motion"]}, **{k: "Brand" for k in ["logo", "kicker", "rule-accent", "layers"]}, "button": "Actions",
  **{k: "Content" for k in ["card", "chip", "status-badge", "pull-quote", "callout", "tldr", "stat", "table", "code", "figure"]},
  **{k: "Article" for k in ["prose", "toc", "article-list", "filter"]}, "form": "Forms", **{k: "Feedback" for k in ["loading", "empty", "error", "toast"]},
  **{k: "Page frame" for k in ["topbar", "drawer", "footer"]}}
-HEIGHT = {"layout": 520, "type": 520, "logo": 360, "kicker": 220, "rule-accent": 200, "motion": 420, "layers": 520, "button": 360, "card": 300, "chip": 140,
+HEIGHT = {"chapter-nav": 310, "story-switch": 480, "project-meta": 160,
+ "layout": 520, "type": 520, "logo": 360, "kicker": 220, "rule-accent": 200, "motion": 420, "layers": 520, "button": 360, "card": 300, "chip": 140,
  "status-badge": 100, "pull-quote": 260, "callout": 360, "tldr": 240, "stat": 220, "table": 320, "code": 260, "figure": 900, "prose": 640, "toc": 260,
  "article-list": 480, "filter": 120, "form": 980, "loading": 220, "empty": 260, "error": 260, "toast": 160, "topbar": 120, "drawer": 560, "footer": 320,
  "hero": 560, "waterline": 600, "folio": 480, "plate": 480, "section-opener": 420, "services": 420, "steps": 360, "case-list": 560, "team": 520, "cta": 300, "contact": 560}
@@ -148,11 +159,23 @@ def blobify(html):
     return re.sub(r"\.\./\.\./assets/([\w./-]+\.svg)", rep, html)
 
 def zh_part(html):
+    if "<!-- sample-zh -->" in html:
+        return html.split("<!-- sample-zh -->", 1)[1].split("<!-- end-sample -->", 1)[0].strip()
     a = html.index('<p class="ww-lang-label">zh-Hant</p>') + len('<p class="ww-lang-label">zh-Hant</p>')
     b = html.index('<section class="ww-stack" lang="en">')
     part = html[a:b].rstrip()
     assert part.endswith("</section>")
     return part[: -len("</section>")].strip()
+
+def relink(md, src_path):
+    base = os.path.dirname(src_path)
+    def rep(m):
+        text, href = m.group(1), m.group(2)
+        if re.match(r"^(https?:|mailto:|#)", href): return m.group(0)
+        path, _, frag = href.partition("#")
+        target = Path(os.path.normpath(os.path.join(base, path))).as_posix() if path else src_path
+        return f"[{text}]({GH}{target}{('#' + frag) if frag else ''})"
+    return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", rep, md)
 
 for dir_ in ["components", "patterns"]:
     for item in json.load(open(f"{R}/{dir_}/index.json", encoding="utf-8"))["items"]:
@@ -172,23 +195,15 @@ for dir_ in ["components", "patterns"]:
         prompt = open(f"{R}/{dir_}/{n}/{n}.prompt.md", encoding="utf-8").read().split("\n", 1)[1].lstrip()
         readme = (f"# {comp}\n\n{item['use']}。\n\n"
                   f"英文範例與完整的中英對照見 repo 的 `{dir_}/{n}/{n}.html`；樣式在 `components/bundle.css`（即 repo 的 `dist/ww.css`）。\n\n{prompt}")
-        w(f"components/{comp}/README.md", readme)
+        w(f"components/{comp}/README.md", relink(readme, f"{dir_}/{n}/{n}.prompt.md"))
 
 # ---------------- brand book sections from the repo docs, links pointed at GitHub
-def relink(md, src_path):
-    base = os.path.dirname(src_path)
-    def rep(m):
-        text, href = m.group(1), m.group(2)
-        if re.match(r"^(https?:|mailto:|#)", href): return m.group(0)
-        path, _, frag = href.partition("#")
-        target = Path(os.path.normpath(os.path.join(base, path))).as_posix() if path else src_path
-        return f"[{text}]({GH}{target}{('#' + frag) if frag else ''})"
-    return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", rep, md)
 SECTIONS = [("01-brand.md", "content/brand.md"), ("02-services.md", "content/services.md"), ("03-voice.md", "content/voice.md"),
   ("04-writing-zh-tw.md", "content/zh-tw.md"), ("05-writing-en.md", "content/en.md"), ("06-color.md", "foundations/color.md"),
   ("07-color-contrast.md", "foundations/color-contrast.md"), ("08-typography.md", "foundations/typography.md"), ("09-space.md", "foundations/space.md"),
   ("10-motion.md", "foundations/motion.md"), ("11-accessibility.md", "foundations/accessibility.md"), ("12-logo.md", "foundations/logo.md"),
-  ("13-decisions.md", "decisions/README.md")]
+  ("13-applications.md", "foundations/applications.md"), ("15-visual-language.md", "foundations/visual-language.md"),
+  ("16-graphics.md", "foundations/graphics.md")]
 for dst, src in SECTIONS:
     md = open(f"{R}/{src}", encoding="utf-8").read()
     md = re.sub(r"^<!--.*?-->\s*", "", md, flags=re.S)
@@ -198,7 +213,7 @@ for dst, src in SECTIONS:
     w(dst, relink(md, src))
 
 # Slides (DR-019): not in bundle.css. The section points at the self-contained sample decks in the repo.
-RAW = "https://raw.githubusercontent.com/czesito/walking-whale-design-system/main/"
+RAW = f"https://raw.githubusercontent.com/czesito/walking-whale-design-system/{SHA}/"
 deck_doc = open(f"{R}/slides/deck/deck.prompt.md", encoding="utf-8").read().split("\n", 1)[1].lstrip()
 rows = "\n".join(f"| `{i['name']}` | {i['zh']} {i['en']} | {i['use']} |" for i in json.load(open(f"{R}/slides/index.json", encoding="utf-8"))["items"])
 w("14-slides.md", relink(f"""# 簡報
@@ -225,9 +240,11 @@ w("assets/Logos/README.md", """# Logos
 | walking-whale-wordmark-stacked-abyss.svg | Abyss | 頁首、頁尾、封面與提案，淺色底 |
 | walking-whale-wordmark-stacked-pearl.svg | Pearl | 深藍底 |
 | walking-whale-wordmark-stacked-black.svg | 純黑 | 報價單與合約 |
-| walking-whale-mark-abyss.svg | Abyss | 骨架標誌單獨使用、案例圖版 |
-| walking-whale-mark-pearl.svg | Pearl | 骨架標誌，Abyss 底 |
-| walking-whale-mark-bone.svg | Bone（ww-color-bone） | 引線標註的底圖等低調用途；不可當主要標誌 |
+| walking-whale-navigation-abyss.svg | Abyss | 已完整署名時用於重複導覽的回頂連結 |
+| walking-whale-navigation-pearl.svg | Pearl | 深色底的回頂連結 |
+| walking-whale-mark-abyss.svg | Abyss | 舊文件引用 |
+| walking-whale-mark-pearl.svg | Pearl | 舊文件引用 |
+| walking-whale-mark-bone.svg | Bone（ww-color-bone） | 舊文件引用 |
 | walking-whale-icon-abyss.svg | Abyss | B13 × D10 頭像和分頁小圖，淺色底 |
 | walking-whale-icon-pearl.svg | Pearl | B13 × D10 頭像和分頁小圖，深藍底 |
 

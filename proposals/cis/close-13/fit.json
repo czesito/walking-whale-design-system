@@ -1,0 +1,234 @@
+{
+  "chromium": {
+    "base": {
+      "bad": [],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 64,
+        "contentHeight": 67
+      },
+      "font": "\"Cormorant Garamond\", \"Noto Serif TC\", Georgia, \"Times New Roman\", serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 602,
+        "contentHeight": 602
+      }
+    },
+    "titles": {
+      "bad": [
+        "screen"
+      ],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 128,
+        "contentHeight": 131
+      },
+      "font": "Marcellus, serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 538,
+        "contentHeight": 556
+      }
+    },
+    "text": {
+      "bad": [],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 64,
+        "contentHeight": 67
+      },
+      "font": "\"Cormorant Garamond\", \"Noto Serif TC\", Georgia, \"Times New Roman\", serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 602,
+        "contentHeight": 602
+      }
+    },
+    "both": {
+      "bad": [
+        "screen"
+      ],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 128,
+        "contentHeight": 131
+      },
+      "font": "Marcellus, serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 538,
+        "contentHeight": 556
+      }
+    },
+    "fit": {
+      "bad": [],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 64,
+        "contentHeight": 67
+      },
+      "font": "Marcellus, serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 602,
+        "contentHeight": 602
+      }
+    }
+  },
+  "webkit": {
+    "base": {
+      "bad": [],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 63,
+        "contentHeight": 63
+      },
+      "font": "\"Cormorant Garamond\", \"Noto Serif TC\", Georgia, \"Times New Roman\", serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 603,
+        "contentHeight": 603
+      }
+    },
+    "titles": {
+      "bad": [
+        "screen"
+      ],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 126,
+        "contentHeight": 126
+      },
+      "font": "Marcellus, serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 540,
+        "contentHeight": 557
+      }
+    },
+    "text": {
+      "bad": [],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 63,
+        "contentHeight": 63
+      },
+      "font": "\"Cormorant Garamond\", \"Noto Serif TC\", Georgia, \"Times New Roman\", serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 603,
+        "contentHeight": 603
+      }
+    },
+    "both": {
+      "bad": [
+        "screen"
+      ],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 126,
+        "contentHeight": 126
+      },
+      "font": "Marcellus, serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 540,
+        "contentHeight": 557
+      }
+    },
+    "fit": {
+      "bad": [],
+      "stage": {
+        "width": 1500,
+        "contentWidth": 1500,
+        "height": 1000,
+        "contentHeight": 1000
+      },
+      "title": {
+        "width": 1180,
+        "contentWidth": 1180,
+        "height": 63,
+        "contentHeight": 63
+      },
+      "font": "Marcellus, serif",
+      "body": {
+        "width": 1308,
+        "contentWidth": 1308,
+        "height": 603,
+        "contentHeight": 603
+      }
+    }
+  }
+}
