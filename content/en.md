@@ -1,7 +1,7 @@
 # English writing
 
 > Applies to everything Walking Whale publishes in English: website, proposals, decks, documents, social posts, email.
-> The base is *The Chicago Manual of Style* (18th edition) with Merriam-Webster for spelling. This file records only Walking Whale's choices and exceptions (DR-009). Voice is in [voice.md](voice.md); terms to use and avoid are in [glossary.csv](glossary.csv).
+> The base is *The Chicago Manual of Style* (18th edition) with Merriam-Webster for spelling. This file records only Walking Whale's choices and exceptions. Voice is in [voice.md](voice.md); terms to use and avoid are in [glossary.csv](glossary.csv).
 
 ## Spelling and capitalization
 
@@ -45,6 +45,14 @@
 1. Write as we (Walking Whale) to you (the reader or their team).
 2. In marketing and proposals, call clients partners, teams or founders, never users or customers. Product UI may say users when it refers to accounts.
 3. Write each person's name the way they write it themselves.
+
+## Describing the work
+
+1. Prefer *bespoke* when introducing systems we design with a partner. Use it once, next to what we build. Follow it with a decision the two teams make together.
+2. *Custom* is still useful in a technical description of a specific part, such as a custom import script. *Customize* is a verb. Use it when someone can change something in a product, such as “Customize your dashboard.”
+3. Use *partners* for the people we build with. Give each side a part in the story. Describe what someone noticed, which assumption changed and how the work happens now.
+4. A person can start a conversation with an example from their day. A technical brief can come later. When a question calls for a commitment or sensitive details, leave a direct route to a person.
+5. Describe ongoing work as a mutual intention. The scope and duration of support belong in the agreement. Identify hypothetical examples as such. Only attribute a quotation or result to a partner when the source and permission are clear.
 
 ## Lists and links
 

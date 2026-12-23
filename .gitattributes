@@ -1,0 +1,13 @@
+# Generated bundles and signed SVG sources must match on every checkout.
+* text=auto eol=lf
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.pdf binary
+*.png binary
+*.ttf binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.zip binary

@@ -6,5 +6,5 @@
 .ww-end__contact dt { font-family: var(--ww-font-family-mono); font-size: var(--ww-font-size-sm); letter-spacing: 0; color: var(--ww-color-text-muted); }
 .ww-end__contact dd { margin: 0; }
 .ww-on-dark .ww-end__contact dt { color: var(--ww-color-text-on-dark-label); }
-.ww-end__brand { display: block; height: 44px; width: auto; color: var(--ww-color-text-primary); }
+.ww-end__brand { display: block; width: 300px; height: auto; color: var(--ww-color-text-primary); }
 .ww-on-dark .ww-end__brand { color: var(--ww-color-text-on-dark); }

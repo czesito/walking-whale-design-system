@@ -81,3 +81,170 @@
 }
 .ww-link--arrow:hover { text-decoration: underline; }
 .ww-on-dark .ww-link { color: var(--ww-color-text-on-dark); }
+
+/* DR-028. Opt-in studies. Use a visible verb on the forward action.
+   The U2 arrow is unchanged. Its leader remains clear of the arrow's split. */
+.ww-action,.ww-confirm,.ww-dispatch {
+  appearance: none; box-sizing: border-box; min-height: 44px; min-width: 44px;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  cursor: pointer; border: 0; border-radius: 0; margin: 0; padding: 0; touch-action: manipulation;
+  font: 400 1rem/1.44 var(--ww-font-family-ui); letter-spacing: 0;
+  color: var(--ww-color-abyss); background: transparent; text-decoration: none;
+}
+:is(.ww-action,.ww-confirm,.ww-dispatch)[hidden] { display: none !important; }
+.ww-action {
+  --action-line: var(--ww-color-tidal); gap: .9rem; text-align: start; max-width: 100%; padding-block: .55rem;
+}
+.ww-action__lead {
+  position: relative; display: inline-flex; flex: none; width: 51px; height: 24px;
+  align-items: center; justify-content: end; color: var(--action-line,var(--ww-color-tidal));
+}
+.ww-action__lead>span {
+  position: absolute; height: 1.5px; inset: calc(50% - .75px) 23px auto 2px; background: currentColor;
+  transform-origin: right; transition: transform .54s cubic-bezier(.2,.7,.24,1);
+}
+.ww-action__lead::before { content: ""; position: absolute; left: 0; width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+.ww-action__lead svg { display: block; flex: none; width: 24px; height: 24px; }
+.ww-action__lead .ww-action__join { display: none; }
+.ww-action .ww-action__lead,.ww-dispatch .ww-action__lead {
+  transition: transform .54s cubic-bezier(.2,.7,.24,1);
+}
+.ww-action:where(:hover,:focus-visible) .ww-action__lead { transform: translateX(4px); }
+.ww-action:where(:hover,:focus-visible) .ww-action__lead>span { transform: scaleX(.81); }
+.ww-action:active .ww-action__lead { transform: translateX(1px); transition-duration: .11s; }
+.ww-confirm {
+  background: var(--ww-color-abyss); color: var(--ww-color-pearl); padding: .72rem 1.12rem; min-height: 50px;
+  gap: 1.24rem; font-weight: 500; text-align: start; transition: background-color var(--ww-motion-duration-instant) var(--ww-motion-ease);
+}
+.ww-confirm__end { display: inline-flex; position: relative; align-items: center; flex: none; justify-content: end; }
+.ww-confirm:hover { background: var(--ww-color-tidal); }
+.ww-confirm:active { background: var(--ww-color-abyss-raised); }
+.ww-confirm:active .ww-confirm__end { transform: translateY(1px); }
+a.ww-reference {
+  color: var(--ww-color-tidal); font: inherit; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: .21em; text-decoration-skip-ink: auto; text-decoration-color: currentColor;
+}
+a.ww-reference:hover { color: var(--ww-color-abyss); text-decoration-thickness: 2px; }
+.ww-dispatch { --action-line: currentColor; width: 48px; }
+.ww-dispatch .ww-action__lead { width: 42px; justify-content: end; }
+.ww-dispatch__name { display: none; }
+.ww-dispatch .ww-action__lead::before { transition: opacity .3s; }
+.ww-dispatch:disabled .ww-action__lead>span { transform: scaleX(0); }
+.ww-dispatch:disabled .ww-action__lead::before { opacity: 0; }
+.ww-dispatch:disabled .ww-action__lead { transform: translateX(-8px); }
+:is(.ww-dispatch,.ww-confirm,.ww-action):disabled { color: var(--ww-color-slate); cursor: default; }
+.ww-confirm:disabled { background: var(--ww-color-sediment); }
+:is(.ww-confirm,.ww-action,.ww-dispatch)[aria-busy="true"] { cursor: progress; }
+:is(.ww-action,.ww-confirm,.ww-dispatch,a.ww-reference):focus-visible {
+  outline: 2px solid var(--ww-color-tidal); outline-offset: 3px;
+}
+:is(.ww-on-dark,.ww-fw__dark) .ww-action { color: var(--ww-color-pearl); --action-line: var(--ww-color-surface); }
+:is(.ww-on-dark,.ww-fw__dark) .ww-confirm { background: var(--ww-color-pearl); color: var(--ww-color-abyss); }
+:is(.ww-on-dark,.ww-fw__dark) .ww-confirm:where(:hover,:active) { background: var(--ww-color-sediment); }
+:is(.ww-on-dark,.ww-fw__dark) .ww-reference { color: var(--ww-color-surface); }
+:is(.ww-on-dark,.ww-fw__dark) :is(.ww-action,.ww-confirm,.ww-dispatch,.ww-reference):focus-visible { outline-color: var(--ww-color-pearl); }
+@media(prefers-reduced-motion:reduce) {
+  :is(.ww-action,.ww-confirm,.ww-dispatch),:is(.ww-action,.ww-dispatch) .ww-action__lead,
+  .ww-action__lead>span,.ww-dispatch .ww-action__lead::before { transition: none; }
+  .ww-action .ww-action__lead,.ww-action .ww-action__lead>span,.ww-confirm:active .ww-confirm__end { transform: none; }
+}
+@media(forced-colors:active) {
+  .ww-confirm,.ww-action__lead>span { border: 1px solid ButtonText; }
+  .ww-action__lead::before { background: ButtonText; }
+  .ww-reference { text-decoration: underline; }
+}
+
+/* DR-029. N0, C1, L0, and the same split arrow for the two message inputs.
+   .ww-controls opts in. Older comparison pages retain their original ink. */
+.ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead {
+  width: 24px; justify-content: center; transition-duration: var(--ww-motion-duration-settle);
+}
+.ww-controls .ww-action__lead::before,
+.ww-controls .ww-action__lead>span,.ww-controls .ww-action__join { display: none; }
+.ww-controls .ww-dispatch .ww-action__lead { transform: none; }
+.ww-controls .ww-dispatch:enabled:where(:hover,:focus-visible) .ww-action__lead { transform: translateX(3px); }
+.ww-controls :is(.ww-action,.ww-dispatch):active .ww-action__lead { transform: translateX(1px); transition-duration: var(--ww-motion-duration-press); }
+.ww-controls .ww-confirm .ww-confirm__end { transition: transform var(--ww-motion-duration-settle) var(--ww-motion-settling); }
+.ww-controls .ww-confirm:active .ww-confirm__end { transition-duration: var(--ww-motion-duration-press); }
+.ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm)[aria-disabled="true"] { cursor: progress; }
+@media(prefers-reduced-motion: reduce) {
+  .ww-controls :is(.ww-action,.ww-dispatch) .ww-action__lead,.ww-controls .ww-confirm .ww-confirm__end {
+    transition: none; transform: none !important;
+  }
+}
+
+/* Forward, commit and dispatch have the same immediate press, with a slower release.
+   These selectors work without the optional page wrapper. */
+:is(.ww-action,.ww-dispatch) .ww-action__lead:not(:has(>span)) {
+  width: 24px;
+  justify-content: center;
+  transition: transform var(--ww-motion-duration-settle) var(--ww-motion-settling);
+}
+:is(.ww-action,.ww-dispatch) .ww-action__lead:not(:has(>span))::before { display: none; }
+:is(.ww-action,.ww-dispatch):active .ww-action__lead:not(:has(>span)) { transition-duration: var(--ww-motion-duration-press); }
+.ww-controls button.ww-confirm { color: var(--ww-color-pearl); }
+:is(.ww-controls .ww-on-dark,.ww-controls .ww-fw__dark,.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark) button.ww-confirm { color: var(--ww-color-abyss); }
+.ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm):is(:disabled,[aria-disabled=true]) {
+  cursor: not-allowed;
+  color: var(--ww-color-slate);
+}
+.ww-controls .ww-confirm:is(:disabled,[aria-disabled=true]):not([aria-busy=true]) {
+  background: var(--ww-color-mist);
+  box-shadow: inset 0 0 0 1px var(--ww-color-border-control);
+}
+.ww-controls button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-pearl);
+  background: var(--ww-color-abyss);
+  cursor: progress;
+}
+:is(.ww-on-dark,.ww-fw__dark) .ww-controls button.ww-confirm[aria-busy=true],
+.ww-controls :is(.ww-on-dark,.ww-fw__dark) button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-abyss);
+  background: var(--ww-color-pearl);
+}
+:is(.ww-on-dark,.ww-fw__dark) :is(.ww-action,.ww-dispatch):is(:disabled,[aria-disabled=true]) {
+  color: var(--ww-color-surface);
+}
+:is(.ww-action,.ww-confirm,.ww-dispatch):is(:disabled,[aria-disabled=true],[aria-busy=true]) :is(.ww-action__lead,.ww-confirm__end) {
+  transform: none !important;
+  transition: none;
+}
+.ww-controls .ww-btn--sm, .ww-controls :is(a,button).ww-chip { min-height: 44px; }
+.ww-controls .ww-btn--sm.ww-btn--icon { width: 44px; }
+.ww-controls button.ww-chip { min-width: 44px; }
+.ww-controls .ww-link:not(.ww-link--quiet) { color: var(--ww-color-tidal); }
+.ww-controls .ww-on-dark .ww-link { color: var(--ww-color-pearl); }
+.ww-controls button.ww-confirm { white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+@media (hover: none) {
+  .ww-controls :is(.ww-action,.ww-dispatch):not(:active,:focus-visible) .ww-action__lead { transform: none; }
+}
+:is(.ww-controls .ww-on-dark,.ww-controls .ww-fw__dark,.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark,.ww-on-dark .ww-controls,.ww-fw__dark .ww-controls)
+button.ww-confirm:is(:disabled,[aria-disabled=true]):not([aria-busy=true]) {
+  color: var(--ww-color-surface);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ww-color-tidal);
+}
+:is(.ww-controls.ww-on-dark,.ww-controls.ww-fw__dark) button.ww-confirm[aria-busy=true] {
+  color: var(--ww-color-abyss);
+  background: var(--ww-color-pearl);
+}
+@media (forced-colors: active) {
+  .ww-controls :is(.ww-action,.ww-dispatch,.ww-confirm):is(:disabled,[aria-disabled=true]) {
+    color: GrayText !important;
+    border: 1px solid GrayText;
+  }
+}
+
+/* Local toggles and disclosure controls. */
+.ww-press {
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; padding:.46rem .1rem;
+  gap:.46rem; background:none; color:var(--ww-color-tidal); border:0; min-height:44px; min-width:44px;
+  font:500 .9375rem/1.52 var(--ww-font-family-ui); text-align:start; text-decoration-thickness:1px;
+  text-underline-offset:.36rem; cursor:pointer; transition:color var(--ww-motion-duration-instant);
+}
+.ww-press:is(:hover,[aria-pressed="true"],[aria-expanded="true"]) { color:var(--ww-color-abyss); text-decoration:underline; }
+.ww-press[aria-pressed="true"] { text-decoration-thickness:2px; }
+.ww-press:disabled { color:var(--ww-color-slate); cursor:not-allowed; text-decoration:none; }
+.ww-chapters--dark .ww-press,.ww-on-dark .ww-press { color:var(--ww-color-surface); }
+.ww-press svg { flex:none; }
+.ww-press[aria-pressed=true] svg { color:inherit; }

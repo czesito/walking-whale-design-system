@@ -2,11 +2,11 @@
 
 ## 何時使用
 
-- 每一個公開頁面的最上方。
+- 既有頁面和一般站點導覽。若需要全列章名與素頁選單的章節導覽，請整組採用 [chapter-nav](../chapter-nav/chapter-nav.prompt.md)。本頁的 860 px 斷點只用於舊版頂欄。
 
 ## 何時不用
 
-- 產品內頁的工具列。v0.1 不涵蓋產品介面。
+- 產品內頁的工具列。頁面導覽與資料操作應有各自的名稱和位置。
 
 ## Class 與屬性
 
@@ -32,4 +32,4 @@
 
 - Topbar 的動作按鈕用 `ww-btn--secondary ww-btn--sm`。第一個畫面的 primary 留給 Hero，一個畫面只有一個 primary。
 - 單頁網站的導覽連到區塊錨點（`href="#services"`），不加 `aria-current`。
-- Logo 用 `ww-logo--sm`（28px，橫式的最小尺寸）。
+- Logo 使用 `ww-logo ww-logo--stacked ww-logo--sm` 和固定色的英文主標誌，寬 160px。

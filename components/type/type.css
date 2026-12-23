@@ -1,0 +1,64 @@
+/* Chinese reading and bilingual typesetting. Use lang=zh-Hant on the actual
+   content boundary. Load css/hant-fonts.css for the local TW title face. */
+.ww-hant {
+  --hant-title: var(--ww-hant-family-title);
+  --hant-body: var(--ww-font-family-body);
+  --hant-ui: var(--ww-font-family-ui);
+  --hant-index: var(--ww-font-family-mono);
+  font: 400 var(--ww-hant-size-body)/var(--ww-hant-line-body) var(--hant-body);
+  letter-spacing: var(--ww-hant-spacing-body);
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  font-synthesis: none;
+}
+.ww-hant :where(h1,h2,h3,.ww-hero):lang(zh) { font-family:var(--hant-title); font-weight:500; }
+.ww-hant :where(p,li,dd,blockquote):lang(zh) { text-wrap: pretty; }
+.ww-hant :is(.ww-hant__display,.ww-hant__title,.ww-hant__heading,.ww-hant__sub):lang(zh) {
+  font-family: var(--hant-title);
+  line-height: var(--ww-hant-line-title);
+  letter-spacing: var(--ww-hant-spacing-title);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ww-hant .ww-hant__display:lang(zh) { font-size: var(--ww-hant-size-display); line-height: var(--ww-hant-line-display); }
+.ww-hant .ww-hant__title:lang(zh) { font-size: var(--ww-hant-size-title); }
+.ww-hant .ww-hant__heading:lang(zh) { font-size: var(--ww-hant-size-heading); }
+.ww-hant .ww-hant__sub:lang(zh) { font-size: var(--ww-hant-size-sub); }
+.ww-hant .ww-hant__lead:lang(zh) { font: 400 var(--ww-hant-size-lead)/var(--ww-hant-line-lead) var(--hant-body); letter-spacing: var(--ww-hant-spacing-note); }
+.ww-hant .ww-hant__prose:lang(zh) { font:400 var(--ww-hant-size-body)/var(--ww-hant-line-body) var(--hant-body); max-inline-size:var(--ww-hant-measure); letter-spacing:var(--ww-hant-spacing-body); }
+.ww-hant .ww-hant__prose > :is(p,ul,ol,blockquote) { margin:0; }
+.ww-hant .ww-hant__prose > * + :is(p,ul,ol) { margin-block-start: 1em; }
+.ww-hant .ww-hant__prose > :is(h2,h3) { margin-block: 2.25rem .75rem; }
+.ww-hant .ww-hant__prose > :is(h2,h3)+p { margin-block-start:0; }
+.ww-hant .ww-hant__note:lang(zh) { font: 400 var(--ww-hant-size-note)/var(--ww-hant-line-note) var(--hant-ui); letter-spacing: var(--ww-hant-spacing-note); }
+.ww-hant .ww-hant__label:lang(zh) { font: 500 var(--ww-hant-size-note)/var(--ww-hant-line-label) var(--hant-ui); letter-spacing: var(--ww-hant-spacing-label); }
+.ww-hant .ww-hant__no { font:400 var(--ww-hant-size-index)/var(--ww-hant-line-index) var(--hant-index); letter-spacing: var(--ww-hant-spacing-index); font-variant-numeric:tabular-nums; }
+.ww-hant .ww-hant__prose :is(em,strong):lang(zh) { font-style: normal; font-weight: 600; }
+.ww-hant :is(.ww-hant__title,.ww-hant__display,.ww-hant__heading,.ww-hant__sub) em { color:var(--ww-color-tidal); font:inherit; }
+.ww-hant .ww-on-dark :is(.ww-hant__title,.ww-hant__display,.ww-hant__heading,.ww-hant__sub,.ww-hant__prose) em { color:var(--ww-color-surface); }
+.ww-hant :is(.ww-hant__prose,.ww-hant__lead) :lang(en) {
+  font: 400 .94em/1.35 var(--ww-reading-family-body);
+  letter-spacing: normal;
+}
+.ww-hant :is(.ww-hant__display,.ww-hant__title,.ww-hant__heading,.ww-hant__sub) :lang(en) {
+  font: 400 1.04em/1.15 var(--ww-reading-family-display);
+  letter-spacing: normal;
+}
+.ww-hant :is(button,input,select,textarea,.ww-action,.ww-confirm,.ww-dispatch,.ww-entry>label,.ww-chapters__trigger,.ww-chapters__close):lang(zh) {
+  font-family:var(--hant-ui);
+  letter-spacing:var(--ww-hant-spacing-note);
+}
+.ww-hant :is(input,select,textarea) { font-size:max(1rem,16px); }
+.ww-hant .ww-chapters__slot .ww-chapters__label:lang(zh),
+.ww-hant .ww-stories__tabs .ww-stories__tab:lang(zh) { font-family:var(--hant-title); font-weight:500; }
+.ww-hant .ww-chapters__row .ww-chapters__links:lang(zh) a { font-family:var(--hant-ui); font-size:.9375rem; letter-spacing:.045em; }
+.ww-hant .ww-hant__phrase { display:inline-block; max-inline-size:100%; }
+.ww-hant :where(time,code,.ww-mono) { font-variant-numeric: tabular-nums; }
+.ww-hant :where(p,li,h1,h2,h3,h4,label,button,summary,legend) { text-spacing-trim: trim-start; }
+:lang(en):is(h1,h2,h3,.ww-hero) { font-synthesis:none; }
+:lang(en):is(h1,h2,h3,.ww-hero) em { font:inherit; color:var(--ww-color-tidal); }
+.ww-on-dark :lang(en):is(h1,h2,h3,.ww-hero) em { color:var(--ww-color-surface); }
+h4:lang(en) { font-family:var(--ww-font-family-body); font-size:var(--ww-font-size-h4); line-height:var(--ww-line-height-body); letter-spacing:var(--ww-letter-spacing-body); font-weight:600; }

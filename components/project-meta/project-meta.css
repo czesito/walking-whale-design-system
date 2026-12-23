@@ -1,0 +1,21 @@
+/* Read-only project metadata. No pointer styling and no filter affordance. */
+.ww-project-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .23rem .75rem; padding: 0; margin: 0;
+  font: 400 var(--ww-reading-size-caption)/var(--ww-reading-line-caption) var(--ww-font-family-ui);
+  letter-spacing: 0; color: var(--ww-color-text-secondary); list-style: none;
+}
+.ww-project-meta.ww-project-meta--reverse { color: var(--ww-color-text-on-dark-secondary); }
+.ww-project-meta > li {
+  padding: 0; margin: 0; display: inline-flex; gap: .75rem; min-width: 0; align-items: center;
+  overflow-wrap: anywhere; color: inherit; font: inherit;
+}
+.ww-project-meta .ww-project-meta__no {
+  font: 400 var(--ww-reading-size-index)/var(--ww-reading-line-index) var(--ww-font-family-mono);
+  letter-spacing: var(--ww-reading-tracking-number);
+}
+.ww-project-meta > li:not(.ww-project-meta__no) + li::before {
+  content: ""; display: block; flex: none; width: .95rem; height: 1px; background: var(--ww-color-bone);
+}
+@media (max-width: 420px) {
+  .ww-project-meta,.ww-project-meta > li { column-gap: .55rem; }
+}

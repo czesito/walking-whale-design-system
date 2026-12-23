@@ -11,6 +11,48 @@
 <main class="ww-container ww-section ww-stack ww-stack--xl">
 <section class="ww-stack" lang="zh-Hant">
 <p class="ww-lang-label">zh-Hant</p>
+<!-- sample-zh -->
+<div class="ww-controls ww-stack">
+  <div class="ww-entry">
+    <label for="zh-sample-job">校樣名稱</label>
+    <div class="ww-writing"><input id="zh-sample-job" type="text" value="鰭骨局部" aria-describedby="zh-sample-job-hint"></div>
+    <span class="ww-entry__help" id="zh-sample-job-hint">填入信封上的名稱。</span>
+  </div>
+  <div class="ww-entry">
+    <label for="zh-sample-copies">份數</label>
+    <div class="ww-writing"><input id="zh-sample-copies" type="text" inputmode="numeric" value="12" aria-describedby="zh-sample-copies-hint"></div>
+    <span class="ww-entry__help" id="zh-sample-copies-hint" aria-live="polite">可填 1 至 50 之間的整數。</span>
+  </div>
+</div>
+
+<fieldset class="ww-choices ww-choices--visual">
+  <legend>引線樣式</legend>
+  <label><span class="ww-choices__image" aria-hidden="true"><svg viewBox="0 0 100 54" width="100%" height="100%" stroke="currentColor" fill="none"><path d="M4 24H96"/></svg></span><input type="radio" name="zh-ink-demo" value="0" checked><span>單線</span></label>
+  <label><span class="ww-choices__image" aria-hidden="true"><svg viewBox="0 0 100 54" width="100%" height="100%" stroke="currentColor" fill="none"><path d="M4 24H96M4 30H96"/></svg></span><input type="radio" name="zh-ink-demo" value="1"><span>雙線</span></label>
+  <label><span class="ww-choices__image" aria-hidden="true"><svg viewBox="0 0 100 54" width="100%" height="100%" stroke="currentColor" fill="none"><path d="M4 24H96" stroke-dasharray="5 4"/></svg></span><input type="radio" name="zh-ink-demo" value="2"><span>虛線</span></label>
+</fieldset>
+<fieldset class="ww-choices">
+  <legend>場館</legend>
+  <label><input type="radio" name="zh-shift-location" checked><span>全部</span></label>
+  <label><input type="radio" name="zh-shift-location"><span>北館</span></label>
+  <label><input type="radio" name="zh-shift-location"><span>南館</span></label>
+</fieldset>
+<div class="ww-entry">
+  <label for="zh-choice-type">課程</label>
+  <div class="ww-writing"><select id="zh-choice-type"><option>全部課程</option><option>耐力訓練</option><option>親子共泳</option><option>初學入門</option><option>自由式</option><option>自主練習</option><option>轉身</option></select></div>
+</div>
+<div class="ww-entry ww-entry--step">
+  <label for="zh-example-count">暫留名額</label>
+  <div class="ww-writing">
+    <button type="button" aria-label="少一位" data-ww-step-by="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12H21"/></svg></button>
+    <input id="zh-example-count" type="text" inputmode="numeric" data-ww-quantity data-ww-min="1" data-ww-max="4" value="2" aria-describedby="zh-example-limit">
+    <button type="button" aria-label="多一位" data-ww-step-by="1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3V21M3 12H9.75M14.25 12H21"/></svg></button>
+  </div>
+  <span class="ww-entry__help" id="zh-example-limit">每次能暫留 1 至 4 位。</span>
+</div>
+<!-- end-sample -->
+<details><summary>其他欄位和選取方式</summary>
+<div class="ww-stack">
 <form class="ww-form" action="#" novalidate>
   <div class="ww-field">
     <label class="ww-field__label" for="f-name-zh">您的名字</label>
@@ -46,9 +88,55 @@
   <label class="ww-switch"><input class="ww-switch__input" type="checkbox" role="switch" checked><span class="ww-switch__track" aria-hidden="true"></span>訂閱每月筆記</label>
   <div class="ww-cluster"><button class="ww-btn ww-btn--primary" type="submit">送出</button><input class="ww-input" type="text" value="停用的欄位" disabled aria-label="停用的欄位"></div>
 </form>
+</div>
+</details>
 </section>
 <section class="ww-stack" lang="en">
 <p class="ww-lang-label">en</p>
+<!-- sample-en -->
+<div class="ww-controls ww-stack">
+  <div class="ww-entry">
+    <label for="sample-job">Proof title</label>
+    <div class="ww-writing"><input id="sample-job" type="text" value="Fin detail" aria-describedby="sample-job-hint"></div>
+    <span class="ww-entry__help" id="sample-job-hint">Use the name printed on the envelope.</span>
+  </div>
+  <div class="ww-entry">
+    <label for="sample-copies">Copies</label>
+    <div class="ww-writing"><input id="sample-copies" type="text" inputmode="numeric" value="51" aria-invalid="true" aria-describedby="sample-copies-hint"></div>
+    <span class="ww-entry__help" id="sample-copies-hint" aria-live="polite">Use a whole number between 1 and 50.</span>
+  </div>
+</div>
+<!-- end-sample -->
+<!-- sample-form-choices -->
+<fieldset class="ww-choices ww-choices--visual">
+  <legend>Line pattern</legend>
+  <label><span class="ww-choices__image" aria-hidden="true"><svg viewBox="0 0 100 54" width="100%" height="100%" stroke="currentColor" fill="none"><path d="M4 24H96"/></svg></span><input type="radio" name="ink-demo" value="0" checked><span>Single</span></label>
+  <label><span class="ww-choices__image" aria-hidden="true"><svg viewBox="0 0 100 54" width="100%" height="100%" stroke="currentColor" fill="none"><path d="M4 24H96M4 30H96"/></svg></span><input type="radio" name="ink-demo" value="1"><span>Parallel</span></label>
+  <label><span class="ww-choices__image" aria-hidden="true"><svg viewBox="0 0 100 54" width="100%" height="100%" stroke="currentColor" fill="none"><path d="M4 24H96" stroke-dasharray="5 4"/></svg></span><input type="radio" name="ink-demo" value="2"><span>Dashed</span></label>
+</fieldset>
+<fieldset class="ww-choices">
+  <legend>Pool</legend>
+  <label><input type="radio" name="shift-location" checked><span>Both</span></label>
+  <label><input type="radio" name="shift-location"><span>North</span></label>
+  <label><input type="radio" name="shift-location"><span>South</span></label>
+</fieldset>
+<div class="ww-entry">
+  <label for="choice-type">Class type</label>
+  <div class="ww-writing"><select id="choice-type"><option>All classes</option><option>Endurance</option><option>Family swim</option><option>First lengths</option><option>Front crawl</option><option>Open practice</option><option>Turns</option></select></div>
+</div>
+<div class="ww-entry ww-entry--step">
+  <label for="example-count">Places to hold</label>
+  <div class="ww-writing">
+    <button type="button" aria-label="One fewer" data-ww-step-by="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12H21"/></svg></button>
+    <input id="example-count" type="text" inputmode="numeric" data-ww-quantity data-ww-min="1" data-ww-max="4" value="2" aria-describedby="example-limit">
+    <button type="button" aria-label="One more" data-ww-step-by="1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3V21M3 12H9.75M14.25 12H21"/></svg></button>
+  </div>
+  <span class="ww-entry__help" id="example-limit">Enter 1 to 4 places.</span>
+</div>
+<p class="ww-reply" data-done role="status">Saved on this page.</p>
+<!-- end-form-choices -->
+<details><summary>Other fields and selection controls</summary>
+<div class="ww-stack">
 <form class="ww-form" action="#" novalidate>
   <div class="ww-field">
     <label class="ww-field__label" for="f-name-en">Your name</label>
@@ -84,6 +172,8 @@
   <label class="ww-switch"><input class="ww-switch__input" type="checkbox" role="switch" checked><span class="ww-switch__track" aria-hidden="true"></span>Subscribe to monthly notes</label>
   <div class="ww-cluster"><button class="ww-btn ww-btn--primary" type="submit">Send</button><input class="ww-input" type="text" value="Disabled field" disabled aria-label="Disabled field"></div>
 </form>
+</div>
+</details>
 </section>
 </main>
 <script src="../../dist/ww.js"></script>

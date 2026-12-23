@@ -88,6 +88,24 @@ export function contracts(html) {
     }
   }
 
+  // Opt-in protected signature slots (DR-026). Check the structure, not
+  // just the declared image size. The caller may link the entire slot.
+  for (const n of all.filter(x => has(x, "ww-logo-slot") || has(x, "ww-logo-slot--sm"))) {
+    const inside = n.children.filter(x => x.tag !== "#text" || clean(x.text));
+    const img = inside[0];
+    if (!has(n, "ww-logo-slot") || inside.length !== 1 || img?.tag !== "img" ||
+        !has(img, "ww-logo") || !has(img, "ww-logo--stacked")) {
+      add(n, "logo-slot", "Reserve the slot for one complete stacked Walking Whale signature");
+      continue;
+    }
+    const small = has(n, "ww-logo-slot--sm");
+    if (small !== has(img, "ww-logo--sm")) add(n, "logo-slot", "Match the signature and slot sizes");
+    const source = img.attrs.get("src") || "";
+    if (/(?:^|\/)walking-whale-(?:icon|mark|avatar|favicon|wordmark(?!-stacked-))/.test(source)) {
+      add(img, "logo-slot", "A profile, skeleton or legacy wordmark cannot sign a protected slot");
+    }
+  }
+
   // ---------- growth layers (DR-014)
   for (const n of all.filter((x) => has(x, "ww-layers"))) {
     if (n.attrs.get("aria-hidden") !== "true") add(n, "layers", "ww-layers needs aria-hidden=\"true\"; the text carries the state");
@@ -121,7 +139,7 @@ export function contracts(html) {
     if (has(n, "ww-kicker__no") && !/^(No\. \d{2,}|Fig\. \d{2,})$/.test(clean(text(n)))) add(n, "brand", `kicker number "${clean(text(n))}" must read like "No. 01"`);
     if (n.tag === "img" && has(n, "ww-logo")) {
       const src = n.attrs.get("src") ?? "";
-      if (/walking-whale-(wordmark|mark|icon)[\w-]*\.svg$/.test(src) && !/-(abyss|pearl|bone)\.svg$/.test(src)) add(n, "brand", "the currentColor logo renders black inside <img>; use the -abyss or -pearl file");
+      if (/walking-whale-(wordmark|mark|icon)[\w-]*\.svg$/.test(src) && !/-(abyss|pearl|bone|black)\.svg$/.test(src)) add(n, "brand", "use a fixed-color SVG in <img> (-abyss, -pearl or the -black print file)");
     }
     if (has(n, "ww-figure--annotated")) {
       const items = find(n, (c) => has(c, "ww-annot__item")).length;

@@ -1,7 +1,7 @@
 /* Cover: the wordmark, one display line, the rule, a lede, and who and when. */
 .ww-slide--cover { grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--ww-space-7); padding-bottom: 84px; }
 .ww-slide--cover > .ww-slide__head { align-content: end; gap: var(--ww-space-5); max-width: 1240px; }
-.ww-cover__brand { display: block; height: 40px; width: auto; color: var(--ww-color-text-primary); }
+.ww-cover__brand { display: block; width: 431px; height: auto; color: var(--ww-color-text-primary); }
 .ww-on-dark .ww-cover__brand { color: var(--ww-color-text-on-dark); }
 .ww-cover__meta {
   display: flex;

@@ -1,3 +1,18 @@
+/* Preserve the typesetting of the existing fixed-size deck templates. */
+.ww-deck:lang(en), .ww-deck :lang(en) {
+  --ww-font-family-display: "Cormorant Garamond", "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --ww-font-family-body: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+  --ww-font-weight-display: 500;
+  --ww-font-weight-heading: 600;
+  --ww-font-weight-emphasis: 500;
+  --ww-font-style-emphasis: italic;
+  --ww-line-height-display: 1;
+  --ww-line-height-heading: 1.15;
+  --ww-letter-spacing-display: -.03em;
+  --ww-letter-spacing-heading: -.01em;
+  --ww-layout-measure-body: 68ch;
+}
+
 /* Deck engine (DR-019). A fixed 1500 × 1000 (3:2) stage. ww-deck.js scales it to the window and
    adds the modes: stage, overview and read. Without the script every slide shows at full
    size, one under another, and printing still gives one slide per page. */
@@ -173,7 +188,7 @@
   position: absolute;
   left: var(--_pad-x);
   right: var(--_pad-x);
-  bottom: 40px;
+  bottom: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -182,7 +197,7 @@
   pointer-events: none;
 }
 .ww-on-dark .ww-slide__chrome { color: var(--ww-color-text-on-dark); }
-.ww-slide__brand { display: block; height: 26px; width: auto; flex: none; }
+.ww-slide__brand { display: block; width: 160px; height: auto; flex: none; }
 .ww-slide__chrome .ww-index { font-size: var(--ww-font-size-sm); flex-wrap: nowrap; }
 .ww-slide__chrome .ww-index__count { font-size: var(--ww-font-size-sm); }
 .ww-slide__chrome .ww-index__label { font-size: var(--ww-font-size-sm); white-space: nowrap; }

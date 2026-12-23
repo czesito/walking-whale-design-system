@@ -1,45 +1,26 @@
-# 按鈕與連結 Button and link
+# 按鈕與連結
 
-## 何時使用
+[中英範例](button.html) · [分筆圖庫](../../specimens/graphics.html) · [動態](../../foundations/motion.md) · [輸入欄位](../form/form.prompt.md)
 
-- `ww-btn--primary`：一個畫面裡最主要的動作，最多一個。Topbar 的按鈕不用 primary
-- `ww-btn--secondary`：次要動作。
-- `ww-btn--ghost`：低強調的動作、工具列與圖示按鈕。
-- `ww-btn--signal`：Biolum 的強調動作，一頁最多一次。
-- `ww-link`：內文中的連結；`ww-link--arrow`：區塊結尾的「閱讀更多」。
+將 `ww-controls` 放在控制項共同的外層。從範例的 `sample-zh` 或 `sample-en` 取用完整標記與原寸 SVG。先決定按下後的結果，再選形狀。
 
-## 何時不用
+| 想做的事 | 用法 | 例子 |
+|---|---|---|
+| 前往另一段 | `a.ww-action` 接 `ww-action__lead` 和分筆箭頭 | 看一次櫃台操作 |
+| 在原處進到下一步 | `button.ww-action`，明寫 `type="button"` | 預覽內容 |
+| 確認會改變資料的動作 | `button.ww-confirm` 加 `ww-confirm__end` 和分筆勾 | 確認暫留 |
+| 傳送一句話 | `button.ww-dispatch` 接同一款分筆箭頭，有可讀的 `aria-label` | 送出訊息 |
+| 內文指出出處或聯絡方式 | `a.ww-reference`，文字底線常駐 | 閱讀原始資料 |
+| 篩選、展開、暫停或復原 | `button.ww-press`，依用途標示 `aria-expanded` 或 `aria-pressed` | 篩選、復原暫留 |
 
-- 導覽到別頁時用 `<a>`，在頁面內執行動作時用 `<button>`，不要互換。
-- 不要用按鈕包住整張卡片，請用 `ww-card__link`。
+## 完成一次操作
 
-## Class 與屬性
+1. 前進或傳送用分筆。只有承諾資料變動的最後一步用落款。同一區只放一個需要明確確認的動作。
+2. 無法操作用原生 `disabled`。需要保留焦點的等待狀態用 `aria-disabled="true"` 與 `aria-busy="true"`，同時顯示「正在核對」。實際提交函式也要檢查等待狀態，涵蓋按鈕、Enter 和程式送出。
+3. 在原動作旁放 `.ww-reply[role=status]`。成功寫清結果及下一步，可逆時附復原。中斷先查原紀錄。明確失敗後才重新開放提交，保留草稿。
+4. 鍵盤焦點要清楚可見。面板收合回到原按鈕，選章後交給目標段落。對話框內的補註在原視窗閱讀，並提供回到原句的方法。
+5. 淺色底用深藍落款。深藍區加 `ww-on-dark`，改用珍珠白落款，停用時只保留外框。圖示按鈕至少 44 × 44 px。U2 圖稿保留原寸與 `currentColor`。文字已說明的圖示用 `aria-hidden="true"`。
 
-| Class 或屬性 | 用途 |
-|---|---|
-| `ww-btn` | 基本樣式，最小高度 44px |
-| `ww-btn--primary / --secondary / --ghost / --signal` | 四種強調程度 |
-| `ww-btn--sm / --lg` | 36px／52px 高 |
-| `ww-btn--block` | 滿版寬度 |
-| `ww-btn--icon` | 只有圖示的正方形按鈕，必須加 `aria-label` |
-| `ww-icon` | Lucide 圖示的 inline SVG |
-| `ww-icon--arrow` | 箭頭，hover 時往右移 2px |
-| `ww-link` | 內文連結 |
-| `ww-link--quiet` | 繼承文字顏色 |
-| `ww-link--arrow` | 帶箭頭的連結 |
+## 其他控制項
 
-## 無障礙
-
-- 停用時用 `disabled`（button）或 `aria-disabled="true"`（a）。
-- 按鈕文字是動作，例如「開始對話」，不寫「點這裡」。
-
-## 規則
-
-- Abyss 底上，primary 自動換成 Pearl 底。
-- 圖示用 Lucide 的路徑，`viewBox="0 0 24 24"`，不加 fill 與 stroke 屬性，顏色由 class 控制。
-
-## 最小範例
-
-```html
-<a class="ww-btn ww-btn--primary" href="#contact">開始對話<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-```
+`ww-btn` 具有 `--primary`、`--secondary`、`--ghost`、`--signal`、`--icon`、`--block` 與大小選項。`ww-link` 可加 `ww-link--quiet` 或 `ww-link--arrow`。範例的展開區列出各形狀。新品牌頁面優先使用上表的控制項。狀態色附上文字，銅橘只點出圖中的重點。

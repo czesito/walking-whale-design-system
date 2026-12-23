@@ -82,8 +82,17 @@ code, kbd, samp, pre {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
+/* Local pause has the same precedence as the system preference. */
+[data-paused], [data-paused] *, [data-paused] *::before, [data-paused] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+[hidden]:not([hidden="until-found"]) { display: none !important; }

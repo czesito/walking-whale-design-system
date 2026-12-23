@@ -28,3 +28,49 @@
 }
 .ww-toc a:hover { color: var(--ww-color-text-primary); }
 .ww-toc a[aria-current="true"] { border-left-color: var(--ww-color-abyss); color: var(--ww-color-text-primary); font-weight: var(--ww-font-weight-medium); }
+
+/* The book's page indicator measures actual reading position. */
+.ww-pages__rail { min-width: 0; }
+.ww-pages__index,.ww-chapter-strip__menu { font: 400 .925rem/1.45 var(--ww-font-family-ui); }
+.ww-pages__index a,.ww-chapter-strip__menu a {
+  display: flex; align-items: center; gap: .92rem; min-height: 44px; padding: .62rem .18rem;
+  border-bottom: 1px solid var(--ww-color-bone); color: var(--ww-color-tidal); text-decoration: none;
+}
+:is(.ww-pages__index,.ww-chapter-strip__menu) a span { font: 400 13px/1.46 "IBM Plex Mono",monospace; }
+:is(.ww-pages__index,.ww-chapter-strip__menu) a:is(:hover,[aria-current]) { color: var(--ww-color-abyss); border-color: currentColor; }
+:is(.ww-pages__index,.ww-chapter-strip__menu) a[aria-current]::after {
+  content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+}
+.ww-pages__index>p { text-transform: uppercase; letter-spacing: .14em; margin-bottom: .54rem; }
+.ww-chapter-strip { display: flex; align-items: center; gap: .9rem; justify-content: space-between; }
+.ww-chapter-strip button {
+  padding: 0; border: 0; background: transparent; display: inline-flex; gap: .67rem; align-items: center;
+  color: var(--ww-color-abyss); font: 400 .875rem/1.36 var(--ww-font-family-ui); min-height: 44px;
+}
+.ww-chapter-strip__menu {
+  position: absolute; padding: .8rem 1.1rem 1.3rem; inset: 100% 0 auto auto; background: var(--ww-color-pearl);
+  width: min(100%,23rem); border: 1px solid var(--ww-color-bone); border-top: 1px solid var(--ww-color-abyss);
+  max-height: min(60vh,23rem); overflow-y: auto;
+}
+.ww-chapter-strip__progress {
+  color: var(--ww-color-tidal); display: flex; align-items: center; gap: .38rem; font: 400 13px/1.36 "IBM Plex Mono",monospace;
+}
+.ww-chapter-strip__progress span { min-width: 4ch; text-align: right; }
+.ww-chapter-strip__progress path { opacity: .23; }
+.ww-chapter-strip__progress [data-passed] { opacity: 1; }
+.ww-chapter-strip progress {
+  border: 0; border-radius: 0; position: absolute; inset: auto 0 -1px; display: block; width: 100%; height: 2px;
+  background: var(--ww-color-bone); accent-color: var(--ww-color-tidal); color: var(--ww-color-tidal);
+  appearance: none;
+}
+.ww-chapter-strip progress::-webkit-progress-bar { background: var(--ww-color-bone); }
+.ww-chapter-strip progress::-webkit-progress-value { background: var(--ww-color-tidal); }
+.ww-chapter-strip progress::-moz-progress-bar { background: var(--ww-color-tidal); }
+[data-meter=h1] .ww-chapter-strip progress,[data-meter=h2] .ww-chapter-strip__progress svg,
+[data-mode=desk] .ww-chapter-strip { display: none; }
+[data-toc=t1] .ww-pages__rail { display: none; }
+[data-toc=t2] .ww-pages__rail { max-width: 52ch; margin: 0 auto 2.6rem; font: 400 1.0625rem/1.62 var(--ww-reading-family-body); }
+@container journal (min-width: 62rem) {
+ [data-toc=t1] .ww-pages { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,40rem) minmax(0,.77fr); gap: 3.32cqi; align-items: start; }
+ [data-toc=t1] .ww-pages__rail { display: block; position: sticky; top: 6.6rem; }
+}
