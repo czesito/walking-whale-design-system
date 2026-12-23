@@ -29,5 +29,5 @@
 ## 規則
 
 - `h1` 到 `h4` 不加 class 也有預設樣式。
-- 中文閱讀區在 `lang="zh-Hant"` 容器上加 `ww-hant`。參考[中英範例](type.html)的 `sample-zh`，從 `ww-hant__title`、`ww-hant__heading`、`ww-hant__sub` 到 `ww-hant__prose`，說明文字用 `ww-hant__note`。
+- 繁中網頁在 `lang="zh-Hant"` 容器上加 `ww-hant`。標題採源流明體「月」TW Medium，正文用 Noto Serif TC，表單用 Noto Sans TC。載入 `css/fonts.css` 時保留相鄰的 `css/hant-fonts.css` 和 `assets/fonts/hant/`。參考[中英範例](type.html)的 `sample-zh`，從 `ww-hant__title`、`ww-hant__heading`、`ww-hant__sub` 到 `ww-hant__prose`，說明文字用 `ww-hant__note`。
 - 標題內英文產品名標示 `lang="en"`。英文整段改用 `ww-reading`。基本樣式見 `css/type.css` 和 `components/type/type.css`，兩者都在 `dist/ww.css`。

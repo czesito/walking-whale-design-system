@@ -88,6 +88,7 @@ fam = {k: stack(t["$value"]) for (k,), t in leaves(T["font"]["family"]) if isins
 zfam = {k: stack(t["$value"]) for (k,), t in leaves(ZH["font"]["family"]) if isinstance(t.get("$value"), list)}
 families = {"display": fam["display"], "body": fam["body"], "ui": fam["ui"], "mono": fam["mono"],
             "reading-display": stack(T["reading"]["family"]["display"]["$value"]),
+            "hant-title": stack(T["hant"]["family"]["title"]["$value"]),
             "reading-body": stack(T["reading"]["family"]["body"]["$value"]),
             "display-zh": zfam.get("display", fam["display"]), "body-zh": zfam.get("body", fam["body"]), "ui-zh": zfam.get("ui", fam["ui"])}
 EN_HERO = "We work with people before we work on systems"
@@ -133,6 +134,10 @@ groups = [
  {"name": "Mono", "family": "mono", "styles": [
    role("kicker","No. 01 WHAT WE DO","General section label."),
    {"name":"mono","fontSize":T["font"]["size"]["sm"]["$value"],"lineHeight":T["line-height"]["ui"]["$value"],"fontWeight":400,"sample":"No. 01 · 2026-10-07 · 03 / 07","usage":"Numbers and dates."}]},
+ {"name": "Traditional Chinese web titles", "family": "hant-title", "styles": [
+   {"name": "hant-title", "fontSize": T["hant"]["size"]["title"]["$value"].rsplit(",",1)[-1].strip(" )"),
+    "lineHeight": T["hant"]["line"]["title"]["$value"], "letterSpacing": T["hant"]["spacing"]["title"]["$value"],
+    "fontWeight": 500, "sample": "按下確認之前", "usage": "ww-hant__title with css/hant-fonts.css."}]},
  {"name": "Chinese", "family": "display-zh", "styles": [
    role("hero",ZH_HERO,"Opening statement under :lang(zh).",True),
    role("h2","對外的門面，對內的系統","Section headings under :lang(zh).",True),
@@ -182,6 +187,19 @@ def blobify(html):
         return f"/_blob/{BLOBS[rel][0]}"
     return re.sub(r"\.\./\.\./assets/([\w./-]+\.svg)", rep, html)
 
+def hant_title_font():
+    # Only the type specimen uses this face. Embed the common range and
+    # its OFL notice without changing the shared bundle or any uploaded asset.
+    base = Path(R) / "assets/fonts/hant"
+    css = (Path(R) / "css/hant-fonts.css").read_text(encoding="utf8").split("}",1)[0]+"}"
+    name = "GenRyuMin2TW-M-primary.woff2"
+    src = "../assets/fonts/hant/"+name
+    assert src in css
+    data = base64.b64encode((base / name).read_bytes()).decode("ascii")
+    css = css.replace(src,"data:font/woff2;base64,"+data)
+    css += "\n/* "+(base/"GenRyuMin2TW-OFL.txt").read_text(encoding="utf8")+" */"
+    return '<link rel="stylesheet" href="data:text/css;base64,'+base64.b64encode(css.encode()).decode()+'">\n'
+
 def zh_part(html):
     if "<!-- sample-zh -->" in html:
         return html.split("<!-- sample-zh -->", 1)[1].split("<!-- end-sample -->", 1)[0].strip()
@@ -215,6 +233,8 @@ for dir_ in ["components", "patterns"]:
         preview = (f'<!-- @dsCard group="{group}" height={HEIGHT[n]} subtitle="{item["zh"]}" -->\n'
                    f'<link rel="stylesheet" href="{FONTS}">\n'
                    f'<main class="ww-container ww-section ww-stack ww-stack--lg" lang="zh-Hant">\n{body}\n</main>\n')
+        if n=="type" and "ww-hant" in body:
+            preview = preview.replace("<main ",hant_title_font()+"<main ",1)
         w(f"components/{comp}/preview.html", preview)
         prompt = open(f"{R}/{dir_}/{n}/{n}.prompt.md", encoding="utf-8").read().split("\n", 1)[1].lstrip()
         readme = (f"# {comp}\n\n{item['use']}。\n\n"

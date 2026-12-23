@@ -26,7 +26,7 @@ for (const f of readdirSync(at("site")).filter((f) => f.endsWith(".html"))) {
   if (/\{\{\w+\}\}/.test(html)) throw new Error(`site/${f} has an unknown placeholder`);
   writeFileSync(join(OUT, f), html);
 }
-for (const dir of ["dist", "assets/icon", "assets/mark", "assets/wordmark", "assets/graphics", "assets/fonts/reading", "css"]) cpSync(at(dir), join(OUT, dir), { recursive: true });
+for (const dir of ["dist", "assets/icon", "assets/mark", "assets/wordmark", "assets/graphics", "assets/fonts/reading", "assets/fonts/hant", "css"]) cpSync(at(dir), join(OUT, dir), { recursive: true });
 // Copy only downloads selected for the documentation pages.
 const downloads = new Set();
 for (const name of ["index.html", "en.html"]) {

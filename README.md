@@ -19,6 +19,8 @@
 <details>
 <summary>設計分支工作區與歷次校樣</summary>
 
+[品牌共識 15](proposals/cis/direction-15/README.md) · [訪談整理與單檔回覆](proposals/cis/ww-cis-review-15.zip)
+
 [繁中網頁與共用互動 14](proposals/cis/interactions-14/README.md) · [試字、試按與填答](proposals/cis/ww-cis-review-14.zip) · [完整繁中網頁校樣](proposals/cis/ww-cis-hant-14.zip)
 
 [CIS 結案盤點 13](proposals/cis/close-13/README.md) · [單檔問卷](proposals/cis/ww-cis-review-13.zip) · [英文工作合樣與兩款紙本樣張](proposals/cis/ww-cis-edition-13.zip)

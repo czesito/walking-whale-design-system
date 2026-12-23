@@ -15,13 +15,13 @@ def library():
     members={}
     def add(file):
         members[file.relative_to(ROOT).as_posix()]=content(file)
-    for key in ('LICENSE','TRADEMARKS.md','css/fonts.css','css/reading-fonts.css',
+    for key in ('LICENSE','TRADEMARKS.md','css/fonts.css','css/reading-fonts.css','css/hant-fonts.css',
                 'dist/ww.css','dist/ww.js','dist/tokens.css','dist/tokens.ts',
                 'tokens/tokens.json','tokens/lang-zh.json','tokens/contrast-pairs.json'):
         add(ROOT/key)
     for path,glob in [('assets/wordmark','walking-whale-wordmark-stacked*.svg'),
                       ('assets/mark','walking-whale-*.svg'),('assets/icon','walking-whale-*'),
-                      ('assets/graphics','**/*'),('assets/fonts/reading','*')]:
+                      ('assets/graphics','**/*'),('assets/fonts/reading','*'),('assets/fonts/hant','*')]:
         for file in (ROOT/path).glob(glob):
             if file.is_file() and file.suffix in {'.svg','.png','.ico','.woff2','.ttf','.txt','.json'}:
                 add(file)

@@ -63,14 +63,14 @@
 | 類別 | `ww-hant__label` | 14 | 1.55 | 0.09 |
 | 索引與日期 | `ww-hant__no` | 13 | 1.48 | 0.06 |
 
-- 標題採 500 字重的明體，系統預設為 Noto Serif TC。只在標題層級切換經授權的展示字。正文用 Noto Serif TC 400，操作文字和圖說用 Noto Sans TC，索引用 IBM Plex Mono。數值見 [hant](../tokens/tokens.json)，樣式見 [type.css](../components/type/type.css)。
+- 繁中網頁標題採[源流明體「月」](https://github.com/ButTaiwan/genryu-font) TW Medium，字重 500。內嵌西文使用 Marcellus。正文用 Noto Serif TC 400，操作文字和圖說用 Noto Sans TC，索引用 IBM Plex Mono。數值見 [hant](../tokens/tokens.json)，樣式見 [type.css](../components/type/type.css)。
 - 正文最寬 34 em，段間 1 em。章名前後留 36 和 12 px。中文標題不加句號，標點用全形。優先在詞組之間斷行，必要時用 `ww-hant__phrase` 包住一個短詞組。窄欄或放大時仍允許長詞組換行。
 - 中文強調維持正體。產品名稱如 LINE 或 WhatsApp 用 `<span lang="en">`，前後留半形空格。中文正文內的英文用 Libre Baskerville 0.94 em，標題內的英文用 Marcellus 1.04 em。英文整段保留自己的 `lang="en"` 和 `ww-reading`。
-- 表單欄位至少 16 px，中文字至少 13 px。刻度、可用數量與進度必須附文字。使用者輸入的資料可能含有校樣以外的字，正式網站須有完整字型或可靠的系統後備字。
+- 表單欄位至少 16 px，中文字至少 13 px。刻度、可用數量與進度必須附文字。使用者輸入的資料可能含有校樣以外的字，標題字型按字碼範圍載入，缺字依序交給 Noto Serif TC 與系統明體。
 
 ## 載入與版面
 
-- 完整中英文頁面依序載入 [css/fonts.css](../css/fonts.css) 和 [dist/ww.css](../dist/ww.css)。前者從 Google Fonts 取得字型。若只需離線英文，首份樣式表改用 [css/reading-fonts.css](../css/reading-fonts.css) 並帶上對應檔案。
+- 完整中英文頁面依序載入 [css/fonts.css](../css/fonts.css) 和 [dist/ww.css](../dist/ww.css)。前者已引入 [css/hant-fonts.css](../css/hant-fonts.css)，請保留到 [assets/fonts/hant](../assets/fonts/hant) 的相對路徑。已另行載入西文和思源字體的頁面可單獨引入這份標題字型表。網頁用字見[封裝說明](../tools/web/README.md)。若只需離線英文，首份樣式表改用 [css/reading-fonts.css](../css/reading-fonts.css) 並帶上對應檔案。
 - 全站英文主標與 h1 至 h3 用 Marcellus 400。正文、導言和 h4 用 Libre Baskerville。介面用 Inter，編號用 IBM Plex Mono。文章以內文欄寬計算字級，一般頁面以視窗寬度計算，兩者共用同一組上下限。
 - `ww-hero` 一頁一次，`ww-lede` 放導言，`ww-body` 放單段文字，`ww-prose` 放多段內文。標題換色用 `ww-em`。深藍底的區域加 `ww-on-dark`，在淺色與深色兩種情境各檢查一次。
 - `ww-ui` 用於操作，`ww-sm` 用於輔助文字，`ww-kicker` 放在章名前，`ww-label` 標示欄位，`ww-mono` 用於編號與代碼。一般元件規格見 [css/type.css](../css/type.css)，語言切換值見 [lang-zh.json](../tokens/lang-zh.json)。

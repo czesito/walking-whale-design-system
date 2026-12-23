@@ -6,7 +6,9 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 HERE=Path(__file__).resolve().parent
-DST=HERE/'fonts'
+# A following proof can supply its rendered page and interaction strings.
+EXTRA=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else None
+DST=(EXTRA.parent if EXTRA else HERE)/'fonts'
 DST.mkdir(exist_ok=True)
 CACHE=Path(sys.argv[1]).resolve()
 CACHE.mkdir(exist_ok=True)
@@ -40,8 +42,11 @@ def tw(name,sha):
 get_copy="""import {page} from './pages.mjs';
 import {template,actions} from './review.mjs';
 process.stdout.write(page+'\\n'+template+'\\n'+actions);"""
-alltext=subprocess.check_output(['node','--input-type=module','-e',get_copy],cwd=HERE).decode('utf8')
-alltext+=''.join((HERE/name).read_text(encoding='utf8') for name in ['operate.js','messages.js','surface.js'])
+if EXTRA:
+    alltext=subprocess.check_output(['node',str(EXTRA)],cwd=EXTRA.parent).decode('utf8')
+else:
+    alltext=subprocess.check_output(['node','--input-type=module','-e',get_copy],cwd=HERE).decode('utf8')
+    alltext+=''.join((HERE/name).read_text(encoding='utf8') for name in ['operate.js','messages.js','surface.js'])
 chars=sorted(set(c for c in alltext+'「」（）《》〈〉，。「」：？！、．…～％；／【】一二三四五六七八九十零' if 0x3000<=ord(c)<0xa000 or 0xff00<=ord(c)<=0xffee or 0x2010<=ord(c)<=0x2035))
 (DST/'characters.txt').write_text(''.join(chars)+'\n',encoding='utf8',newline='\n')
 def build(raw,label,variable=False):
@@ -76,6 +81,6 @@ def build(raw,label,variable=False):
     assert all(ord(c) in verify.getBestCmap() for c in chars if 0x4e00<=ord(c)<=0x9fff)
     print(label,len(verify.getBestCmap()),dst.stat().st_size)
 build(tw('Ryu','a7b5a531acb30597a7902ef74bd4fd6b606ec47c2c09326eecbaf54875791240'),'GenRyu')
-build(tw('Wan','ddc324b2f3f804e36b6084b2e773900a8f74455c1fbfa1f38d082344f4ab3264'),'GenWan')
+if not EXTRA:build(tw('Wan','ddc324b2f3f804e36b6084b2e773900a8f74455c1fbfa1f38d082344f4ab3264'),'GenWan')
 build(noto('Serif','0077e18f57c6908f4a000969880940bdb0dad057c0e8d98b49dc364c3d1b09c6','5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6'),'NotoSerif',True)
 build(noto('Sans','864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f','1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9'),'NotoSans',True)

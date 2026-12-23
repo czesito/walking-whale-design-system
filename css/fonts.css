@@ -1,8 +1,4 @@
-/* ============================================================
-   Walking Whale — font loading (DR-005)
-   All families are SIL OFL and served by Google Fonts. CJK families are
-   split by unicode-range, so a page only downloads the glyphs it uses.
-   In HTML, prefer the equivalent <link> tags (see foundations/typography.md);
-   @import blocks rendering until it resolves.
-   ============================================================ */
+/* Walking Whale web fonts. The local GenRyuMin2 TW title face loads
+   by character range. Other families come from Google Fonts. */
+@import url("./hant-fonts.css");
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap");

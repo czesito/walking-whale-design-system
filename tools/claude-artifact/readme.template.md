@@ -38,6 +38,7 @@
 
 ### 字體
 
+- 繁中網頁使用 `lang="zh-Hant"` 與 `ww-hant`。標題採源流明體「月」TW Medium，網頁元件包已附 `css/hant-fonts.css` 和 `assets/fonts/hant`。正文使用 Noto Serif TC，操作文字使用 Noto Sans TC。
 - 英文文章與案例使用 `ww-reading`，標題選 Marcellus 400，內文選 Libre Baskerville。標題以潮藍正體強調，正文用原生斜體。
 - 英文網頁採 Marcellus 400 與 Libre Baskerville。繁中網頁須指定 `lang="zh-Hant"`，操作字以思源黑體為主。
 - 介面用 Inter 與思源黑體，編號和日期用 IBM Plex Mono。

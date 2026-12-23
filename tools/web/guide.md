@@ -18,10 +18,10 @@
 ```
 
 - 頁面語言標成 `zh-Hant` 或 `en`。繁中網頁外層用 `ww-hant`，英文文章用 `ww-reading`，控制項用 `ww-controls`。從 `sample-zh` 或 `sample-en` 複製結構時，一併更換對應的 ID 與參照。
-- `css/fonts.css` 從 Google Fonts 取得字型。離線時改用裝置字型。英文閱讀字型另附在 `assets/fonts/reading`，可單獨用 `css/reading-fonts.css` 載入。
+- `css/fonts.css` 已引入 `css/hant-fonts.css`。繁中標題就地載入 `assets/fonts/hant/` 的源流明體「月」TW Medium。其餘字型透過 Google Fonts 取得，離線時改用裝置後備字型。英文閱讀字型另附在 `assets/fonts/reading`，可單獨用 `css/reading-fonts.css` 載入。
 - `dist/tokens.css` 和 `dist/tokens.ts` 提供可獨立取用的數值。`dist/ww.css` 已包含這些 CSS 變數，不需重複載入。
 - [組裝規範](https://github.com/czesito/walking-whale-design-system/blob/main/SKILL.md)和[檢查工具](https://github.com/czesito/walking-whale-design-system/tree/main/scripts)隨原始碼提供。品牌圖稿和程式碼的使用範圍見 [TRADEMARKS.md](TRADEMARKS.md) 和 [LICENSE](LICENSE)。字型授權隨檔附上。
 
 ## Using the files
 
-Keep the folders together. Open an example below in your browser and copy its markup with the matching stylesheet and script. For a new English page, set `lang="en"`. Use `ww-reading` for long text and `ww-controls` for actions. The general font stylesheet uses Google Fonts. For a self-hosted English page, use `css/reading-fonts.css` with the included fonts instead. Data storage and actual submissions belong to the integrating product.
+Keep the folders together. Open an example below in your browser and copy its markup with the matching stylesheet and script. For a new English page, set `lang="en"`. Use `ww-reading` for long text and `ww-controls` for actions. Traditional Chinese titles use the local GenRyuMin2 TW Medium files. The general stylesheet uses Google Fonts for the other families. For a self-hosted English page, use `css/reading-fonts.css` with the included fonts instead. Data storage and actual submissions belong to the integrating product.

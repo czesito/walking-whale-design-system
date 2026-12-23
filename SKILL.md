@@ -58,7 +58,7 @@ description: Walking Whale design system. Use for any Walking Whale output — w
 </html>
 ```
 
-英文閱讀區加 `lang="en"` 與 `ww-reading`。控制項用 `ww-controls`，標題、正文與操作字各有用途。繁中網頁使用 `lang="zh-Hant"` 和 `ww-hant`，載入 `css/fonts.css`。取用[繁中網頁](foundations/typography.md#繁體中文網頁)的層級與[中英範例](components/type/type.html)。網站主署名使用 Walking Whale，中文品牌名稱只在頁尾輔助署名。混排時同時載入所需字型，在換語言的區塊標示 `lang`。單用 `lang` 不會啟用英文閱讀排印。
+英文閱讀區加 `lang="en"` 與 `ww-reading`。控制項用 `ww-controls`，標題、正文與操作字各有用途。繁中網頁使用 `lang="zh-Hant"` 和 `ww-hant`，載入 `css/fonts.css`，保留 `css/hant-fonts.css` 和 `assets/fonts/hant/`。標題使用源流明體「月」TW Medium，正文使用 Noto Serif TC，介面使用 Noto Sans TC。取用[繁中網頁](foundations/typography.md#繁體中文網頁)的層級與[中英範例](components/type/type.html)。網站主署名使用 Walking Whale，中文品牌名稱只在頁尾輔助署名。混排時同時載入所需字型，在換語言的區塊標示 `lang`。單用 `lang` 不會啟用英文閱讀排印。
 
 ### 英文文章和案例
 

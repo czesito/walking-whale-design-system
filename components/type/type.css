@@ -1,7 +1,7 @@
 /* Chinese reading and bilingual typesetting. Use lang=zh-Hant on the actual
-   content boundary. A page may supply a local, licensed display family. */
+   content boundary. Load css/hant-fonts.css for the local TW title face. */
 .ww-hant {
-  --hant-title: var(--ww-font-family-display);
+  --hant-title: var(--ww-hant-family-title);
   --hant-body: var(--ww-font-family-body);
   --hant-ui: var(--ww-font-family-ui);
   --hant-index: var(--ww-font-family-mono);
@@ -12,6 +12,7 @@
   overflow-wrap: anywhere;
   font-synthesis: none;
 }
+.ww-hant :where(h1,h2,h3,.ww-hero):lang(zh) { font-family:var(--hant-title); font-weight:500; }
 .ww-hant :where(p,li,dd,blockquote):lang(zh) { text-wrap: pretty; }
 .ww-hant :is(.ww-hant__display,.ww-hant__title,.ww-hant__heading,.ww-hant__sub):lang(zh) {
   font-family: var(--hant-title);

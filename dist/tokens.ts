@@ -125,6 +125,9 @@ export const tokens = {
     "label": "0.08em"
   },
   "hant": {
+    "family": {
+      "title": "\"Marcellus\", \"GenRyuMin2 TW\", \"Noto Serif TC\", \"Songti TC\", \"PMingLiU\", serif"
+    },
     "size": {
       "display": "clamp(2.25rem, 1.65rem + 2.55vw, 3.75rem)",
       "title": "clamp(1.875rem, 1.47rem + 1.83vw, 2.75rem)",

@@ -92,6 +92,7 @@
   --ww-letter-spacing-ui: 0em;
   --ww-letter-spacing-kicker: 0.1em;
   --ww-letter-spacing-label: 0.08em;
+  --ww-hant-family-title: "Marcellus", "GenRyuMin2 TW", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --ww-hant-size-display: clamp(2.25rem, 1.65rem + 2.55vw, 3.75rem);
   --ww-hant-size-title: clamp(1.875rem, 1.47rem + 1.83vw, 2.75rem);
   --ww-hant-size-heading: clamp(1.5rem, 1.21rem + 1.27vw, 2rem);
