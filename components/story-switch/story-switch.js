@@ -14,6 +14,33 @@
     const pieces = panels.map(n => Array.from(n.querySelectorAll("[data-ww-frame]")).filter(local));
     let index = -1;
     const keys = ["ArrowRight","ArrowLeft","Home","End"];
+    // DR-030. A timed introduction is opt-in. A new tab may be selected by
+    // a timer, but focus, scrolling and live announcements stay with the reader.
+    const cycle = root.hasAttribute("data-ww-rotate")&&window.IntersectionObserver?root.querySelector("[data-ww-cycle]"):null;
+    const live = root.querySelector("[data-ww-pages]");
+    const interval = Math.max(6000,Number(root.dataset.wwRotate)||9000);
+    let entered=false, stopped=false, timer=0;
+    function plan() {
+      clearTimeout(timer);
+      if (!cycle) return;
+      const quiet=reduced.matches||root.closest("[data-paused]");
+      const run=entered&&!stopped&&!quiet&&!document.hidden&&!root.closest("[inert]")&&!document.querySelector("dialog[open]");
+      cycle.hidden=!!quiet;
+      root.dataset.wwPlayback=stopped?"stopped":run?"playing":"waiting";
+      cycle.textContent=stopped?cycle.dataset.wwStart:cycle.dataset.wwPause;
+      if(live) live.setAttribute("aria-live",run?"off":"polite");
+      if (!run) return;
+      timer=setTimeout(()=>{
+        if(!document.hidden&&!root.closest("[inert],[data-paused]")&&!document.querySelector("dialog[open]")&&
+           entered&&!stopped&&!reduced.matches) select((index+1)%tabs.length,"0",false,"cycle");
+        plan();
+      },interval);
+    }
+    function idle(e) {
+      if(!cycle||stopped||e?.target?.closest?.("[data-ww-cycle]"))return;
+      stopped=true;
+      plan();
+    }
     const animate = (n,keys,ms,delay=0) => {
       if (!n || reduced.matches || root.closest("[data-paused]")) return;
       n.animate?.(keys,{duration:ms,delay,fill:"backwards",easing:"cubic-bezier(.2,.65,.25,1)"});
@@ -21,6 +48,7 @@
     function select(i, frame="0", focus=false, source="tab") {
       if (!tabs[i]) return;
       if (pieces[i].length && !pieces[i].some(n => n.dataset.wwFrame === frame)) return;
+      if (index!==-1&&source!=="cycle") idle();
       const old = index;
       const changed = i !== old || String(root.dataset.frame) !== frame;
       index = i;
@@ -51,10 +79,12 @@
       panel.tabIndex = 0;
       tab.addEventListener("click", () => select(i));
       tab.addEventListener("keydown", e => {
-        if (!keys.includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+        const vertical=group.getAttribute("aria-orientation")==="vertical";
+        const key=vertical&&e.key==="ArrowDown"?"ArrowRight":vertical&&e.key==="ArrowUp"?"ArrowLeft":e.key;
+        if (!keys.includes(key) || e.altKey || e.ctrlKey || e.metaKey) return;
         e.preventDefault();
         const direction = getComputedStyle(group).direction === "rtl" ? -1 : 1;
-        const delta = e.key === "ArrowRight" ? direction : -direction;
+        const delta = key === "ArrowRight" ? direction : -direction;
         const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length-1 : (i+delta+tabs.length)%tabs.length;
         select(next,"0",true,"key");
       });
@@ -69,8 +99,27 @@
         group.scrollIntoView({block:"nearest",behavior:"instant"});
       }
     });
+    if(root.hasAttribute("data-ww-index")){
+      const adapt=()=>group.setAttribute("aria-orientation",root.getBoundingClientRect().width>=608?"vertical":"horizontal");
+      adapt();
+      if(window.ResizeObserver)new ResizeObserver(adapt).observe(root);
+    }
     root.setAttribute("data-enhanced","");
     select(Math.max(0,tabs.findIndex(t => t.hasAttribute("data-ww-default"))));
+    if(cycle&&root.hasAttribute("data-ww-rotate")&&window.IntersectionObserver){
+      // A service link or even a press on the current story ends the preview.
+      // Re-entering the viewport never resets that choice.
+      for(const name of ["pointerdown","focusin","keydown","click"])root.addEventListener(name,idle,true);
+      cycle.addEventListener("click",()=>{stopped=!stopped;plan();});
+      reduced.addEventListener?.("change",plan);
+      document.addEventListener("visibilitychange",plan);
+      new IntersectionObserver(([entry])=>{
+        const ready=entry.isIntersecting&&entry.intersectionRatio>=.65;
+        if(ready!==entered){entered=ready;plan();}
+      },{threshold:[0,.65]}).observe(group);
+      new MutationObserver(plan).observe(document.body,{subtree:true,attributes:true,attributeFilter:["data-paused","inert","open"]});
+      plan();
+    }
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-ww-story-link]");

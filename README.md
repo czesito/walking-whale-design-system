@@ -14,6 +14,8 @@
 
 [圖庫與圖版規範](foundations/graphics.md) · [下載可搜尋圖庫與 SVG](assets/downloads/Walking-Whale-Graphics-v1.zip)
 
+[案例、長文與平台清單 11](proposals/cis/reading-11/README.md) · [問卷、英文閱讀與首頁](proposals/cis/ww-cis-reading-11.zip) · [設計合樣](proposals/cis/reading-11/reading.png) · [50 秒手機預覽](proposals/cis/reading-11/tour.mp4) · [共用規範 DR-030](decisions/DR-030-plates-stories-and-fields.md)
+
 [圖版、故事與校樣 10](proposals/cis/plates-10/README.md) · [問卷、英文工坊與首頁](proposals/cis/ww-cis-plates-10.zip) · [設計合樣](proposals/cis/plates-10/plates.png) · [44 秒操作預覽](proposals/cis/plates-10/tour.mp4) · [英文控制項 DR-029](decisions/DR-029-controls.md)
 
 [按鈕、連結與輸入 09](proposals/cis/actions-09/README.md) · [英文首頁、檔案館試稿和問卷](proposals/cis/ww-cis-actions-09.zip) · [控制項對照](proposals/cis/actions-09/controls.png) · [手機操作預覽](proposals/cis/actions-09/tour.mp4) · [27 張銅橘與原印 SVG](assets/downloads/Walking-Whale-Illustrations-09.zip)

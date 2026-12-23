@@ -99,6 +99,87 @@
   });
 })();
 
+/* DR-030. A drawing may opt into a short leader, a margin note and
+   three real planes. Motion only changes the projection, never the data. */
+(()=>{
+ const quiet=matchMedia("(prefers-reduced-motion: reduce)");
+ for(const root of document.querySelectorAll("[data-ww-plates]")){
+  if(root.hasAttribute("data-ww-ready"))continue;
+  const one=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
+  const planes=all("[data-ww-plane]"),guides=all("[data-ww-pointer]"),stage=one(".ww-sheets__art");
+  const slider=one("input[data-ww-gap]"),button=one("[data-ww-stack]"),pins=all("button[data-ww-pick]");
+  const notes=all("[data-ww-caption]"),status=one("[data-ww-note]");
+  if(!planes.length||!stage||!button||!slider||!status||!pins.length||pins.length!==notes.length)continue;
+  let at=1,goal=1,frame=0,drag=null,discard=false;
+  const bound=v=>Math.max(0,Math.min(1,v));
+  function paint(v){
+   at=v;
+   for(const g of planes)g.setAttribute("transform","translate(0 "+((1-v)*Number(g.dataset.wwPlane))+")");
+   for(const p of guides){
+    const [x,y,tx,ty,dy]=p.dataset.wwPointer.split(" ").map(Number);
+    const py=y+dy*(1-v);
+    for(const path of p.querySelectorAll("path"))path.setAttribute("d","M"+x+" "+py+"L"+tx+" "+ty);
+    p.querySelector("circle").setAttribute("cy",py);
+   }
+   slider.value=String(Math.round(v*100));
+  }
+  function open(v,animate=true){
+   goal=bound(v);cancelAnimationFrame(frame);
+   button.textContent=goal>.17?button.dataset.wwStack:button.dataset.wwSeparate;
+   if(!animate||quiet.matches||root.closest("[data-paused]")||Math.abs(goal-at)<.001)return paint(goal);
+   const start=performance.now(),from=at;
+   function settle(now){
+    const t=bound((now-start)/1040);
+    if(t===1||quiet.matches||document.hidden||root.closest("[data-paused]"))return paint(goal);
+    paint(from+(goal-from)*t*t*t*(10+t*(6*t-15)));
+    frame=requestAnimationFrame(settle);
+   }
+   frame=requestAnimationFrame(settle);
+  }
+  function choose(i){
+   if(!pins[i])return;
+   pins.forEach((n,j)=>n.setAttribute("aria-pressed",String(i===j)));
+   status.textContent=notes[i].textContent;
+   root.dataset.wwActive=String(i);
+  }
+  for(const [i,pin] of pins.entries()){
+   pin.addEventListener("click",()=>{choose(i);if(goal<.5)open(1);});
+   new MutationObserver(()=>{if(pin.getAttribute("aria-pressed")==="true"&&root.dataset.wwActive!==String(i))choose(i);})
+    .observe(pin,{attributes:true,attributeFilter:["aria-pressed"]});
+  }
+  button.addEventListener("click",()=>open(goal>.17?0:1));
+  slider.addEventListener("input",()=>open(Number(slider.value)/100,false));
+  stage.addEventListener("pointerdown",e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   discard=false;
+   if(e.target.closest("button"))return;
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,initial:at,tracking:false};
+  });
+  stage.addEventListener("pointermove",e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.tracking){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+    if(Math.abs(dx)<Math.abs(dy)){drag=null;return;}
+    drag.tracking=true;discard=true;stage.setPointerCapture(e.pointerId);
+   }
+   open(drag.initial+dx*1.85/stage.clientWidth,false);
+  });
+  stage.addEventListener("pointerup",e=>{if(drag?.id===e.pointerId)drag=null;});
+  stage.addEventListener("pointercancel",()=>{drag=null;});
+  stage.addEventListener("lostpointercapture",e=>{if(e.target===stage)drag=null;});
+  stage.addEventListener("click",e=>{
+   if(discard&&e.detail){discard=false;e.preventDefault();e.stopPropagation();return;}
+   const layer=e.target.closest("[data-ww-layer]");
+   if(layer)pins[+layer.dataset.wwLayer]?.click();
+  },true);
+  choose(Math.max(0,pins.findIndex(n=>n.getAttribute("aria-pressed")==="true")));
+  root.setAttribute("data-ww-ready","");
+  one(".ww-sheets__controls").hidden=false;
+  open(1,false);
+ }
+})();
+
 /* DR-027. A story list remains readable in source order without JavaScript.
    With the script, each instance owns its tabs and optional reading steps. */
 (() => {
@@ -115,6 +196,33 @@
     const pieces = panels.map(n => Array.from(n.querySelectorAll("[data-ww-frame]")).filter(local));
     let index = -1;
     const keys = ["ArrowRight","ArrowLeft","Home","End"];
+    // DR-030. A timed introduction is opt-in. A new tab may be selected by
+    // a timer, but focus, scrolling and live announcements stay with the reader.
+    const cycle = root.hasAttribute("data-ww-rotate")&&window.IntersectionObserver?root.querySelector("[data-ww-cycle]"):null;
+    const live = root.querySelector("[data-ww-pages]");
+    const interval = Math.max(6000,Number(root.dataset.wwRotate)||9000);
+    let entered=false, stopped=false, timer=0;
+    function plan() {
+      clearTimeout(timer);
+      if (!cycle) return;
+      const quiet=reduced.matches||root.closest("[data-paused]");
+      const run=entered&&!stopped&&!quiet&&!document.hidden&&!root.closest("[inert]")&&!document.querySelector("dialog[open]");
+      cycle.hidden=!!quiet;
+      root.dataset.wwPlayback=stopped?"stopped":run?"playing":"waiting";
+      cycle.textContent=stopped?cycle.dataset.wwStart:cycle.dataset.wwPause;
+      if(live) live.setAttribute("aria-live",run?"off":"polite");
+      if (!run) return;
+      timer=setTimeout(()=>{
+        if(!document.hidden&&!root.closest("[inert],[data-paused]")&&!document.querySelector("dialog[open]")&&
+           entered&&!stopped&&!reduced.matches) select((index+1)%tabs.length,"0",false,"cycle");
+        plan();
+      },interval);
+    }
+    function idle(e) {
+      if(!cycle||stopped||e?.target?.closest?.("[data-ww-cycle]"))return;
+      stopped=true;
+      plan();
+    }
     const animate = (n,keys,ms,delay=0) => {
       if (!n || reduced.matches || root.closest("[data-paused]")) return;
       n.animate?.(keys,{duration:ms,delay,fill:"backwards",easing:"cubic-bezier(.2,.65,.25,1)"});
@@ -122,6 +230,7 @@
     function select(i, frame="0", focus=false, source="tab") {
       if (!tabs[i]) return;
       if (pieces[i].length && !pieces[i].some(n => n.dataset.wwFrame === frame)) return;
+      if (index!==-1&&source!=="cycle") idle();
       const old = index;
       const changed = i !== old || String(root.dataset.frame) !== frame;
       index = i;
@@ -152,10 +261,12 @@
       panel.tabIndex = 0;
       tab.addEventListener("click", () => select(i));
       tab.addEventListener("keydown", e => {
-        if (!keys.includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+        const vertical=group.getAttribute("aria-orientation")==="vertical";
+        const key=vertical&&e.key==="ArrowDown"?"ArrowRight":vertical&&e.key==="ArrowUp"?"ArrowLeft":e.key;
+        if (!keys.includes(key) || e.altKey || e.ctrlKey || e.metaKey) return;
         e.preventDefault();
         const direction = getComputedStyle(group).direction === "rtl" ? -1 : 1;
-        const delta = e.key === "ArrowRight" ? direction : -direction;
+        const delta = key === "ArrowRight" ? direction : -direction;
         const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length-1 : (i+delta+tabs.length)%tabs.length;
         select(next,"0",true,"key");
       });
@@ -170,8 +281,27 @@
         group.scrollIntoView({block:"nearest",behavior:"instant"});
       }
     });
+    if(root.hasAttribute("data-ww-index")){
+      const adapt=()=>group.setAttribute("aria-orientation",root.getBoundingClientRect().width>=608?"vertical":"horizontal");
+      adapt();
+      if(window.ResizeObserver)new ResizeObserver(adapt).observe(root);
+    }
     root.setAttribute("data-enhanced","");
     select(Math.max(0,tabs.findIndex(t => t.hasAttribute("data-ww-default"))));
+    if(cycle&&root.hasAttribute("data-ww-rotate")&&window.IntersectionObserver){
+      // A service link or even a press on the current story ends the preview.
+      // Re-entering the viewport never resets that choice.
+      for(const name of ["pointerdown","focusin","keydown","click"])root.addEventListener(name,idle,true);
+      cycle.addEventListener("click",()=>{stopped=!stopped;plan();});
+      reduced.addEventListener?.("change",plan);
+      document.addEventListener("visibilitychange",plan);
+      new IntersectionObserver(([entry])=>{
+        const ready=entry.isIntersecting&&entry.intersectionRatio>=.65;
+        if(ready!==entered){entered=ready;plan();}
+      },{threshold:[0,.65]}).observe(group);
+      new MutationObserver(plan).observe(document.body,{subtree:true,attributes:true,attributeFilter:["data-paused","inert","open"]});
+      plan();
+    }
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-ww-story-link]");
@@ -179,6 +309,42 @@
     const panel = document.getElementById(a.dataset.wwStoryLink);
     instances.get(panel)?.();
   },true);
+})();
+
+/* DR-030. Integer fields opt into Q2 individually. Keep direct input,
+   the owner's validation and the action itself separate from stepping. */
+(()=>{
+ for(const entry of document.querySelectorAll(".ww-entry--step")){
+  const input=entry.querySelector("input[data-ww-quantity]");
+  const keys=Array.from(entry.querySelectorAll("button[data-ww-step-by]"));
+  if(!input||!keys.length||entry.hasAttribute("data-ww-stepped"))continue;
+  entry.setAttribute("data-ww-stepped","");
+  const limits=()=>[Number(input.dataset.wwMin??1),Number(input.dataset.wwMax??Number.MAX_SAFE_INTEGER)];
+  function update(){
+   const [min,max]=limits(),value=Number(input.value);
+   const known=input.value.trim()!==""&&Number.isSafeInteger(value)&&value>=min&&value<=max;
+   for(const key of keys){
+    const delta=Number(key.dataset.wwStepBy);
+    key.disabled=input.readOnly||input.disabled||max<min||(known&&(delta<0?value<=min:value>=max));
+   }
+  }
+  function step(button){
+   if(input.readOnly||input.disabled)return;
+   const [min,max]=limits(),n=Number(input.value),delta=Number(button.dataset.wwStepBy);
+   if(!Number.isSafeInteger(delta)||!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||min>max)return;
+   const next=Number.isSafeInteger(n)&&input.value.trim()?Math.min(max,Math.max(min,n+delta)):min;
+   if(String(next)===input.value)return;
+   input.value=String(next);
+   input.dispatchEvent(new Event("input",{bubbles:true}));
+   input.dispatchEvent(new Event("change",{bubbles:true}));
+   if(button.disabled&&button===document.activeElement)input.focus({preventScroll:true});
+  }
+  for(const b of keys)b.addEventListener("click",()=>step(b));
+  input.addEventListener("input",update);
+  input.form?.addEventListener("reset",()=>requestAnimationFrame(update));
+  new MutationObserver(update).observe(input,{attributes:true,attributeFilter:["data-ww-min","data-ww-max","disabled","readonly"]});
+  update();
+ }
 })();
 
 /* DR-027. Move one list of links between the rail and a modal. No copy of

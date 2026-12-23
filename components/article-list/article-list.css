@@ -26,3 +26,26 @@
 @media (max-width: 640px) {
   .ww-article-item { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* DR-030. R1 uses a crop from the actual entry. R2 omits the image cell. */
+.ww-library { margin-top: 2.75rem; font: 400 1rem/1.48 var(--ww-font-family-ui); }
+.ww-library .ww-library__item {
+  display: grid; grid-template-columns: minmax(0,1fr) 24px; align-items: center; gap: 1.06rem;
+  padding-block: 1.5rem; margin-top: .76rem; border-block: 1px solid var(--ww-color-bone); color: var(--ww-color-abyss);
+  text-decoration: none;
+}
+.ww-library__item:has(.ww-library__thumb) { grid-template-columns: 23% minmax(0,1fr) 24px; }
+.ww-library__item strong { display: block; font: 400 1.42rem/1.18 var(--ww-reading-family-display); margin-block: .38rem .54rem; }
+.ww-library__item small { display: block; font: 400 13px/1.46 "IBM Plex Mono",monospace; }
+.ww-library__item [data-memory] { display: block; color: var(--ww-color-tidal); font-size: .875rem; }
+.ww-library__item:hover strong { text-decoration: underline; text-underline-offset: .21em; text-decoration-thickness: 1px; }
+.ww-library__thumb { display: block; aspect-ratio: 1.21; overflow: hidden; display: grid; place-items: center; }
+.ww-library__thumb .ww-print { width: 168%; max-width: none; }
+@container journal (max-width: 29rem) {
+ .ww-library .ww-library__item { column-gap: .65rem; }
+ .ww-library__item:has(.ww-library__thumb) { grid-template-columns: 20% minmax(0,1fr) 24px; }
+ .ww-library__item [data-memory] { display: none; }
+ .ww-library__item strong { font-size: 1.21rem; }
+ .ww-library__thumb { aspect-ratio: .9; }
+ .ww-library__thumb .ww-print { width: 202%; }
+}

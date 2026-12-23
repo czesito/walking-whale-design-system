@@ -38,6 +38,12 @@
 - 位置全部用 SVG 座標表達，不使用 style 屬性（DR-016）。
 - 托線長度要蓋過說明文字：中文約每字 25 單位，英文約每字 14 單位。
 
-## 互動試樣
+## 服務與工具教學圖版
 
-[第 10 輪圖版](../../proposals/cis/plates-10/README.md)比較三種指向方式與圖下說明。動態圖會從同一個投影計算位置和引線，另有可用鍵盤操作的圖下索引。原有靜態圖版沿用 DR-015，這批比較稿待評。
+依 [DR-030](../../decisions/DR-030-plates-stories-and-fields.md)，服務剖面與工具教學可以用 D1 分層、L1 短引線、G3 書旁小註。最小結構見 [sample-sheets](figure.html)。在頁尾載入 `dist/ww.js`。
+
+- `figure.ww-sheets[data-ww-plates]` 包住圖、控制和圖說。`.ww-sheets__art` 裡的 SVG 以展開時的座標繪製。每個 `data-ww-plane` 寫合起時的垂直位移，單位為 viewBox 單位。圖稿本身的變形放在下一層。
+- `data-ww-layer="0"` 從 0 起對應 `button[data-ww-pick]`。同一按鈕在圖下要有名稱。每層依序提供一個 `[data-ww-caption]`。選中的文字進入 `.ww-sheets__note[data-ww-note]`。沒有腳本時保留全部文字。
+- `data-ww-pointer` 的五個數字依序是落點 x、y，編號邊緣 x、y，以及落點所屬圖層的位移。兩條重疊的 path 和一枚圓點保持可見的間隙。
+- `input[data-ww-gap]` 使用 0 至 100，另提供 `data-ww-stack` 與 `data-ww-separate` 兩個可讀動詞。使用者不必抓住引線。動態可中斷，開啟減少動態時直接定位。
+- [英文首頁](../../proposals/cis/ww-cis-home-11.html)示範深色底，[Class desk](../../proposals/cis/ww-cis-fieldbook-11.html#desk)示範工具的展開說明。文章以靜態圖版為日常用法。

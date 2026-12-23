@@ -3678,3 +3678,211 @@ html:has(.ww-room09[open]) { overflow: hidden; }
 .ww-review10 .ww-trials[data-study=whole] .ww-trials__top { display: flex; grid-column: 1/-1; }
 .ww-review10 .ww-trials[data-study=whole] .ww-trials__mix { grid-row: auto; margin-top: -.3rem; }
 .ww-review10 .ww-trials[data-study=whole] .ww-trials__mix>p:first-child { display: none; }
+
+/* 11. The interactive sea and the S1 reading index share the same
+   selection as their respective text controls. */
+.ww-issue11 #services .ww-hm__column {
+  --plate-text: var(--chalk); --plate-ground: var(--navy); --plate-label: var(--sky);
+  max-width: 38rem; min-width: 0; margin-inline: auto;
+}
+.ww-issue11 #column .ww-sheets__art { width: 100%; }
+.ww-issue11 #column .ww-sheets__art [data-slice] { transform: none; }
+.ww-issue11 #column .ww-sheets__art [data-station-key] { right: 7.18%; color: var(--sky); }
+.ww-issue11 #column .ww-sheets__art [data-station-key][aria-pressed=true] { color: var(--navy); }
+.ww-issue11 #column .ww-sheets__art [data-station-key="0"] { top: 15.48%; }
+.ww-issue11 #column .ww-sheets__art [data-station-key="1"] { top: 48.45%; }
+.ww-issue11 #column .ww-sheets__art [data-station-key="2"] { top: 81.31%; }
+.ww-issue11 #column figcaption { min-height: 5.7rem; }
+.ww-issue11 #column .ww-sheets__controls input { accent-color: var(--sky); }
+.ww-issue11 #meeting .ww-tale__hint { justify-content: start; gap: 0 1rem; }
+.ww-issue11 #meeting .ww-tale__hint [data-ww-cycle] { margin-inline-start: auto; }
+.ww-issue11 #meeting .ww-voices__pages .ww-stories__panel { padding-block: 0; }
+.ww-issue11 #meeting .ww-hm__passages { padding-top: 1.15rem; gap: clamp(1.8rem,3.25vw,3.4rem); }
+.ww-issue11 #meeting .ww-hm__passages blockquote { margin-top: .77rem; text-wrap: pretty; }
+.ww-issue11 #meeting .ww-hm__shared .ww-action { margin-top: .27rem; }
+.ww-issue11 #meeting .ww-hm__shared p.ww-fw__cap { font: 400 13px/1.46 var(--serial); letter-spacing: .14em; margin: 1.22rem auto .5rem; }
+.ww-issue11 #meeting .ww-hm__shared p+p { font: 400 clamp(1.375rem,2.2vw,1.5625rem)/1.36 var(--book); margin-inline: auto; text-wrap: balance; }
+.ww-issue11 #meeting .ww-voices__pages { min-height: 22rem; overflow-anchor: none; }
+.ww-issue11 #meeting .ww-stories__tabs { overflow-anchor: none; }
+@media(min-width: 931px){
+ .ww-issue11 #meeting[data-enhanced] .ww-voices__layout { grid-template-columns: 21% minmax(0,1fr); gap: 5.8%; }
+ .ww-issue11 #meeting .ww-hm__passages { min-height: 15rem; }
+}
+@media(max-width: 930px){
+ .ww-issue11 #meeting .ww-hm__passages { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
+ .ww-issue11 #meeting .ww-voices__pages { min-height: 28rem; }
+ .ww-issue11 #services .ww-hm__column { margin: auto; min-width: min(100%,18rem); }
+}
+@media(max-width: 560px){
+ .ww-issue11 #meeting .ww-tale__hint { display: grid; grid-template-columns: 1fr auto; }
+ .ww-issue11 #meeting .ww-tale__hint [data-ww-cycle] { grid-column: 2; grid-row: 1 / span 2; }
+ .ww-issue11 #meeting .ww-tale__hint p { font-size: 1rem; }
+ .ww-issue11 #meeting .ww-stories__tab { font-size: .98rem; }
+ .ww-issue11 #meeting .ww-hm__passages { min-height: 21rem; }
+ .ww-issue11 #meeting .ww-hm__passages blockquote { font-size: 1.375rem; }
+}
+@media(max-width: 360px){
+ .ww-issue11 #meeting .ww-tale__hint { gap: .15rem .42rem; }
+ .ww-issue11 #meeting .ww-stories__tab { font-size: .925rem; }
+}
+
+/* An English case, an essay and an operating view, in one local document. */
+.ww-book-page { --mast: 5.8rem; }
+.ww-book {
+  color: var(--ww-color-abyss); background: var(--ww-color-pearl); margin: auto; min-width: 0;
+  container: journal / inline-size; font: 400 1rem/1.48 var(--ui); overflow-wrap: break-word;
+}
+.ww-book-page .ww-book { width: min(100% - clamp(2.5rem,9.7vw,10rem),77rem); }
+.ww-book__imprint { display: flex; align-items: center; justify-content: space-between; gap: .3rem; }
+.ww-book__imprint>div:last-child { text-align: right; }
+.ww-book .ww-ink-label {
+  display: flex; align-items: baseline; gap: 1rem; letter-spacing: .14em; text-transform: uppercase;
+  font: 400 13px/1.46 var(--serial); color: var(--sea);
+}
+.ww-book .ww-ink-label span { letter-spacing: .06em; color: var(--navy); }
+.ww-book__imprint small { font: 400 .82rem/1.4 var(--ui); color: var(--sea); }
+.ww-book__bar {
+  position: sticky; top: 0; z-index: 5; background: var(--chalk); display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0 1rem; border-block: 1px solid var(--hair);
+}
+.ww-book__nav { display: flex; align-items: stretch; gap: clamp(1.14rem,3.9cqi,3.1rem); }
+.ww-book .ww-book__nav a {
+  display: flex; min-width: 46px; min-height: 53px; position: relative; gap: .64rem; padding: .86rem 0;
+  font: 400 1.02rem/1.4 var(--ui); color: var(--sea); align-items: baseline; text-decoration: none;
+}
+.ww-book__nav a>span { font: 400 13px/1.4 var(--serial); }
+.ww-book .ww-book__nav a:is([aria-current],:hover) { color: var(--navy); }
+.ww-book__nav a[aria-current]::after { content: ""; height: 2px; background: var(--navy); position: absolute; inset: auto 0 -1px; }
+.ww-book__bar .ww-chapter-strip { min-width: 16rem; }
+.ww-book[data-mode=desk] .ww-chapter-strip { display: none; }
+.ww-book .ww-leaf { margin-top: clamp(1.8rem,4.65cqi,4rem); }
+.ww-book .ww-book__foot { display: flex; align-items: center; justify-content: space-between; gap: .3rem 1.5rem; flex-wrap: wrap; border-top: 1px solid var(--hair); margin-top: 4rem; padding-block: 1.1rem 1.9rem; }
+.ww-book__foot>span { font: 400 .875rem/1.48 var(--ui); color: var(--sea); }
+.ww-book button.ww-quiet {
+  display: inline-flex; align-items: center; justify-content: center; gap: .43rem; padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: var(--sea); min-height: 44px; min-width: 44px; font: 400 .925rem/1.45 var(--ui);
+  text-decoration: underline; text-underline-offset: .23em;
+}
+.ww-book .ww-quiet svg { flex: none; }
+.ww-book .ww-quiet:where(:hover,:focus-visible) { color: var(--navy); }
+.ww-book:not([data-enhanced]) :is(.ww-chapter-strip,.ww-clipping,.ww-cite,.ww-text__try,.ww-book__foot button){ display: none; }
+.ww-book .ww-leaf :is(h1,h2):focus { outline: none; }
+@container journal (max-width: 44rem) {
+ .ww-book .ww-book__nav { width: 100%; justify-content: space-between; gap: 0; }
+ .ww-book .ww-book__nav a { min-height: 46px; font-size: .9375rem; padding-block: .72rem; }
+ .ww-book__bar .ww-chapter-strip { width: 100%; min-width: 0; border-top: 1px solid var(--hair); }
+}
+@container journal (max-width: 26rem) {
+ .ww-book__imprint .ww-ink-label { font-size: 12px; letter-spacing: .09em; gap: .6rem; }
+ .ww-book .ww-book__nav a { gap: .34rem; }
+ .ww-book__nav a>span { font-size: 12px; }
+}
+@container journal (max-width: 21rem) {
+ .ww-book .ww-book__nav a>span,.ww-book__imprint .ww-ink-label span { display: none; }
+ .ww-book__imprint small { font-size: .73rem; }
+ .ww-book__imprint .ww-ink-label { display: block; font-size: 11px; }
+ .ww-book .ww-leaf__start h1 { font-size: 2.48rem; }
+}
+@media print {
+ .ww-book :is(.ww-book__bar,.ww-book__foot,.ww-pages__rail,.ww-clipping,.ww-text__try,.ww-library,.ww-cite) { display: none !important; }
+ .ww-book .ww-pages { display: block !important; }
+ .ww-book .ww-leaf__opener { break-inside: avoid; }
+ .ww-book .ww-text .ww-text__note[hidden] { display: block !important; }
+}
+.ww-book[data-join=j0] .ww-text__try,.ww-book[data-share=f3] .ww-clipping { display: none; }
+@container journal (max-width: 21rem){
+ .ww-book__imprint>div:last-child small { display: none; }
+ .ww-book__imprint>div:last-child .ww-ink-label { text-align: center; line-height: 1.65; }
+ .ww-register .ww-register__opening .ww-ink-label { display: none; }
+ .ww-register__guide .ww-fold details summary { grid-template-columns: 1.35rem auto 1.13rem; gap: .45rem; }
+ .ww-register__guide .ww-fold details summary span { font-size: 1rem; }
+}
+@container journal (max-width: 23rem) {
+ .ww-book__imprint>div:last-child .ww-ink-label { text-wrap: balance; }
+ .ww-register .ww-register__opening .ww-ink-label { display: none; }
+ .ww-register .ww-register__opening h1 { font-size: 1.97rem; }
+ .ww-register__sum { font-size: .82rem; }
+}
+
+/* 11. One English sample under a Chinese comparison. Full view uses the
+   exact book and its current data. The sample's form is never serialised. */
+.ww-review11 .ww-trials { grid-template-columns: minmax(0,1fr) auto; gap: .91rem .54rem; }
+.ww-review11 .ww-trials .ww-trials__top { display: contents; }
+.ww-review11 .ww-trials[data-study=start] .ww-trials__top { display: none; }
+.ww-review11 .ww-trials :is(#versions,.ww-trials__body,.ww-trials__choice,.ww-trials__mix) { grid-column: 1/-1; }
+.ww-review11 .ww-trials .ww-trials__tools { grid-column: 1; grid-row: 2; flex-wrap: wrap; margin: 0; gap: .2rem .74rem; }
+.ww-review11 .ww-trials #larger { grid-column: 2; grid-row: 2; min-height: 44px; }
+.ww-review11 .ww-trials #versions .ww-fw__nav { min-width: 0; padding: .52rem .25rem; min-height: 55px; flex: 1; flex-direction: column; gap: .27rem; line-height: 1.38; text-wrap: balance; }
+.ww-review11 .ww-trials__choice { flex-wrap: wrap; gap: .5rem; }
+.ww-review11 .ww-trials__choice #take { margin-left: auto; }
+.ww-review11 .ww-trials__choice #active-trial { color: var(--sea); font-size: .875rem; }
+.ww-review11 .ww-trials__mix [data-origin] { grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) 2.6rem; }
+.ww-review11 .ww-trials[data-study=whole] .ww-trials__top { display: flex; grid-column: 1/-1; }
+.ww-review11 .ww-trials[data-study=whole] #specimen { display: none; }
+.ww-review11 .ww-trials[data-study=whole] .ww-trials__mix { grid-row: auto; margin-top: -.35rem; }
+.ww-review11 .ww-trials[data-study=whole] .ww-trials__mix>p:first-child { display: none; }
+.ww-review11 .ww-fw__question>#bar { z-index: 10; }
+.ww-review11 .ww-book-trial { width: min(98vw,88rem); }
+.ww-review11 .ww-book-trial .ww-room09__bar { height: 58px; gap: .45rem; }
+.ww-review11 .ww-book-trial .ww-room09__paper { padding-top: 0; }
+.ww-review11 .ww-book-trial .ww-book__bar { top: 58px; }
+.ww-review11 .ww-book-trial .ww-pages__rail { top: 10rem; }
+.ww-review11 .ww-book-trial .ww-book__imprint { display: none; }
+.ww-review11 .ww-book-trial #version-line { font: 400 .82rem/1.44 var(--serial); text-align: center; }
+.ww-review11 .ww-book-trial .ww-batch__work { top: 7.1rem; }
+.ww-review11 .ww-book-trial :is(#close-room,#fresh) { flex: none; min-height: 44px; }
+.ww-review11 .ww-trials :is(.ww-book__imprint,.ww-book__foot,.ww-book__nav,.ww-library,.ww-register__opening,.ww-register__foot,.ww-register__guide) { display: none; }
+.ww-review11 .ww-trials .ww-register { margin: 0; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=toc],[data-focus=meter]) .ww-book__bar { display: none; }
+.ww-review11 .ww-trials .ww-leaf { margin: .25rem 0 0; }
+.ww-review11 .ww-trials .ww-leaf .ww-pages { margin-top: 1.28rem; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=start],[data-focus=cover]) .ww-leaf__opener { display: none; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=summary]) .ww-digest { display: none; }
+.ww-review11 .ww-trials [data-focus]:is([data-focus=start],[data-focus=cover]) .ww-pages { display: none; }
+.ww-review11 .ww-trials [data-focus=start] .ww-leaf__start { display: none; }
+.ww-review11 .ww-trials [data-focus=start] figure { width: min(100%,36rem); margin-inline: auto; }
+.ww-review11 .ww-trials [data-focus=start] figcaption { padding-inline-start: 1rem; border-left: 1px solid var(--navy); }
+.ww-review11 .ww-trials [data-focus=start] .ww-leaf__opener { display: block; }
+.ww-review11 .ww-trials [data-focus=summary] .ww-digest { margin-top: 0; }
+.ww-review11 .ww-trials [data-focus=summary] :is(.ww-text>section:not(:first-child),.ww-text>section>p:nth-of-type(n+2)) { display: none; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=toc],[data-focus=meter]) .ww-pages { grid-template-columns: 1fr; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=toc],[data-focus=meter]) .ww-pages__rail { display: none; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=toc],[data-focus=meter],[data-focus=share],[data-focus=join]) .ww-tailpiece { display: none; }
+.ww-review11 .ww-trials [data-focus=join] :is(.ww-clipping,.ww-endnote,.ww-text__source,.ww-pages__rail) { display: none; }
+.ww-review11 .ww-trials [data-focus=join]:not([data-join=j3]) .ww-tailpiece { display: none; }
+.ww-review11 .ww-trials [data-focus=join][data-join=j1] .ww-text>section:not(:nth-child(2)),
+.ww-review11 .ww-trials [data-focus=join][data-join=j2] .ww-text>section:not(:nth-child(3)),
+.ww-review11 .ww-trials [data-focus=join][data-join=j3] .ww-text>section:not(:nth-child(4)),
+.ww-review11 .ww-trials [data-focus=join][data-join=j0] .ww-text>section:not(:nth-child(2)),
+.ww-review11 .ww-trials [data-focus=join]:not([data-join=j2]) .ww-text>section>p:not(:last-of-type) { display: none; }
+.ww-review11 .ww-trials [data-focus=join] .ww-text>section { margin-top: 0; }
+.ww-review11 .ww-trials [data-focus=join] .ww-tailpiece { margin-top: 1.5rem; }
+.ww-review11 .ww-trials:is([data-study=toc],[data-study=meter]) #specimen {
+  height: min(62svh,34rem); overflow: auto; overscroll-behavior: auto;
+  border-bottom: 1px solid var(--hair); scrollbar-width: thin;
+}
+.ww-review11 .ww-trials .ww-book__bar { top: 0; }
+.ww-review11 .ww-trials .ww-book__bar .ww-chapter-strip { width: 100%; min-width: 0; border-top: none; }
+.ww-review11 .ww-trials .ww-chapter-strip__menu { max-height: min(38svh,19rem); }
+.ww-review11 .ww-trials [data-focus=quote] .ww-text>section:not(:nth-child(3)),
+.ww-review11 .ww-trials [data-focus=quote] .ww-text>section>p:last-of-type,
+.ww-review11 .ww-trials [data-focus=notes] .ww-text>section:not(:nth-child(2)),
+.ww-review11 .ww-trials [data-focus=notes] .ww-text>section>p:not(:last-of-type),
+.ww-review11 .ww-trials [data-focus=share] .ww-text>section,.ww-review11 .ww-trials [data-focus=share] :is(.ww-endnote,.ww-fold) { display: none; }
+.ww-review11 .ww-trials :is([data-focus=notes],[data-focus=quote]) .ww-text>section { margin-top: 0; }
+.ww-review11 .ww-trials [data-focus=share] .ww-library { display: block; margin-top: 2.5rem; }
+.ww-review11 .ww-trials [data-focus=share] :is(.ww-tailpiece,.ww-clipping) { margin-top: 0; }
+.ww-review11 .ww-trials [data-focus]:not([data-focus=filters]) .ww-find { display: none; }
+.ww-review11 .ww-trials [data-focus]:is([data-focus=list],[data-focus=inspect],[data-focus=filters]) :is(.ww-register__check,.ww-batch__all,#select-list) { display: none; }
+.ww-review11 .ww-trials .ww-batch__work { position: static; }
+.ww-review11 .ww-trials [data-focus=filters] .ww-register__frame { max-height: 23rem; overflow-y: auto; }
+.ww-review11 .ww-trials .ww-book :is(a,button,input,select,textarea,summary) { scroll-margin-block: 7rem 2.2rem; }
+@media(max-width:43rem){
+ .ww-review11 .ww-book-trial { --room-pad: max(1rem,4vw); width: 100vw; max-height: 100dvh; }
+ .ww-review11 .ww-book-trial #version-line { font-size: .74rem; letter-spacing: -.03em; }
+ .ww-review11 .ww-trials__mix [data-origin] { font-size: .875rem; gap: .5rem; }
+}
+@media(max-width:23rem){
+ .ww-review11 .ww-trials__rail { gap: .16rem; }
+ .ww-review11 .ww-trials #versions .ww-fw__nav { font-size: .8125rem; padding-inline: .17rem; }
+}

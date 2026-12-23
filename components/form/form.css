@@ -175,3 +175,34 @@
 }
 .ww-entry--long>label { display: block; position: static; padding-inline: 0; margin-bottom: .48rem; overflow-wrap: anywhere; }
 .ww-entry--long .ww-writing { padding-block: .33rem; }
+
+/* DR-030. Use a text radio group for a short list of conditions. Keep
+   native semantics for a long list and direct input for exact values. */
+fieldset.ww-choices { min-width: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.ww-choices legend { font: 500 .89rem/1.46 var(--ww-font-family-ui); padding: 0; }
+.ww-choices label {
+  display: inline-flex; align-items: center; min-height: 44px; gap: .56rem;
+  font: 400 1rem/1.38 var(--ww-font-family-ui); cursor: pointer;
+}
+.ww-choices input,.ww-register input[type=checkbox] {
+  margin: 0; width: 1.12rem; height: 1.12rem; accent-color: var(--ww-color-abyss); cursor: pointer;
+}
+.ww-choices .ww-choices__image { display: block; aspect-ratio: 1.7; width: 100%; min-width: 0; overflow: hidden; }
+.ww-choices.ww-choices--visual { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,6rem),1fr)); gap: 1rem; }
+.ww-choices--visual label {
+  display: grid; grid-template-columns: auto 1fr; align-content: start; padding-block: .5rem; border-bottom: 1px solid var(--ww-color-bone);
+}
+.ww-choices--visual label:has(:checked) { border-bottom-color: var(--ww-color-abyss); }
+.ww-choices--visual .ww-choices__image { grid-column: 1/-1; }
+.ww-entry.ww-entry--step .ww-writing input { text-align: center; font-variant-numeric: tabular-nums; }
+.ww-entry.ww-entry--step .ww-writing button {
+  min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 0; background: transparent; padding: 0; color: var(--ww-color-abyss);
+}
+.ww-entry.ww-entry--step .ww-writing button:hover:enabled { background: var(--ww-color-mist); }
+.ww-reply { font: 400 .875rem/1.48 var(--ww-font-family-ui); color: var(--ww-color-tidal); }
+.ww-reply[data-done] { color: var(--ww-color-status-success); }
+@container register (max-width: 25rem) {
+ fieldset.ww-choices { gap: 0 1rem; }
+ .ww-choices label { gap: .4rem; font-size: .94rem; }
+}
