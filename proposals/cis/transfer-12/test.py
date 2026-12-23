@@ -524,6 +524,7 @@ def home(b,w):
             l("#open-menu").press("Enter")
             expect(l("#shut")).to_be_focused()
             l("#shut").press("Escape")
+            expect(l("#menu")).to_be_hidden(timeout=1000)
             expect(l("#open-menu")).to_be_focused()
         act(p,"#open-menu")
         act(p,'#desktop [href="#conversation"]')
@@ -531,6 +532,10 @@ def home(b,w):
         act(p,"#open-menu")
         expect(l('#desktop [href="#conversation"]')).to_have_attribute("aria-current","location")
         p.keyboard.press("Escape")
+        # WebKit posts the native dialog cancel after keydown has returned.
+        # Check both observable outcomes before continuing to the next task.
+        expect(l("#menu")).to_be_hidden(timeout=1000)
+        expect(l("#open-menu")).to_be_focused()
     assert l("#meeting[data-ww-rotate='9000']").count()==1
     assert l("#work .ww-hm__case").count()==7
     assert l("#menu").is_hidden()
