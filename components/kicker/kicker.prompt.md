@@ -15,7 +15,7 @@
 | Class 或屬性 | 用途 |
 |---|---|
 | `ww-kicker` | 標籤本體（定義於 type.css）。英文為等寬大寫，中文為 UI 字體、13px、不轉大小寫 |
-| `ww-kicker__no` | B1 的編號，例如 `No. 01`（DR-013） |
+| `ww-kicker__no` | B1 的編號，例如 `No. 01` |
 | `ww-on-dark` | Abyss 底上，標籤自動換成 Bone 色 |
 
 ## 規則

@@ -37,7 +37,13 @@ def library():
             add(ROOT/path)
             lines.append(f'- [{item["zh"]} · {item["en"]}]({path})')
         sections.append('\n'.join(lines))
-    members['README.md']=((ROOT/'tools/web/guide.md').read_text(encoding='utf8').strip()+'\n\n'+'\n\n'.join(sections)+'\n').encode('utf8')
+    guide=(ROOT/'tools/web/guide.md').read_text(encoding='utf8').strip().replace('](../../','](')
+    index=guide+'\n\n'+'\n\n'.join(sections)+'\n'
+    for link in re.findall(r'\]\(([^ )]+)\)',index):
+        parts=urlsplit(link)
+        if not parts.scheme and parts.path and unquote(parts.path) not in members:
+            raise ValueError(f'Guide needs {link}')
+    members['README.md']=index.encode('utf8')
     for path,data in members.items():
         if PurePosixPath(path).suffix not in {'.html','.css'}:continue
         text=data.decode('utf8')

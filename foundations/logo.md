@@ -1,6 +1,6 @@
 # Walking Whale Logo
 
-對外使用鯨骨在上、WALKING WHALE 在下的完整標誌。第二版採用 [B5 × G3 定稿](../decisions/DR-021-b5-g3.md)。中英文頁面共用這份英文圖稿。主標誌的替代文字為 `Walking Whale`。若連結已有完整名稱，內部圖片使用空白替代文字。繁中官網僅在頁尾另以輔助文字標示「走路鯨魚」，保留圖稿的保護區。
+對外使用鯨骨在上、WALKING WHALE 在下的完整標誌。[主標誌母檔](../assets/source/walking-whale-logo.svg)採用 B5 × G3，尾尖與頭頂同高。中英文頁面共用這份英文圖稿。主標誌的替代文字為 `Walking Whale`。若連結已有完整名稱，內部圖片使用空白替代文字。繁中官網僅在頁尾另以輔助文字標示「走路鯨魚」，保留圖稿的保護區。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/wordmark/walking-whale-wordmark-stacked-pearl.svg">
@@ -9,7 +9,7 @@
 
 ## 選檔
 
-[定稿下載頁](../proposals/logo/ww-logo-final-v2.html)可離線開啟。手機可下載[單檔 HTML 壓縮包](../proposals/logo/ww-logo-final-v2.zip)。[完整素材 ZIP](../assets/downloads/Walking-Whale-Logo-v2.zip) 內含三色 SVG、寬 3200 px 的透明 PNG、單黑 K100 向量 PDF、A4 試印頁與使用說明。
+[完整素材 ZIP](../assets/downloads/Walking-Whale-Logo-v2.zip) 內含三色 SVG、寬 3200 px 的透明 PNG、單黑 K100 向量 PDF、A4 試印頁與使用說明。
 
 | 使用情境 | SVG 向量檔 | 透明 PNG，寬 1600px |
 |---|---|---|
@@ -38,7 +38,7 @@
 
 ## 網頁保護區
 
-[第 04 輪試算](../proposals/cis/ww-cis-first-meeting-04.zip)可輸入表頭空位，查看兩種標誌和保護區的實際尺寸。[元件用法](../components/logo/logo.prompt.md)提供可複製的標記。
+[元件用法](../components/logo/logo.prompt.md)提供可複製的標記。
 
 | 載入方式 | 標誌寬 | 每邊留白 | 至少預留寬 × 高 |
 | --- | --- | --- | --- |
@@ -72,7 +72,7 @@
 
 ## 頭像與分頁小圖
 
-[DR-025](../decisions/DR-025-footfall-icon.md) 採用 **B13 微俯 × D10 十節**。頭像與分頁共用[同一份圖](../assets/source/walking-whale-footfall.svg)。正式署名、網站頁首、提案封面和文件表頭仍用頁首的完整英文主標誌。
+採用 **B13 微俯 × D10 十節**。頭像與分頁共用[同一份圖](../assets/source/walking-whale-footfall.svg)。正式署名、網站頁首、提案封面和文件表頭仍用頁首的完整英文主標誌。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/icon/walking-whale-icon-pearl.svg">
@@ -101,4 +101,4 @@
 
 ## 維護
 
-見 [DR-021](../decisions/DR-021-b5-g3.md)、[DR-025](../decisions/DR-025-footfall-icon.md)、[產生工具](../tools/logo/README.md) 與 [檔案清單](../assets/manifest.json)。品牌資產的使用範圍見 [TRADEMARKS.md](../TRADEMARKS.md)。
+見[產生工具](../tools/logo/README.md) 與 [檔案清單](../assets/manifest.json)。品牌資產的使用範圍見 [TRADEMARKS.md](../TRADEMARKS.md)。

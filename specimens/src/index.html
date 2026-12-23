@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WW 色彩與字體</title>
+<title>色彩與字體 · Walking Whale</title>
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icon/walking-whale-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon/walking-whale-favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icon/walking-whale-icon-abyss.svg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/hant-fonts.css">
 <link rel="stylesheet" href="../css/reading-fonts.css">
 <!-- @ww:css -->
 <style>
@@ -72,12 +73,6 @@ table.tokens { min-width: 560px; }
 .role > .tag { font-family: var(--ww-font-family-mono); font-size: var(--ww-font-size-sm); color: var(--ww-color-text-muted); letter-spacing: 0; }
 .col-head { font-family: var(--ww-font-family-ui); font-size: var(--ww-font-size-ui); font-weight: var(--ww-font-weight-semibold); color: var(--ww-color-text-secondary); }
 
-.btns { display: flex; flex-wrap: wrap; gap: var(--ww-space-3); }
-.btn { font-family: var(--ww-font-family-ui); font-size: var(--ww-font-size-ui); font-weight: var(--ww-font-weight-medium); letter-spacing: var(--ww-letter-spacing-ui); padding: var(--ww-space-2) var(--ww-space-5); border-radius: var(--ww-radius-pill); border: 1px solid var(--ww-color-abyss); cursor: pointer; }
-.btn.primary { background: var(--ww-color-abyss); color: var(--ww-color-text-on-dark); }
-.btn.signal { background: var(--ww-color-background-signal); color: var(--ww-color-text-on-signal); border-color: var(--ww-color-background-signal); }
-.btn:focus-visible { outline: 2px solid var(--ww-color-focus); outline-offset: 2px; }
-
 .dark-panel { border-radius: var(--ww-radius-lg); padding: var(--ww-space-7) var(--ww-space-6); display: grid; gap: var(--ww-space-3); }
 
 .checks { display: grid; gap: var(--ww-space-4); }
@@ -91,7 +86,7 @@ table.tokens { min-width: 560px; }
 <main class="page" lang="zh-Hant">
 
   <header class="top">
-    <p class="ww-kicker">Walking Whale Design System　v0.1</p>
+    <p class="ww-kicker">Walking Whale Design System</p>
     <h1 class="ww-hero">色彩與字體</h1>
     <hr class="ww-rule">
     <p class="ww-lede">這一頁直接使用 dist/ww.css 渲染，所有數值都來自 tokens。中英欄位各自標上 lang，排版 token 會依語言自動切換。</p>
@@ -144,7 +139,7 @@ table.tokens { min-width: 560px; }
     <div class="section-head">
       <p class="ww-kicker">字體</p>
       <h2 id="type">中英並排</h2>
-      <p class="ww-body">英文閱讀區使用 ww-reading，繁體中文區沿用既有字體。完整英文範例可看<a href="reading-en.html">珍珠白底</a>或<a href="reading-en-reverse.html">深藍反白</a>。</p>
+      <p class="ww-body">英文閱讀區使用 ww-reading，繁中網頁用 ww-hant 搭配源流明體標題。完整英文範例可看<a href="reading-en.html">珍珠白底</a>或<a href="reading-en-reverse.html">深藍反白</a>。</p>
     </div>
 
     <div class="pair">
@@ -168,7 +163,7 @@ table.tokens { min-width: 560px; }
         <div class="role"><span class="tag">.ww-kicker</span><p class="ww-kicker"><span class="ww-kicker__no">No. 01</span>What we do</p></div>
         </div>
         <div class="role"><span class="tag">.ww-ui · .ww-label · .ww-sm</span>
-          <div class="btns"><button class="btn primary" type="button">Start a conversation</button><button class="btn signal" type="button">Book an intro</button></div>
+          <div class="ww-cluster ww-controls"><a class="ww-action" href="#tokens"><span>Read the type scale</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a><span class="ww-badge ww-badge--success">Confirmed</span></div>
           <span class="ww-label">Company name</span>
           <span class="ww-sm">Used for contracts and invoices.</span></div>
         <div class="role"><span class="tag">.ww-mono</span><code class="ww-mono">--ww-color-text-primary</code></div>
@@ -180,16 +175,16 @@ table.tokens { min-width: 560px; }
           </div></div>
       </div>
 
-      <div class="col" lang="zh-Hant">
+      <div class="col ww-hant" lang="zh-Hant">
         <p class="col-head">繁體中文</p>
         <div class="role"><span class="tag">.ww-hero + .ww-em</span>
-          <p class="ww-hero">先與人同行，再著手<em class="ww-em">系統</em></p></div>
-        <div class="role"><span class="tag">h1</span><h1>客製化 AI 與軟體系統</h1></div>
-        <div class="role"><span class="tag">h2</span><h2>結構、語氣、動態</h2></div>
-        <div class="role"><span class="tag">h3</span><h3>我們如何開始</h3></div>
+          <p class="ww-hero ww-hant__display">先與人<em class="ww-em">同行</em>，再著手系統</p></div>
+        <div class="role"><span class="tag">h1</span><h1 class="ww-hant__title">客製化 AI 與軟體系統</h1></div>
+        <div class="role"><span class="tag">h2</span><h2 class="ww-hant__heading">結構、語氣、動態</h2></div>
+        <div class="role"><span class="tag">h3</span><h3 class="ww-hant__sub">我們如何開始</h3></div>
         <div class="role"><span class="tag">h4</span><h4>相識、理解、成形</h4></div>
-        <div class="role"><span class="tag">.ww-lede</span>
-          <p class="ww-lede">我們為以年為單位思考的團隊，打造客製化 AI 與軟體系統。</p></div>
+        <div class="role"><span class="tag">.ww-hant__lead</span>
+          <p class="ww-hant__lead">為想走得長遠的團隊，打造客製化 AI 與軟體系統。</p></div>
         <div class="role"><span class="tag">.ww-prose</span>
           <div class="ww-prose">
             <p>創辦人喜歡藍鯨，也喜歡把「<em>走路</em>」這個平常的動作，放在一頭鯨魚身上。標誌描繪的是鯨魚前腳剛好踏上地面的瞬間。</p>
@@ -197,13 +192,13 @@ table.tokens { min-width: 560px; }
           </div></div>
         <div class="role"><span class="tag">.ww-kicker</span><p class="ww-kicker">我們做什麼</p></div>
         <div class="role"><span class="tag">.ww-ui · .ww-label · .ww-sm</span>
-          <div class="btns"><button class="btn primary" type="button">開始對話</button><button class="btn signal" type="button">預約初次會談</button></div>
+          <div class="ww-cluster ww-controls"><a class="ww-action" href="#tokens"><span>查看字級表</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a><span class="ww-badge ww-badge--success">已確認</span></div>
           <span class="ww-label">公司名稱</span>
           <span class="ww-sm">用於合約與發票抬頭。</span></div>
         <div class="role"><span class="tag">.ww-mono</span><code class="ww-mono">--ww-color-text-primary</code></div>
         <div class="role"><span class="tag">.ww-on-dark</span>
           <div class="dark-panel ww-on-dark">
-            <p class="ww-kicker">精準為先</p>
+            <p class="ww-kicker">我們的做法</p>
             <h2>安靜的自信</h2>
             <p class="ww-lede">冷靜、明確，從不張揚。</p>
           </div></div>
@@ -215,15 +210,15 @@ table.tokens { min-width: 560px; }
     <div class="section-head">
       <p class="ww-kicker">驗收</p>
       <h2 id="checks">中文排版檢查項目</h2>
-      <p class="ww-body">對應範圍規格的驗收情境 2。請在 macOS Safari、iOS Safari、Windows Edge 各看一次。</p>
+      <p class="ww-body">在手機與桌面分別確認換行、標點、字重和中英混排。</p>
     </div>
     <div class="checks">
       <div class="check"><span class="what">破折號要連成一條，不能中間斷開</span><p class="line">系統從一個早期形態開始——然後慢慢長大</p></div>
       <div class="check"><span class="what">刪節號要六點、置中，不能貼底</span><p class="line">預約、會員、金流……都是同一套系統</p></div>
       <div class="check"><span class="what">引號先單後雙，全形標點不擠壓</span><p class="line">她說：「這就是我們要的『安靜的自信』。」</p></div>
       <div class="check"><span class="what">中英混排時，英文與數字不能明顯縮小</span><p class="line display">走路鯨魚 Walking Whale 2025</p></div>
-      <div class="check"><span class="what">兩行中文標題的行距不能重疊</span><p class="line display">為以年為單位思考的團隊，打造客製化 AI 與軟體系統</p></div>
-      <div class="check"><span class="what">中文強調是粗體加顏色，不能被斜切</span><p class="line">我們重視<em>長期的合作關係</em>，而不是一次性的交付。</p></div>
+      <div class="check"><span class="what">兩行中文標題的行距不能重疊</span><p class="line display">為想走得長遠的團隊，打造客製化 AI 與軟體系統</p></div>
+      <div class="check"><span class="what">中文強調是粗體加顏色，不能被斜切</span><p class="line">我們希望找到願意<em>長期合作</em>的夥伴。</p></div>
       <div class="check"><span class="what">中文段落裡的英文區塊（lang="en"）要換回西文字體</span>
         <blockquote class="line" lang="en" style="margin: 0; font-family: var(--ww-font-family-body);">Scientific in structure. Human in voice. Alive in motion.</blockquote></div>
     </div>

@@ -2,7 +2,7 @@
 
 ## 英文閱讀排印
 
-英文文章、案例與長篇說明採用 [DR-022](../decisions/DR-022-english-reading.md) 核准的合樣 02。可下載[離線閱讀版](../assets/downloads/Walking-Whale-English-Reading-v1.zip)或[可編輯素材包](../assets/downloads/Walking-Whale-English-Reading-source-v1.zip)。[珍珠白底](../specimens/reading-en.html)與[深藍反白](../specimens/reading-en-reverse.html)均由[同一份原稿](../components/prose/reading-en.html)產生。
+英文文章、案例與長篇說明可下載[離線閱讀版](../assets/downloads/Walking-Whale-English-Reading-v1.zip)或[可編輯素材包](../assets/downloads/Walking-Whale-English-Reading-source-v1.zip)。[珍珠白底](../specimens/reading-en.html)與[深藍反白](../specimens/reading-en-reverse.html)均由[同一份原稿](../components/prose/reading-en.html)產生。
 
 下表以瀏覽器根字級 16 px 為例。文章外框寬 448 px 以下用窄版，896 px 以上用寬版。中間連續變化，表中的中版是外框 672 px 時的數值。行高為字級的倍數。
 

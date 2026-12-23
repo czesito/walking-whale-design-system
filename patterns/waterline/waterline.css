@@ -29,6 +29,19 @@
   margin: var(--ww-space-5) 0 0;
 }
 .ww-waterline__title:lang(zh) { line-height: 1.25; font-size: clamp(2rem,4.5cqw,5rem); }
+.ww-hant .ww-waterline__title:lang(zh) {
+  font-family: var(--hant-title);
+  font-weight: 500;
+  line-height: var(--ww-hant-line-display);
+  letter-spacing: var(--ww-hant-spacing-title);
+  font-size: min(4.35cqw, var(--ww-hant-size-display));
+}
+.ww-reading .ww-waterline__title:lang(en) {
+  font-family: var(--ww-reading-family-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
 .ww-waterline__line { display: block; }
 .ww-waterline__intro {
   margin: var(--ww-space-5) 0 0;
@@ -69,7 +82,7 @@
 .ww-waterline__paper { color: var(--ww-color-pearl); fill: currentColor; }
 .ww-waterline__abyss { color: var(--ww-color-abyss); fill: currentColor; }
 .ww-waterline__deep { color: var(--ww-color-abyss-raised); fill: currentColor; }
-.ww-waterline__signal { color: var(--ww-color-biolum); fill: currentColor; }
+.ww-waterline__signal { color: var(--ww-color-illustration-accent); fill: currentColor; }
 .ww-waterline__hair {
   fill: none;
   stroke: currentColor;
@@ -114,7 +127,7 @@
     min-height: 0;
   }
   .ww-waterline__title { font-size: clamp(2.375rem,11.95cqw,4.65rem); margin-top: var(--ww-space-4); }
-  .ww-waterline__title:lang(zh) { font-size: 8cqw; }
+  .ww-waterline__title:lang(zh), .ww-hant .ww-waterline__title:lang(zh) { font-size: min(8cqw, var(--ww-hant-size-display)); }
   .ww-waterline__body .ww-rule { margin-top: var(--ww-space-5); }
   .ww-waterline__intro { margin-top: var(--ww-space-4); max-width: 28rem; font-size: clamp(1rem, 4.1cqw, 1.15rem); }
   .ww-waterline__art { width: min(99%, 35rem); position: relative; margin: var(--ww-space-2) 0 0 auto; }
@@ -143,7 +156,7 @@
 .ww-waterline--square .ww-waterline__imprint .ww-lede { font-size: 3.1cqw; }
 .ww-waterline--night { color: var(--ww-color-pearl); background: var(--ww-color-abyss); }
 .ww-waterline--night .ww-waterline__imprint h1 { color: inherit; }
-.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-biolum); }
+.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-pearl); }
 .ww-waterline--night .ww-waterline__imprint .ww-lede { color: var(--ww-color-surface); }
 .ww-waterline--night .ww-waterline__art { height: 100%; width: 65%; }
 .ww-waterline--night.ww-waterline--square .ww-waterline__art { height: 83%; width: 94%; }
@@ -181,7 +194,7 @@
   width: min(100vw,177.77778svh); aspect-ratio: 16/9;
   cursor: pointer;
 }
-.ww-waterline__film:focus-visible { outline-color: var(--ww-color-biolum); outline-offset: -4px; }
+.ww-waterline__film:focus-visible { outline-color: var(--ww-color-pearl); outline-offset: -4px; }
 .ww-waterline__film .ww-logo {
   position: absolute;
   width: 32%;

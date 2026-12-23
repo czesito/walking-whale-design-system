@@ -117,7 +117,7 @@ function page(){
     <div class="ww-columns__second ww-cluster">${collect(mark.favicon_sizes,n=>download(favicon(n),"PNG "+n))}${download(mark.ico,"ICO")}${download(mark.touch,"主畫面 PNG")}</div>
    </section>
    <div class="ww-plates__aside ww-plates__controls">
-    <span class="ww-plates__index" lang="en">Walking Whale　/　DR-025</span>
+    <span class="ww-plates__index" lang="en">Walking Whale　/　Footfall</span>
     <p class="ww-plates__caption">品牌署名仍用完整英文主標誌。若預覽器無法下載，可直接使用素材包內的檔案。</p>
    </div>
   </div>
@@ -150,7 +150,7 @@ function plate(){
    </div>
    ${pair("Walking Whale in Abyss and Pearl")}
    ${bothSizes}
-   <div class="ww-plates__aside ww-plates__controls"><span class="ww-plates__index">Walking Whale　/　DR-025</span>
+   <div class="ww-plates__aside ww-plates__controls"><span class="ww-plates__index">Walking Whale　/　Footfall</span>
     <span class="ww-plates__caption">Ten vertebrae. Six ribs. One drawing at every size.</span></div>
   </div></main>`;
  return checked(sheet("Walking Whale · Half stride",body,"ww-plates","en"),"plate.html");

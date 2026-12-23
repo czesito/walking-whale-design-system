@@ -56,33 +56,14 @@ def browser_page(browser, width, path, script=True):
     return page
 
 
-def check_proof(browser):
-    p = browser_page(browser, 390, ROOT / "proposals/cis/ww-cis-icons-04.html")
-    p.click("#q-pose [data-option=b13]")
-    p.click("#advance")
-    p.click("#q-detail [data-option=d10]")
-    p.click("#advance")
-    # Compare the pixels of the actual approved view with those of the shipping
-    # SVG in the same rendering engine. Keep every original transform intact.
+def check_master(browser):
+    p = browser_page(browser, 390, PAGE)
+    # Compare the master with the shipped SVG in the same renderer.
+    master = (ASSETS / "source/walking-whale-footfall.svg").read_bytes()
     source = (ASSETS / "icon/walking-whale-icon-abyss.svg").read_bytes()
-    assert p.evaluate("""async data=>{
-      const use=document.querySelector('#twins [data-signed]');
-      if(use.getAttribute('href')!=='#drawing-b13-d10')return false;
-      function expand(node){
-        const copy=node.cloneNode(true);
-        copy.removeAttribute('id');
-        for(const u of copy.querySelectorAll('use')){
-          u.replaceWith(expand(document.querySelector(u.getAttribute('href'))));
-        }
-        return copy;
-      }
-      const ink=expand(document.querySelector(use.getAttribute('href')));
-      // Detached currentColor defaults to black. Retain the proof's actual ink.
-      ink.setAttribute("color",getComputedStyle(use).color);
-      const raw=new XMLSerializer().serializeToString(ink);
-      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">'+raw+'</svg>';
+    assert p.evaluate("""async ([svg,data])=>{
       const a=new Image(),b=new Image();
-      a.src="data:image/svg+xml,"+encodeURIComponent(svg);
+      a.src="data:image/svg+xml;base64,"+svg;
       b.src="data:image/svg+xml;base64,"+data;
       await Promise.all([a.decode(),b.decode()]);
       const c=document.createElement("canvas");
@@ -95,7 +76,7 @@ def check_proof(browser):
         for(let i=0;i<rhs.length;i++)if(lhs[i]!==rhs[i])return false;
       }
       return true;
-    }""", base64.b64encode(source).decode()), "Proof rendering changed"
+    }""", [base64.b64encode(s).decode() for s in (master,source)]), "Master rendering changed"
     p.close()
 
 
@@ -151,10 +132,10 @@ if __name__ == "__main__":
         assert (folder / "index.html").read_bytes() == PAGE.read_bytes()
         for engine in ("chrome", "webkit"):
             b = pw.webkit.launch() if engine == "webkit" else pw.chromium.launch(channel="chrome")
-            check_proof(b)
+            check_master(b)
             check_page(b, 320, folder, False)
             for width in (390, 1280):
                 check_page(b, width, folder)
             b.close()
             assert not errors, errors
-            print(engine, "proof pixels, square and circular crops, native sizes and offline downloads passed")
+            print(engine, "master pixels, square and circular crops, native sizes and offline downloads passed")

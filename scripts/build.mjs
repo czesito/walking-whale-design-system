@@ -210,7 +210,7 @@ const contrastMd = [
   "",
   "# 色彩對比表",
   "",
-  "系統允許的所有前景與背景組合。門檻依 [DR-011](../decisions/DR-011-accessibility-threshold.md)：文字 4.5:1，大字與介面元件 3:1。",
+  "系統允許的前景與背景組合。文字對比至少 4.5:1，大字與介面元件至少 3:1。",
   "未列在這張表裡的組合不允許使用。對比值無條件捨去到小數第二位。",
   "",
   "| 前景 | 背景 | 類型 | 對比 | 門檻 | 結果 |",
@@ -342,9 +342,9 @@ for (const file of lintTargets) {
 }
 
 // ---------------------------------------------------------------- copy lint (DR-008, DR-009)
-const copyTargets = [...walk(at("specimens/src")), ...walk(at("components")), ...walk(at("patterns")), ...walk(at("slides")), ...walk(at("site"))].filter((f) => extname(f) === ".html");
-const docTargets = ["content", "foundations", "decisions", "specs", "components", "patterns", "slides"].flatMap((d) => walk(at(d)))
-  .filter((f) => extname(f) === ".md").concat([at("README.md"), at("SKILL.md"), at("CHANGELOG.md")]);
+const copyTargets = [...walk(at("specimens/src")), ...walk(at("components")), ...walk(at("patterns")), ...walk(at("slides")), ...walk(at("examples")), ...walk(at("site"))].filter((f) => extname(f) === ".html");
+const docTargets = ["content", "foundations", "examples", "components", "patterns", "slides"].flatMap((d) => walk(at(d)))
+  .filter((f) => extname(f) === ".md").concat([at("README.md"), at("SKILL.md")]);
 for (const [files, docs] of [[copyTargets, false], [docTargets, true]]) {
   for (const f of files) {
     for (const i of lintFile(f, { docs })) problems.push(`copy: ${relative(ROOT, f)}:${i.line} ${i.msg} [${i.rule}] …${i.excerpt}…`);
@@ -355,6 +355,7 @@ for (const [files, docs] of [[copyTargets, false], [docTargets, true]]) {
 const classes = definedClasses(wwCss);
 const validated = [
   at(readingSource),
+  at("examples/work/index.html"),
   ...libs.flatMap(({ dir, list }) => list.map((i) => at(`${dir}/${i.name}/${i.name}.html`))),
   ...walk(at("site")).filter((f) => extname(f) === ".html"),
 ];

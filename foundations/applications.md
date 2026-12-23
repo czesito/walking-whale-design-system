@@ -1,5 +1,19 @@
 # 從任務找規格
 
+## 介紹我們和夥伴
+
+[品牌核心與命名](../content/brand.md) · [語氣與判斷練習](../content/voice.md) · [能力範圍](../content/services.md)
+
+| 情境 | 讀者先得到什麼 | 怎麼檢查 |
+|---|---|---|
+| 第一次見面 | 一個能動手探索的細節，和一句簡短的業務說明 | 即使沒有操作，也能看懂我們做什麼、如何直接聯絡 |
+| 說明理念 | 夥伴平常怎麼作決定，雙方怎麼問出例外 | 說得出一件讓兩邊都改變想法的事 |
+| 準備初談 | 可以自由說起的開場，和一個願意一起查明的問題 | 沒有規格的人也能進入對話，涉及承諾時可直接找人 |
+| 介紹案例 | 日常使用的局部、一次共同判斷、結果的依據 | 說明誰受益、誰接手，有沒有把工作轉嫁給另一個人 |
+| 再次來訪 | 文章、案例與常用工具的入口 | 能略過開場，直接回到原先的工作 |
+
+海面的動態可以有分量。輪到讀者專心閱讀、核對或交接時，把動作留給他正在操作的地方。
+
 ## 決定下一個動作
 
 [按鈕與連結](../components/button/button.html) · [工具欄位](../components/form/form.html) · [動態與暫停](motion.md) · [繁體中文網頁](typography.md#繁體中文網頁)
@@ -14,7 +28,7 @@
 
 ## 尋找、續讀和轉介
 
-[英文閱讀排印](../components/prose/reading-en.html) · [文章列表](../components/article-list/article-list.prompt.md) · [標籤篩選](../components/filter/filter.prompt.md) · [工作標籤](../components/project-meta/project-meta.prompt.md)
+[索引與續讀範例](../examples/work/index.html#index) · [英文閱讀排印](../components/prose/reading-en.html) · [文章列表](../components/article-list/article-list.prompt.md) · [標籤篩選](../components/filter/filter.prompt.md) · [工作標籤](../components/project-meta/project-meta.prompt.md)
 
 - 索引每篇同等分量。寬頁圖在左，窄頁圖在上。先讀到工作本身，用圖呈現一個關鍵操作。保留搜尋，按需打開 Tags。收起後仍能確認條件、名稱和結果筆數。
 - 有可供續讀的位置時，將最近一篇的 Continue 放在搜尋上方。回到該段，標題與頁內連結仍能直接使用。個人閱讀位置不隨轉介送出。
@@ -23,7 +37,7 @@
 
 ## 核對和交接
 
-[清單](../components/table/table.prompt.md) · [載入](../components/loading/loading.prompt.md) · [空狀態](../components/empty/empty.prompt.md) · [中斷](../components/error/error.prompt.md)
+[換班範例](../examples/work/index.html#shift) · [清單](../components/table/table.prompt.md) · [載入](../components/loading/loading.prompt.md) · [空狀態](../components/empty/empty.prompt.md) · [中斷](../components/error/error.prompt.md)
 
 名額用刻度和可讀數字並列。篩選收在一起，單筆展開側頁或底頁。先按選取，再勾多筆。提交前逐筆核對名單。動作旁顯示回應和適用的復原操作。
 
@@ -42,7 +56,7 @@
 
 [元件清單](../components/index.json) · [版型清單](../patterns/index.json)
 
-依工作找入口，先看實例，再讀適用範圍。每一項先顯示可複製的檔案路徑，再展開程式碼。`components/<name>/<name>.html` 和 `patterns/<name>/<name>.html` 有範例，同目錄的 `*.prompt.md` 說明語意、組裝和限制。試用時若需對照舊稿，另開存檔檢閱，日常手冊只呈現可使用的規格。
+依工作找入口，先看實例，再讀適用範圍。每一項先顯示可複製的檔案路徑，再展開程式碼。`components/<name>/<name>.html` 和 `patterns/<name>/<name>.html` 有範例，同目錄的 `*.prompt.md` 說明語意、組裝和限制。
 
 ## 編排合作文件
 

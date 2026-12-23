@@ -1,15 +1,13 @@
 """Measure ink clearance and check standalone renderers for DR-024."""
 from pathlib import Path
-import importlib.util, json, sys
+import json, sys
+import measures
 from urllib.parse import unquote_to_bytes
 from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[2]
 folder=root/"assets/graphics"
-module=importlib.util.spec_from_file_location("measures",root/"proposals/cis/structure-01/check_symbols.py")
-measures=importlib.util.module_from_spec(module)
-module.loader.exec_module(measures)
 info=json.loads((folder/"manifest.json").read_bytes())
 profile={k:info[k] for k in ("linecap","linejoin","sizes")}
 symbols=ET.parse(folder/"symbols.svg").getroot()

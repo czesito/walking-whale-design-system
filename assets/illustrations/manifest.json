@@ -1,0 +1,191 @@
+[
+  {
+    "file": "P0/people/fish.svg",
+    "title": "Flying fish",
+    "width": 820,
+    "height": 545,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P0/people/jelly.svg",
+    "title": "Moon jelly",
+    "width": 820,
+    "height": 540,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P0/people/ray.svg",
+    "title": "Reef manta ray",
+    "width": 820,
+    "height": 540,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P0/people/shell.svg",
+    "title": "Chambered nautilus",
+    "width": 820,
+    "height": 540,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P0/people/whale.svg",
+    "title": "Blue whale",
+    "width": 820,
+    "height": 540,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/meeting/archive.svg",
+    "title": "Archive",
+    "width": 98,
+    "height": 80,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/meeting/archive-selected.svg",
+    "title": "Archive",
+    "width": 98,
+    "height": 80,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/meeting/music.svg",
+    "title": "Music school",
+    "width": 98,
+    "height": 80,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/meeting/music-selected.svg",
+    "title": "Music school",
+    "width": 98,
+    "height": 80,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/meeting/restaurant.svg",
+    "title": "Restaurant",
+    "width": 98,
+    "height": 80,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/meeting/restaurant-selected.svg",
+    "title": "Restaurant",
+    "width": 98,
+    "height": 80,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/meeting/seam.svg",
+    "title": "Two strands of a conversation meeting in one question.",
+    "width": 1296,
+    "height": 174,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/projects/access-1.svg",
+    "title": "Access window illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#E6EDEE"
+  },
+  {
+    "file": "P2/projects/access-2.svg",
+    "title": "Access window illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#E6EDEE"
+  },
+  {
+    "file": "P2/projects/entry-1.svg",
+    "title": "Entry review illustration",
+    "width": 564,
+    "height": 262,
+    "background": "#0D1F3C"
+  },
+  {
+    "file": "P2/projects/entry-2.svg",
+    "title": "Entry review illustration",
+    "width": 564,
+    "height": 262,
+    "background": "#0D1F3C"
+  },
+  {
+    "file": "P2/projects/floor-1.svg",
+    "title": "Table plan illustration",
+    "width": 564,
+    "height": 230,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/projects/floor-2.svg",
+    "title": "Table plan illustration",
+    "width": 564,
+    "height": 230,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/projects/lineage-1.svg",
+    "title": "Family tree illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/projects/lineage-2.svg",
+    "title": "Family tree illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#E8E0D0"
+  },
+  {
+    "file": "P2/projects/notes-1.svg",
+    "title": "Member record illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/projects/notes-2.svg",
+    "title": "Member record illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/projects/parts-1.svg",
+    "title": "Inventory illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/projects/parts-2.svg",
+    "title": "Inventory illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#F7F4EE"
+  },
+  {
+    "file": "P2/projects/pool-1.svg",
+    "title": "Class list illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#E6EDEE"
+  },
+  {
+    "file": "P2/projects/pool-2.svg",
+    "title": "Class list illustration",
+    "width": 564,
+    "height": 216,
+    "background": "#E6EDEE"
+  },
+  {
+    "file": "P2/services/ocean.svg",
+    "title": "Three sections of the same sea. Sailboat at the surface, whale and currents below, and the seabed in relief.",
+    "width": 880,
+    "height": 870,
+    "background": "#0D1F3C"
+  }
+]

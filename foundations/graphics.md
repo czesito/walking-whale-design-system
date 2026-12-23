@@ -1,6 +1,6 @@
 # 圖形與圖版
 
-[下載完整圖庫](../assets/downloads/Walking-Whale-Graphics-v1.zip)　·　[離線查找頁](../specimens/graphics.html)　·　[機器可讀清單](../assets/graphics/manifest.json)　·　[決策 DR-024](../decisions/DR-024-visual-language.md)
+[可編輯插圖](../assets/illustrations/README.md)　·　[下載完整圖庫](../assets/downloads/Walking-Whale-Graphics-v1.zip)　·　[離線查找頁](../specimens/graphics.html)　·　[機器可讀清單](../assets/graphics/manifest.json)
 
 先定義圖要傳遞什麼。圖版讓讀者看見一件事，分類回答「這是什麼」，操作告訴人「按下去會做什麼」。例子裡的鋼筆是一件物品，鉛筆則表示編輯。它們放在一起，也要能從筆尖與筆身辨認。
 
@@ -20,7 +20,7 @@
 
 ### 插圖配色
 
-留隙描述接點的畫法。另依 [DR-028](../decisions/DR-028-illustration-ink.md) 決定用色。在服務剖面、初談和案例操作中，以銅橘標出帆面、音符或選到的桌位等細節。人物用原印。操作箭頭、品牌標誌和客服形象保留各自用途。
+留隙描述接點的畫法。另依[插圖規則](color.md#網頁與插圖)決定用色。在服務剖面、初談和案例操作中，以銅橘標出帆面、音符或選到的桌位等細節。人物用原印。操作箭頭、品牌標誌和客服形象保留各自用途。
 
 [下載 27 張 SVG](../assets/downloads/Walking-Whale-Illustrations-09.zip)。圖面含適用底色。案例各有兩個狀態，編號順序對應英文首頁。動態網頁的做法見[圖文編排](../patterns/plate/plate.prompt.md)。
 

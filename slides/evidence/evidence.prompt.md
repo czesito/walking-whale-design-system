@@ -13,7 +13,7 @@
 | `ww-slide` 或 `ww-slide--evidence` | 版型 |
 | `ww-slide__media` | 圖片或 SVG，縮放到 body 的高度；`--frame` 加上標本卡外框 |
 | `ww-slide__explain` `ww-slide__point` | 證據旁的一兩句說明，搭配 `ww-split` 兩欄 |
-| `ww-figure--annotated` | 引線標註圖（DR-015），最多 5 個標註 |
+| `ww-figure--annotated` | 引線標註圖，最多 5 個標註 |
 
 ## 證據可以是
 

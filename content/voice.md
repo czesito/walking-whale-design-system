@@ -1,123 +1,69 @@
 # 語氣
 
-> 內部工作原則為**先聽懂，才做得準**。先問對方實際怎麼做，重述給他聽，一起確認例外。對外沿用「先與人同行，再著手系統」。
-> 本文件的範例大多取自官網目前的文案。標 ✗ 的是要避免的寫法，標 ✓ 的是建議的寫法。
-
-<!-- lint-ignore-start -->
+先想像對方剛做了一件什麼事。把那件事說準，再讓他知道可以怎麼繼續。要引用固定語句或區分對內與對外的說法，請先看[品牌核心](brand.md#品牌語句)。
 
 ## 五條原則
 
-### 1. 說具體的事
+### 1. 讓人說完第一句
 
-說清楚做了什麼、怎麼做、做給誰。用名詞與動詞，不用空泛的形容詞與「解決方案」。
-
-| | 英文 | 中文 |
-|---|---|---|
-| ✗ | AI & SaaS Custom Solutions | AI 與 SaaS 客製化解決方案 |
-| ✓ | Bespoke AI systems and software | 客製化 AI 與軟體系統 |
-| ✗ | We leverage cutting-edge AI to empower your business. | 我們運用尖端 AI 技術賦能您的事業。 |
-| ✓ | We train models on your booking history so your staff stop answering the same questions. | 我們用您的預約紀錄訓練模型，員工就不用一直回答同樣的問題。 |
+第一次來的人不必先懂技術，也可以還不確定要談什麼。邀請他帶來一個熟悉的片刻。問完一件事，留空間讓人回答、修正或跳過。若對方已經說過，就接著那個細節談。
 
 ### 2. 安靜的自信
 
-讓事實說話。不用最高級、不炒作、不用驚嘆號，也不用戰爭用語。
+把做過的事、接下來想試的事和還不知道的事分清楚。先交代判斷，再說理由。遇到疑慮就說明限制，給出一個可查證的下一步。長期合作表達彼此的意願，年限、成效和商務責任需要各自的依據。
 
-| | 英文 | 中文 |
-|---|---|---|
-| ✗ | Revolutionary AI that transforms your business! | 顛覆產業的革命性 AI！ |
-| ✓ | Systems your team still relies on five years later. | 五年後，您的團隊仍然每天在用的系統。 |
-| ✗ | Dominate your market with AI. | 用 AI 搶攻市場。 |
-| ✓ | Make difficult things feel like magic. | 把困難的事，做得像魔法一樣自然。 |
+### 3. 讓兩邊的專業都出現
 
-### 3. 先講人，再講系統
+寫一段合作時，找到一件讓我們改變原先想法的事。夥伴提醒了什麼？工程師看見了什麼可能？雙方後來怎麼做？把變化放回真實工作，核對誰受益、誰多了一道工序。需要介紹能力時，從[服務](services.md)挑與這個判斷有關的項目。
 
-從讀者的處境寫起：他們現在遇到什麼、之後會有什麼不同。功能是手段，不是開場。
+### 4. 把趣味放對地方
 
-| | 英文 | 中文 |
-|---|---|---|
-| ✗ | Our platform offers member management, course booking, and facility integration. | 本平台提供會員管理、課程預約、場館整合等功能。 |
-| ✓ | Members book, pay, and check in from one place, and your staff stop reconciling three spreadsheets. | 學員在同一個地方預約、付款、報到，教練不用再對三份表格。 |
-
-### 4. 用年來想
-
-強調耐用、可維護與判斷，不強調快或便宜。
-
-| | 英文 | 中文 |
-|---|---|---|
-| ✗ | Fast, cheap, scalable. | 快速、便宜、可擴充。 |
-| ✓ | Built to hold up when it matters. | 在關鍵時刻撐得住。 |
+讓人看到一個意料之外的細節，自己動手試。閱讀時保持節奏，確認動作寫清楚後果，遇到錯誤立即說明可以怎麼辦。會影響金錢、資料或責任的地方，讓人看得出還能不能改。
 
 ### 5. 用中文寫中文
 
-中文版不是英文的翻譯，而是同一個意思在中文裡最好的說法（DR-008）。不要照搬英文的斷句、句號與名詞片語。
+中英文可以有不同的語序和停頓。誰做、誰決定、還有什麼沒確認，兩種語言都要交代清楚。以下為語氣示例，供組裝時判斷分量。
 
-| ✗ 照英文翻譯 | ✓ 用中文重寫 | 英文原文（舊網站，只供對照，不是英文的寫法範例） |
+| 場合 | 中文 | English |
 |---|---|---|
-| 品牌形象。營運深度。 | 對外的門面，對內的系統 | Brand presence. Operational depth. |
-| 跨越產業，打造長久。 | 產業不同，標準一樣 | Across industries, built to last. |
-| 精小團隊。深不見底。 | 團隊不大，功夫很深 | Small team. Unreasonable depth. |
-| 也許就是您。 | 下一個，也許是您的專案 | Could be yours. |
-| 工作坊的筆記。 | 工作筆記 | Notes from the workshop. |
-| 我們打造尚未存在的事物。 | 我們做還不存在的系統 | We build what doesn't exist yet. |
+| 邀請對方回想 | 上次碰到這件事，您先問了誰？ | Who did you ask the last time this happened? |
+| 確認例外 | 我們一起看一次，什麼時候得由您親自決定？ | Could you walk us through a time you had to make the call yourself? |
+| 說明還缺的依據 | 要估工期，我們還得先看一次交班怎麼做。 | We need to see a handover before we can estimate the work. |
+| 討論長期合作 | 我們想找上線後還願意一起做下去的夥伴。 | We look for partners who want to work together long after launch. |
+| 保留承諾 | 還有一位，櫃台正在確認剛才的暫留紀錄。 | One place remains. The front desk is checking an earlier hold. |
 
-「深不見底」在中文帶有城府深、看不透的貶意，「打造長久」語法不通，這兩個是直譯最常見的風險：字面對了，意思錯了。
+## 三個判斷練習
 
-## Say／Avoid
+以下都是假設，不能當成客戶證言或已完成的實績。
 
-| Say | 說 |
-|---|---|
-| bespoke systems | 客製化系統 |
-| long-term systems partner | 長期的系統夥伴 |
-| ambitious teams | 有企圖心的團隊 |
-| built through trust | 建立在信任上 |
-| worth growing | 值得長期經營 |
-| technical depth | 技術深度 |
-| clear judgment | 清楚的判斷 |
-| quiet confidence | 安靜的自信 |
-| make difficult things feel like magic | 把困難的事，做得像魔法一樣自然 |
-
-| Avoid | 避免 |
-|---|---|
-| cheap development | 便宜開發、低價接案 |
-| AI agency | AI 代理商 |
-| one-size-fits-all solution | 一體適用的方案 |
-| revolutionary AI for everyone | 人人適用的革命性 AI |
-| fast, cheap, scalable | 快速、便宜、可擴充 |
-| vendor-client transaction | 廠商與客戶的買賣關係 |
-| AI magic without explanation | 不解釋原理的 AI 魔法 |
-| aggressive war language | 戰爭用語：搶攻、攻佔、殲滅、火力全開 |
-
-<!-- lint-ignore-end -->
-
-完整的用字對照與避用詞在 [glossary.csv](glossary.csv)，文案 lint 會檢查避用詞。
-
-## 稱呼
-
-| | 英文 | 中文 |
+| 情境 | 先做的事 | 用什麼判斷 |
 |---|---|---|
-| 我們 | we, Walking Whale | 我們、走路鯨魚 |
-| 讀者 | you, your team | 您、您的團隊 |
-| 客戶 | partners, teams, founders | 夥伴、團隊、創辦人 |
+| 想試 AI，還說不出要做的功能 | 請對方帶我們看一次非得再問同事才敢決定的經過 | 那位同事知道什麼？這個判斷的哪一部分值得讓系統幫忙？ |
+| 名額只剩一位，櫃台剛在電話裡答應替人留十分鐘 | 先核對誰能暫留、何時釋出、下一班怎麼知道，再談自動回覆 | 名額和已說出口的承諾能不能同時看見？ |
+| 主管早點下班，分店卻多填一張表 | 跟一間分店走過流程，找出同一份資料在哪裡已經記過 | 整段工作少做了哪一步，負擔落在誰身上？ |
 
-<!-- lint-ignore-start -->
-行銷與提案文案不用 users、customers、用戶、消費者。產品介面裡需要指稱帳號使用者時，可以用「使用者」與 users。
-<!-- lint-ignore-end -->
+## 稱呼與分寸
 
-## 符號
+| 對象 | 中文 | English |
+|---|---|---|
+| 自稱 | 我們、Walking Whale | we, Walking Whale |
+| 讀者 | 您、您的團隊 | you, your team |
+| 一同工作的人 | 夥伴、團隊、創辦人 | partners, teams, founders |
 
-- 不用驚嘆號，不用 emoji，也不用 Unicode 符號當圖示。需要圖示時用線條 SVG。
-- 英文可以用 em dash 帶出插入語，前後加空格，例如 like this — with a space on each side。中文的破折號要節制，能用逗號就用逗號。
+- 行銷與提案使用夥伴的實際角色。介面涉及帳號與權限時可以說「使用者」或 *users*。內部談信任可用「鯨群」。
+- 正式介紹量身設計的工作用 *bespoke*，接著說一個雙方共同作出的判斷。技術說明與產品操作另見[英文用字](en.md#describing-the-work)。
+- 能力要說得具體。避免最高級、空泛的技術承諾、戰爭用語與製造急迫感的催促。句子不用驚嘆號或 emoji，圖示用系統的線條 SVG。
+- 中文破折號能以逗號代替時用逗號。英文插入語可用 em dash，前後各留一個空格。
+- 聯絡資料、案例與成效只使用可公開且已確認的內容。示例明標用途。更多細節見[中文](zh-tw.md)、[英文](en.md)與[用字表](glossary.csv)。
 
 ## 通路
 
-語氣在每個通路都一樣，改變的只有資訊密度。
-
-| 通路 | 重點 |
+| 通路 | 讀者要得到什麼 |
 |---|---|
-| 官網 | 短句，一段一個重點；標題講結果，內文講怎麼做 |
-| 提案與文件 | 完整句子，先結論再理由；每個主張都附依據 |
-| 簡報 | 一頁一個想法；標題就是那一頁的結論 |
-| 社群 | 用一個具體的案例或觀察開頭；不追熱門用語 |
-| Email 與訊息 | 第一句說目的；結尾說清楚下一步與時間 |
-
-AI 客服與對話介面的語氣規範排在 v0.2。
+| 官網 | 先有一個值得探索的動作，再讀懂能力和做法，最後能從案例判斷合作空間。回訪者可直接找到內容或工具 |
+| 初談 | 能從自己的經驗開始。雙方離開時知道下一個值得查證的問題 |
+| 對話入口 | 一個生活化、可跳過的追問和一條直接找人的路。碰到敏感資料、具體報價、時程或可行性承諾，交由真人接手 |
+| 提案與文件 | 先結論，後依據。分清雙方說過什麼、還要確認什麼、下一步由誰負責 |
+| 簡報 | 一頁一個主張，標題說出結論，畫面交代證據 |
+| 社群 | 從可公開的案例細節或具體觀察開頭 |
+| Email 與訊息 | 開頭交代目的，結尾說明下一步。時間只寫已經約好的部分 |

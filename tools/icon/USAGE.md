@@ -1,6 +1,6 @@
 # Walking Whale　微俯小圖
 
-B13 × D10　·　DR-025　·　第一版
+B13 × D10　·　頭像與分頁共用
 
 在瀏覽器開啟 `index.html`，可離線預覽、切換圓形裁切並個別下載。也可以直接從 `assets/icon/` 取用。下列檔名都以 `walking-whale-` 開頭。
 

@@ -1,0 +1,38 @@
+{
+  "base": "7e31e31839f31f13d1e1bfff9953ce26f4669d3b",
+  "files": 502,
+  "retained": 243,
+  "omitted": [
+    "CHANGELOG.md",
+    "decisions/DR-001-scope-readers-owner.md",
+    "decisions/DR-002-brand-lines.md",
+    "decisions/DR-003-repo-architecture.md",
+    "decisions/DR-004-component-format.md",
+    "decisions/DR-005-cjk-typefaces.md",
+    "decisions/DR-006-mixed-script-font-order.md",
+    "decisions/DR-007-chinese-emphasis.md",
+    "decisions/DR-008-chinese-editorial-base.md",
+    "decisions/DR-009-english-editorial-base.md",
+    "decisions/DR-010-wordmark-vector.md",
+    "decisions/DR-011-accessibility-threshold.md",
+    "decisions/DR-012-domain-and-naming.md",
+    "decisions/DR-013-component-language.md",
+    "decisions/DR-014-signature-element.md",
+    "decisions/DR-015-leader-line-annotation.md",
+    "decisions/DR-016-output-validator.md",
+    "decisions/DR-017-component-contracts.md",
+    "decisions/DR-018-public-site.md",
+    "decisions/DR-019-slides.md",
+    "decisions/README.md",
+    "specs/2026-10-07-v0.1-scope-spec.md"
+  ],
+  "added": 259,
+  "exports": 13,
+  "previousExports": 7,
+  "archive": {
+    "name": "ww-cis-source-16.zip",
+    "sha256": "a4f5100642a2ae5dc56a97da57f0a26bf1133c1c550e5fd676e1049730fa3729",
+    "bytes": 26352274
+  },
+  "payload": "1f4c73904aa312f5e7f5cd8d967cc33a12d732fb384ab53d165c42dc36fdf868"
+}

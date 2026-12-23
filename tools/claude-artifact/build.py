@@ -11,7 +11,10 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.normpath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(sys.argv[1], "project")
-SHA = subprocess.check_output(["git", "-C", R, "rev-parse", "HEAD"], text=True).strip()
+# Only pin a commit from this exact checkout. An unpacked source archive
+# can be inside a different Git project and must never inherit its ref.
+SHA = (subprocess.check_output(["git", "-C", R, "rev-parse", "HEAD"], text=True).strip()
+       if (Path(R) / ".git").exists() else "main")
 GH = f"https://github.com/czesito/walking-whale-design-system/blob/{SHA}/"
 VERSION = json.load(open(os.path.join(R, "package.json"), encoding="utf-8"))["version"]
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -73,7 +76,7 @@ SPACE_USE = {"1": "Between an icon and its text; the tightest padding.", "2": "B
 spacing = [{"name": name(("space", k)), "value": t["$value"], "usage": SPACE_USE[k]} for (k,), t in leaves(T["space"])]
 radius = [{"name": name(("radius",) + p), "value": t["$value"], "usage": t.get("$description", "")} for p, t in leaves(T["radius"])]
 def shadow(v): return f'{v["offsetX"]} {v["offsetY"]} {v["blur"]} {v["spread"]} {v["color"].lower()}'
-SH_USE = {"sm": "Reserved; unused in v0.1. Cards never cast shadows (DR-013).", "md": "Toast.", "lg": "Drawer."}
+SH_USE = {"sm": "Reserved. Cards have no shadows.", "md": "Toast.", "lg": "Drawer."}
 shadows = [{"name": name(("shadow", k)), "value": shadow(t["$value"]), "usage": SH_USE[k]} for (k,), t in leaves(T["shadow"])]
 LAYOUT_USE = {"measure-body": "Maximum line length of running text; 34em under Chinese (about 34 characters).", "container": "Maximum width of a page (ww-container).", "container-narrow": "Articles and forms (ww-container--narrow).", "section-gap": "Vertical padding of a section (ww-section)."}
 layout = [{"name": name(("layout", k)), "value": t["$value"], "usage": LAYOUT_USE.get(k, t.get("$description", ""))} for (k,), t in leaves(T["layout"])]
@@ -151,7 +154,7 @@ tokens = {"name": "Walking Whale", "version": 1,
   "color": {"themes": [{"id": "light", "name": "Light"}], "tokens": colors},
   "type": {"fonts": [], "families": families, "groups": groups},
   "spacing": {"tokens": spacing}, "radius": {"tokens": radius},
-  "shadow": {"note": "Only floating surfaces cast shadows (DR-013).", "tokens": shadows},
+  "shadow": {"note": "Only floating surfaces cast shadows.", "tokens": shadows},
   "layout": {"tokens": layout}, "duration": {"tokens": durations}, "easing": {"tokens": easing}}
 w("tokens.json", json.dumps(tokens, ensure_ascii=False, indent=2) + "\n")
 
@@ -188,7 +191,7 @@ def blobify(html):
     return re.sub(r"\.\./\.\./assets/([\w./-]+\.svg)", rep, html)
 
 def hant_title_font():
-    # Only the type specimen uses this face. Embed the common range and
+    # Traditional Chinese samples embed the shared title range and
     # its OFL notice without changing the shared bundle or any uploaded asset.
     base = Path(R) / "assets/fonts/hant"
     css = (Path(R) / "css/hant-fonts.css").read_text(encoding="utf8").split("}",1)[0]+"}"
@@ -204,10 +207,16 @@ def zh_part(html):
     if "<!-- sample-zh -->" in html:
         return html.split("<!-- sample-zh -->", 1)[1].split("<!-- end-sample -->", 1)[0].strip()
     a = html.index('<p class="ww-lang-label">zh-Hant</p>') + len('<p class="ww-lang-label">zh-Hant</p>')
-    b = html.index('<section class="ww-stack" lang="en">')
+    # Keep the language-specific wrappers when a sample opts in to type
+    # or control styles. Other sections in the same example can be nested.
+    lang_section = re.compile(r'<section class="ww-stack(?P<extras>[^"]*)" lang="(?P<lang>zh-Hant|en)">')
+    first = next(m for m in lang_section.finditer(html, 0, a) if m["lang"] == "zh-Hant")
+    b = next(m.start() for m in lang_section.finditer(html, a) if m["lang"] == "en")
     part = html[a:b].rstrip()
     assert part.endswith("</section>")
-    return part[: -len("</section>")].strip()
+    part = part.removesuffix("</section>").strip()
+    opt_in = first["extras"].strip()
+    return f'<div class="{opt_in}">\n{part}\n</div>' if opt_in else part
 
 def relink(md, src_path):
     base = os.path.dirname(src_path)
@@ -233,7 +242,7 @@ for dir_ in ["components", "patterns"]:
         preview = (f'<!-- @dsCard group="{group}" height={HEIGHT[n]} subtitle="{item["zh"]}" -->\n'
                    f'<link rel="stylesheet" href="{FONTS}">\n'
                    f'<main class="ww-container ww-section ww-stack ww-stack--lg" lang="zh-Hant">\n{body}\n</main>\n')
-        if n=="type" and "ww-hant" in body:
+        if "ww-hant" in body:
             preview = preview.replace("<main ",hant_title_font()+"<main ",1)
         w(f"components/{comp}/preview.html", preview)
         prompt = open(f"{R}/{dir_}/{n}/{n}.prompt.md", encoding="utf-8").read().split("\n", 1)[1].lstrip()
@@ -262,7 +271,7 @@ deck_doc = open(f"{R}/slides/deck/deck.prompt.md", encoding="utf-8").read().spli
 rows = "\n".join(f"| `{i['name']}` | {i['zh']} {i['en']} | {i['use']} |" for i in json.load(open(f"{R}/slides/index.json", encoding="utf-8"))["items"])
 w("14-slides.md", relink(f"""# 簡報
 
-3:2 簡報是另一套版型與執行時（[DR-019]({GH}decisions/DR-019-slides.md)），樣式在 repo 的 `dist/ww-deck.css`，不在 `components/bundle.css` 裡。
+3:2 簡報是另一套版型與執行時（[簡報規範]({GH}slides/deck/deck.prompt.md)），樣式在 repo 的 `dist/ww-deck.css`，不在 `components/bundle.css` 裡。
 
 做簡報時，從範例簡報複製：[中文]({RAW}dist/deck-zh.html)、[英文]({RAW}dist/deck-en.html)。樣式、程式與標誌都已內嵌，只換 `slides:start` 與 `slides:end` 之間的頁面。
 

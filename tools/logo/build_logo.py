@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the signed Walking Whale outlines. See DR-021, DR-025 and README.md."""
+"""Export the signed Walking Whale outlines. See README.md."""
 
 import argparse
 import hashlib

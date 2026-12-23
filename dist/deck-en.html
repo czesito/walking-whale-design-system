@@ -3567,6 +3567,19 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   margin: var(--ww-space-5) 0 0;
 }
 .ww-waterline__title:lang(zh) { line-height: 1.25; font-size: clamp(2rem,4.5cqw,5rem); }
+.ww-hant .ww-waterline__title:lang(zh) {
+  font-family: var(--hant-title);
+  font-weight: 500;
+  line-height: var(--ww-hant-line-display);
+  letter-spacing: var(--ww-hant-spacing-title);
+  font-size: min(4.35cqw, var(--ww-hant-size-display));
+}
+.ww-reading .ww-waterline__title:lang(en) {
+  font-family: var(--ww-reading-family-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
 .ww-waterline__line { display: block; }
 .ww-waterline__intro {
   margin: var(--ww-space-5) 0 0;
@@ -3607,7 +3620,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 .ww-waterline__paper { color: var(--ww-color-pearl); fill: currentColor; }
 .ww-waterline__abyss { color: var(--ww-color-abyss); fill: currentColor; }
 .ww-waterline__deep { color: var(--ww-color-abyss-raised); fill: currentColor; }
-.ww-waterline__signal { color: var(--ww-color-biolum); fill: currentColor; }
+.ww-waterline__signal { color: var(--ww-color-illustration-accent); fill: currentColor; }
 .ww-waterline__hair {
   fill: none;
   stroke: currentColor;
@@ -3652,7 +3665,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
     min-height: 0;
   }
   .ww-waterline__title { font-size: clamp(2.375rem,11.95cqw,4.65rem); margin-top: var(--ww-space-4); }
-  .ww-waterline__title:lang(zh) { font-size: 8cqw; }
+  .ww-waterline__title:lang(zh), .ww-hant .ww-waterline__title:lang(zh) { font-size: min(8cqw, var(--ww-hant-size-display)); }
   .ww-waterline__body .ww-rule { margin-top: var(--ww-space-5); }
   .ww-waterline__intro { margin-top: var(--ww-space-4); max-width: 28rem; font-size: clamp(1rem, 4.1cqw, 1.15rem); }
   .ww-waterline__art { width: min(99%, 35rem); position: relative; margin: var(--ww-space-2) 0 0 auto; }
@@ -3681,7 +3694,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 .ww-waterline--square .ww-waterline__imprint .ww-lede { font-size: 3.1cqw; }
 .ww-waterline--night { color: var(--ww-color-pearl); background: var(--ww-color-abyss); }
 .ww-waterline--night .ww-waterline__imprint h1 { color: inherit; }
-.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-biolum); }
+.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-pearl); }
 .ww-waterline--night .ww-waterline__imprint .ww-lede { color: var(--ww-color-surface); }
 .ww-waterline--night .ww-waterline__art { height: 100%; width: 65%; }
 .ww-waterline--night.ww-waterline--square .ww-waterline__art { height: 83%; width: 94%; }
@@ -3719,7 +3732,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   width: min(100vw,177.77778svh); aspect-ratio: 16/9;
   cursor: pointer;
 }
-.ww-waterline__film:focus-visible { outline-color: var(--ww-color-biolum); outline-offset: -4px; }
+.ww-waterline__film:focus-visible { outline-color: var(--ww-color-pearl); outline-offset: -4px; }
 .ww-waterline__film .ww-logo {
   position: absolute;
   width: 32%;
@@ -9346,7 +9359,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
     <p class="ww-kicker">Who we are</p>
     <h2 class="ww-slide__title">Walking Whale is a selective systems partner</h2>
     <span class="ww-rule"></span>
-    <p class="ww-slide__lede">We turn down work when we are not aligned, however good the terms.</p>
+    <p class="ww-slide__lede">We look for people who want to ask hard questions together and keep working with us.</p>
   </div>
 </section>
 
@@ -9653,32 +9666,32 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   </div>
   <div class="ww-slide__body">
     <ol class="ww-flow">
-      <li class="ww-flow__node"><span class="ww-flow__no">01</span><span class="ww-flow__name">Meet</span><span class="ww-flow__note">People, background, and ambition</span></li>
-      <li class="ww-flow__node"><span class="ww-flow__no">02</span><span class="ww-flow__name">Understand</span><span class="ww-flow__note">Trust, pace, and how decisions get made</span></li>
-      <li class="ww-flow__node ww-flow__node--end"><span class="ww-flow__no">03</span><span class="ww-flow__name">Shape</span><span class="ww-flow__note">The system, the scope, and the way we work</span></li>
+      <li class="ww-flow__node"><span class="ww-flow__no">01</span><span class="ww-flow__name">Meet</span><span class="ww-flow__note">Hear about a recent decision</span></li>
+      <li class="ww-flow__node"><span class="ww-flow__no">02</span><span class="ww-flow__name">Understand</span><span class="ww-flow__note">Ask what we missed</span></li>
+      <li class="ww-flow__node ww-flow__node--end"><span class="ww-flow__no">03</span><span class="ww-flow__name">Shape</span><span class="ww-flow__note">Pick a question to test together</span></li>
     </ol>
   </div>
   <aside class="ww-slide__notes">
-    <p>Only when the relationship and the problem are both clear do we define the system, scope, way of working, and long-term architecture.</p>
+    <p>Start with who makes the call. Then decide what to change and agree on who will look after it.</p>
   </aside>
 </section>
 
 <section class="ww-slide ww-slide--side" id="decisions">
   <div class="ww-slide__head">
-    <p class="ww-kicker">Spec before code</p>
-    <h2 class="ww-slide__title">Every decision becomes a numbered record</h2>
-    <p class="ww-slide__lede">To change the system, change the record first. Six months on, you still know why.</p>
+    <p class="ww-kicker">An opening question</p>
+    <h2 class="ww-slide__title">What would we check together?</h2>
+    <p class="ww-slide__lede">Example. There is one place left. Someone at the desk has promised to hold it for ten minutes.</p>
   </div>
   <div class="ww-slide__body">
     <table class="ww-table">
-      <caption>This design system’s own decision records</caption>
-      <thead><tr><th scope="col">Record</th><th scope="col">Decision</th></tr></thead>
+      <caption>Five questions for a first meeting</caption>
+      <thead><tr><th scope="col">Clue</th><th scope="col">What we ask</th></tr></thead>
       <tbody>
-        <tr><td>DR-013</td><td>Component language: specimen cards</td></tr>
-        <tr><td>DR-014</td><td>Signature element: growth layers</td></tr>
-        <tr><td>DR-016</td><td>Output validator</td></tr>
-        <tr><td>DR-017</td><td>Component contracts</td></tr>
-        <tr><td>DR-019</td><td>The 3:2 deck system</td></tr>
+        <tr><td>Call</td><td>Who took the call?</td></tr>
+        <tr><td>Promise</td><td>Until what time?</td></tr>
+        <tr><td>Exception</td><td>Who can extend a hold?</td></tr>
+        <tr><td>Handoff</td><td>How will the next shift know?</td></tr>
+        <tr><td>Check</td><td>How can we test this?</td></tr>
       </tbody>
     </table>
   </div>
@@ -9983,6 +9996,25 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   one(".ww-sheets__controls").hidden=false;
   open(1,false);
  }
+})();
+
+// Local fragment navigation. The browser handles movement, focus and history.
+(() => {
+  const groups = [...document.querySelectorAll("nav.ww-toc[data-ww-toc]")]
+    .map(nav => [...nav.querySelectorAll('a[href^="#"]')]);
+  if (!groups.length) return;
+  function sync() {
+    for (const group of groups) {
+      const current = group.find(link => link.hash && link.hash === location.hash);
+      for (const link of group) {
+        if (link === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    }
+  }
+  sync();
+  window.addEventListener("hashchange", sync);
+  window.addEventListener("pageshow", sync);
 })();
 
 /* DR-027. A story list remains readable in source order without JavaScript.

@@ -6,7 +6,7 @@ import argparse
 from playwright.sync_api import sync_playwright
 from package import ROOT, OUT, NAME, write_or_check
 
-APPROVED = ROOT / "proposals/cis/ww-en-typography-02.html"
+MASTER = ROOT / "components/prose/reading-en.html"
 # Positions are relative to the paper. This ignores the removed questionnaire.
 METRICS = """() => {
   const article=document.querySelector('article.ww-reading');
@@ -46,7 +46,12 @@ def page(browser,w,js=True):
 def load(p,path,reverse=False):
     p.goto(path.resolve().as_uri())
     if reverse:
-        p.locator("#reverse").check()
+        p.evaluate("""()=>{
+          document.body.classList.add("ww-on-dark");
+          document.querySelector("article.ww-reading").classList.add("ww-on-dark");
+          const logo=document.querySelector(".ww-logo");
+          logo.src=logo.src.replace("stacked-abyss.svg","stacked-pearl.svg");
+        }""")
     p.evaluate("document.fonts.ready")
     p.evaluate("document.querySelector('.ww-logo').decode()")
     p.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))")
@@ -60,9 +65,8 @@ def load(p,path,reverse=False):
       return false;
     }"""),path
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-    if path!=APPROVED:
-        assert p.locator("input,select,textarea,form,button,script:not([type='text/plain'])").count()==0
-        assert p.locator("html").get_attribute("lang")=="en"
+    assert p.locator("input,select,textarea,form,button,script:not([type='text/plain'])").count()==0
+    assert p.locator("html").get_attribute("lang")=="en"
     return p.evaluate(METRICS)
 
 
@@ -79,11 +83,15 @@ def run(browser,work):
     for width in [320,390,768,1280]:
         p=page(browser,width)
         for suffix in ["","-reverse"]:
-            expected=load(p,APPROVED,bool(suffix))
+            expected=load(p,MASTER,bool(suffix))
+            assert p.locator("h1").evaluate("e=>getComputedStyle(e).fontFamily").startswith("Marcellus")
+            assert p.locator(".ww-prose").evaluate("""e=>{
+              const s=getComputedStyle(e);
+              return s.fontFamily.includes("Libre Baskerville") && s.fontSize==="17px"
+                && Math.abs(parseFloat(s.lineHeight)-27.54)<0.02;
+            }""")
             sample=f"specimens/reading-en{suffix}.html"
             copies=[ROOT/sample,work/sample,work/(NAME+suffix+".html")]
-            if not suffix:
-                copies.append(ROOT/"components/prose/reading-en.html")
             for path in copies:
                 compare(expected,load(p,path),str(path)+" @ "+str(width))
             assert not errors,errors

@@ -3574,6 +3574,19 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   margin: var(--ww-space-5) 0 0;
 }
 .ww-waterline__title:lang(zh) { line-height: 1.25; font-size: clamp(2rem,4.5cqw,5rem); }
+.ww-hant .ww-waterline__title:lang(zh) {
+  font-family: var(--hant-title);
+  font-weight: 500;
+  line-height: var(--ww-hant-line-display);
+  letter-spacing: var(--ww-hant-spacing-title);
+  font-size: min(4.35cqw, var(--ww-hant-size-display));
+}
+.ww-reading .ww-waterline__title:lang(en) {
+  font-family: var(--ww-reading-family-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
 .ww-waterline__line { display: block; }
 .ww-waterline__intro {
   margin: var(--ww-space-5) 0 0;
@@ -3614,7 +3627,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 .ww-waterline__paper { color: var(--ww-color-pearl); fill: currentColor; }
 .ww-waterline__abyss { color: var(--ww-color-abyss); fill: currentColor; }
 .ww-waterline__deep { color: var(--ww-color-abyss-raised); fill: currentColor; }
-.ww-waterline__signal { color: var(--ww-color-biolum); fill: currentColor; }
+.ww-waterline__signal { color: var(--ww-color-illustration-accent); fill: currentColor; }
 .ww-waterline__hair {
   fill: none;
   stroke: currentColor;
@@ -3659,7 +3672,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
     min-height: 0;
   }
   .ww-waterline__title { font-size: clamp(2.375rem,11.95cqw,4.65rem); margin-top: var(--ww-space-4); }
-  .ww-waterline__title:lang(zh) { font-size: 8cqw; }
+  .ww-waterline__title:lang(zh), .ww-hant .ww-waterline__title:lang(zh) { font-size: min(8cqw, var(--ww-hant-size-display)); }
   .ww-waterline__body .ww-rule { margin-top: var(--ww-space-5); }
   .ww-waterline__intro { margin-top: var(--ww-space-4); max-width: 28rem; font-size: clamp(1rem, 4.1cqw, 1.15rem); }
   .ww-waterline__art { width: min(99%, 35rem); position: relative; margin: var(--ww-space-2) 0 0 auto; }
@@ -3688,7 +3701,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 .ww-waterline--square .ww-waterline__imprint .ww-lede { font-size: 3.1cqw; }
 .ww-waterline--night { color: var(--ww-color-pearl); background: var(--ww-color-abyss); }
 .ww-waterline--night .ww-waterline__imprint h1 { color: inherit; }
-.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-biolum); }
+.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-pearl); }
 .ww-waterline--night .ww-waterline__imprint .ww-lede { color: var(--ww-color-surface); }
 .ww-waterline--night .ww-waterline__art { height: 100%; width: 65%; }
 .ww-waterline--night.ww-waterline--square .ww-waterline__art { height: 83%; width: 94%; }
@@ -3726,7 +3739,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   width: min(100vw,177.77778svh); aspect-ratio: 16/9;
   cursor: pointer;
 }
-.ww-waterline__film:focus-visible { outline-color: var(--ww-color-biolum); outline-offset: -4px; }
+.ww-waterline__film:focus-visible { outline-color: var(--ww-color-pearl); outline-offset: -4px; }
 .ww-waterline__film .ww-logo {
   position: absolute;
   width: 32%;
@@ -9229,7 +9242,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   <p>不想再對帳到半夜、不想再用三個試算表交接、不想再漏掉客人的訊息。這些答案會直接變成規格書的第一頁。</p>
   <ul>
     <li>流程寫成圖，而不是寫成文字。</li>
-    <li>每一個取捨都寫成決策紀錄，例如 <code>DR-014</code>。</li>
+    <li>在流程圖上指出例外，標出誰可以做決定。</li>
   </ul>
   <blockquote><p>骨架錯了，後面再精緻的介面都只是在補洞。</p></blockquote>
   <h3>接下來才是系統</h3>
@@ -9247,7 +9260,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   <p>No more reconciling accounts at midnight, no more handing over work through three spreadsheets, no more missed messages from guests. Those answers become the first page of the spec.</p>
   <ul>
     <li>Processes are drawn as diagrams, not written as paragraphs.</li>
-    <li>Every trade-off becomes a decision record, such as <code>DR-014</code>.</li>
+    <li>We mark exceptions on the diagram and name the person who can decide.</li>
   </ul>
   <p class="ww-reading__quote">If the skeleton is wrong, even the finest interface is only patching holes.</p>
   <h3>Then comes the system</h3>
@@ -9263,29 +9276,43 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
 <section class="ww-stack" lang="zh-Hant">
 <p class="ww-lang-label">zh-Hant</p>
 <div class="ww-split ww-split--aside">
-  <nav class="ww-toc" aria-label="目錄">
+  <nav class="ww-toc" data-ww-toc aria-label="目錄">
     <p class="ww-toc__title">目錄</p>
     <ol>
       <li><a href="#toc-zh-1">第一次見面</a></li>
-      <li><a href="#toc-zh-2" aria-current="true">答案通常很具體</a></li>
+      <li><a href="#toc-zh-2">答案通常很具體</a></li>
       <li><a href="#toc-zh-3">接下來才是系統</a></li>
     </ol>
   </nav>
-  <div class="ww-prose"><h2 id="toc-zh-2">答案通常很具體</h2><p>目前所在的段落以 Abyss 豎線與粗體標示，並設定 aria-current。</p></div>
+  <div class="ww-prose ww-hant">
+    <h2 id="toc-zh-1" tabindex="-1">第一次見面</h2>
+    <p>先請夥伴說一件最近親手處理的事。哪一步需要多問一個人，才敢答應？</p>
+    <h2 id="toc-zh-2" tabindex="-1">答案通常很具體</h2>
+    <p>例如，櫃台還要問上一班同事，剛才電話裡答應替客人保留多久。</p>
+    <h2 id="toc-zh-3" tabindex="-1">接下來才是系統</h2>
+    <p>先核對暫留的規則，再一起決定下一班需要看見什麼。</p>
+  </div>
 </div>
 </section>
 <section class="ww-stack" lang="en">
 <p class="ww-lang-label">en</p>
 <div class="ww-split ww-split--aside">
-  <nav class="ww-toc" aria-label="Contents">
+  <nav class="ww-toc" data-ww-toc aria-label="Contents">
     <p class="ww-toc__title">Contents</p>
     <ol>
       <li><a href="#toc-en-1">The first meeting</a></li>
-      <li><a href="#toc-en-2" aria-current="true">The answers are concrete</a></li>
+      <li><a href="#toc-en-2">The answers are concrete</a></li>
       <li><a href="#toc-en-3">Then comes the system</a></li>
     </ol>
   </nav>
-  <div class="ww-reading"><div class="ww-prose"><h2 id="toc-en-2">The answers are concrete</h2><p>The current section gets an Abyss bar, medium weight and aria-current.</p></div></div>
+  <div class="ww-reading"><div class="ww-prose">
+    <h2 id="toc-en-1" tabindex="-1">The first meeting</h2>
+    <p>We ask a partner to walk us through a recent decision. When did they need to check with someone else?</p>
+    <h2 id="toc-en-2" tabindex="-1">The answers are concrete</h2>
+    <p>For example, the desk needs to know how long a colleague promised to hold a place.</p>
+    <h2 id="toc-en-3" tabindex="-1">Then comes the system</h2>
+    <p>Once we understand the promise, we can decide together what the next shift needs to see.</p>
+  </div></div>
 </div>
 </section>
 </div>
@@ -9920,35 +9947,35 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
 <section class="g-item" id="patterns-hero">
 <header class="g-head"><h2>主視覺<span lang="en">Hero</span></h2><code>patterns/hero</code><p class="g-use">首頁與重要頁面的開頭，放在 ww-container 裡，不包 ww-section</p></header>
 <div class="g-body">
-<section class="ww-stack" lang="zh-Hant">
+<section class="ww-stack ww-hant ww-controls" lang="zh-Hant">
 <p class="ww-lang-label">zh-Hant</p>
 <section class="ww-masthead ww-masthead--split">
   <div class="ww-masthead__text">
-    <p class="ww-kicker">走路鯨魚</p>
+    <p class="ww-kicker">Walking Whale</p>
     <h1 class="ww-hero">先與人<span class="ww-em">同行</span>，再著手系統</h1>
     <hr class="ww-rule">
-    <p class="ww-lede">走路鯨魚是慎選合作對象的系統夥伴。我們從認識您的團隊開始，再一起打造能用很多年的系統。</p>
-    <div class="ww-masthead__actions"><a class="ww-btn ww-btn--primary ww-btn--lg" href="#">開始對話<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="ww-btn ww-btn--secondary ww-btn--lg" href="#">查看作品</a></div>
+    <p class="ww-lede">一起看一次工作的現場，<span class="ww-hant__phrase">再決定從哪裡開始。</span></p>
+    <div class="ww-masthead__actions"><a class="ww-action" href="mailto:agiblida@gmail.com"><span>開始對話</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a><a class="ww-reference" href="#hero-plate-zh">查看圖版</a></div>
   </div>
   <figure class="ww-plate">
     <img src="../assets/mark/walking-whale-mark-abyss.svg" alt="">
-    <figcaption class="ww-plate__caption"><span>Fig. 01</span><span>走路鯨魚的骨架圖</span></figcaption>
+    <figcaption id="hero-plate-zh" class="ww-plate__caption"><span>Fig. 01</span><span>走路鯨魚的骨架圖</span></figcaption>
   </figure>
 </section>
 </section>
-<section class="ww-stack" lang="en">
+<section class="ww-stack ww-reading ww-controls" lang="en">
 <p class="ww-lang-label">en</p>
 <section class="ww-masthead ww-masthead--split">
   <div class="ww-masthead__text">
     <p class="ww-kicker">Walking Whale</p>
     <h1 class="ww-hero">We work with <span class="ww-em">people</span> before we work on systems</h1>
     <hr class="ww-rule">
-    <p class="ww-lede">Walking Whale is a selective systems partner. We start by getting to know your team, then build systems you can live with for years.</p>
-    <div class="ww-masthead__actions"><a class="ww-btn ww-btn--primary ww-btn--lg" href="#">Start a conversation<svg class="ww-icon ww-icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="ww-btn ww-btn--secondary ww-btn--lg" href="#">See our work</a></div>
+    <p class="ww-lede">Show us one part of your day. We’ll work out where to start together.</p>
+    <div class="ww-masthead__actions"><a class="ww-action" href="mailto:agiblida@gmail.com"><span>Start a conversation</span><span class="ww-action__lead" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.75L21.125 12L14 19.25M18.25 12L2.75 12"/></svg></span></a><a class="ww-reference" href="#hero-plate-en">View the plate</a></div>
   </div>
   <figure class="ww-plate">
     <img src="../assets/mark/walking-whale-mark-abyss.svg" alt="">
-    <figcaption class="ww-plate__caption"><span>Fig. 01</span><span>Walking Whale, skeletal illustration</span></figcaption>
+    <figcaption id="hero-plate-en" class="ww-plate__caption"><span>Fig. 01</span><span>Walking Whale, skeletal illustration</span></figcaption>
   </figure>
 </section>
 </section>
@@ -9957,14 +9984,14 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
 <section class="g-item" id="patterns-waterline">
 <header class="g-head"><h2>水面留白<span lang="en">Waterline</span></h2><code>patterns/waterline</code><p class="g-use">以水面開展圖像的首頁、分享圖與影片署名</p></header>
 <div class="g-body">
-<section class="ww-stack" lang="zh-Hant">
+<section class="ww-stack ww-hant ww-controls" lang="zh-Hant">
 <p class="ww-lang-label">zh-Hant</p>
 <section class="ww-waterline">
   <div class="ww-waterline__body">
-    <p class="ww-kicker">系統開發</p>
-    <h2 class="ww-waterline__title">先與人<span class="ww-em">同行</span>，<br>再著手系統</h2>
+    <h2 class="ww-kicker">Walking Whale</h2>
+    <p class="ww-waterline__title"><span class="ww-hant__phrase">為想走得長遠的團隊，</span><br><span class="ww-hant__phrase">打造客製化 AI </span><span class="ww-hant__phrase">與軟體系統</span></p>
     <hr class="ww-rule">
-    <p class="ww-waterline__intro">一起看一次工作的現場，再決定從哪裡開始。</p>
+    <p class="ww-waterline__intro">一起看一次工作的現場，<span class="ww-hant__phrase">再決定從哪裡開始。</span></p>
   </div>
   <div class="ww-waterline__art">
     <svg class="ww-waterline__current" viewBox="0 0 1200 940" aria-hidden="true">
@@ -9980,14 +10007,14 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   </div>
 </section>
 </section>
-<section class="ww-stack" lang="en">
+<section class="ww-stack ww-reading ww-controls" lang="en">
 <p class="ww-lang-label">en</p>
 <section class="ww-waterline">
   <div class="ww-waterline__body">
-    <p class="ww-kicker">Custom software and AI</p>
-    <h2 class="ww-waterline__title">We work with <em class="ww-em">people</em> before we work on systems</h2>
+    <h2 class="ww-kicker">Walking Whale</h2>
+    <p class="ww-waterline__title"><span class="ww-reading__phrase">Bespoke AI</span> systems <span class="ww-reading__phrase">and software</span></p>
     <hr class="ww-rule">
-    <p class="ww-waterline__intro">Show us one part of your day. We’ll sit with your team and work out what to build together.</p>
+    <p class="ww-waterline__intro">Show us one part of your day. We’ll work out where to start together.</p>
   </div>
   <div class="ww-waterline__art">
     <svg class="ww-waterline__current" viewBox="0 0 1200 940" aria-hidden="true">
@@ -10127,7 +10154,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   <h2>相識、理解、成形</h2>
   <hr class="ww-rule">
 </header>
-<ol class="ww-steps"><li class="ww-steps__item"><h3 class="ww-steps__title">相識</h3><p class="ww-steps__body">認識人、背景與企圖心。</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">理解</h3><p class="ww-steps__body">確認信任、節奏、技術理解與決策方式是否一致。</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">成形</h3><p class="ww-steps__body">關係與問題都清楚了，才定義系統、範圍、合作模式與長期架構。</p></li></ol>
+<ol class="ww-steps"><li class="ww-steps__item"><h3 class="ww-steps__title">相識</h3><p class="ww-steps__body">請夥伴說一件最近親手處理的事。</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">理解</h3><p class="ww-steps__body">把聽到的順序說回去，請對方指出我們漏掉的例外。</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">成形</h3><p class="ww-steps__body">選一個值得一起查證的問題，說好下一步由誰來做。</p></li></ol>
 </section>
 <section class="ww-stack" lang="en">
 <p class="ww-lang-label">en</p>
@@ -10136,7 +10163,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   <h2>Meet, understand, shape</h2>
   <hr class="ww-rule">
 </header>
-<ol class="ww-steps"><li class="ww-steps__item"><h3 class="ww-steps__title">Meet</h3><p class="ww-steps__body">Get to know the people, their context and their ambition.</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">Understand</h3><p class="ww-steps__body">Check that trust, pace, technical understanding, and decision-making line up.</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">Shape</h3><p class="ww-steps__body">Once the relationship and the problem are clear, define the system, scope, way of working and long-term architecture.</p></li></ol>
+<ol class="ww-steps"><li class="ww-steps__item"><h3 class="ww-steps__title">Meet</h3><p class="ww-steps__body">Ask a partner to walk us through a recent decision.</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">Understand</h3><p class="ww-steps__body">Play it back and ask where the usual sequence breaks down.</p></li><li class="ww-steps__item"><h3 class="ww-steps__title">Shape</h3><p class="ww-steps__body">Pick a question to test together and agree on who will take the next step.</p></li></ol>
 </section>
 </div>
 </section>
@@ -10528,6 +10555,25 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   one(".ww-sheets__controls").hidden=false;
   open(1,false);
  }
+})();
+
+// Local fragment navigation. The browser handles movement, focus and history.
+(() => {
+  const groups = [...document.querySelectorAll("nav.ww-toc[data-ww-toc]")]
+    .map(nav => [...nav.querySelectorAll('a[href^="#"]')]);
+  if (!groups.length) return;
+  function sync() {
+    for (const group of groups) {
+      const current = group.find(link => link.hash && link.hash === location.hash);
+      for (const link of group) {
+        if (link === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    }
+  }
+  sync();
+  window.addEventListener("hashchange", sync);
+  window.addEventListener("pageshow", sync);
 })();
 
 /* DR-027. A story list remains readable in source order without JavaScript.

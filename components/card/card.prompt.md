@@ -14,7 +14,7 @@
 
 | Class 或屬性 | 用途 |
 |---|---|
-| `ww-card` | 白底、細線、2px 圓角、2px Abyss 頂邊（DR-013） |
+| `ww-card` | 白底、細線、2px 圓角、2px Abyss 頂邊 |
 | `ww-card--wash` | Mist 底 |
 | `ww-card--plain` | 沒有 Abyss 頂邊 |
 | `ww-card__no` | 編號，等寬字 |

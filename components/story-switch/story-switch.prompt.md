@@ -15,7 +15,7 @@
 
 ## 首頁與文章的索引
 
-[DR-030](../../decisions/DR-030-plates-stories-and-fields.md) 採用 S1 書側索引，並保留 S3 折頁。可直接取用 [sample-story-index](story-switch.html)。
+採用 S1 書側索引，並保留 S3 折頁。可直接取用 [sample-story-index](story-switch.html)。
 
 - S1 在 `.ww-stories.ww-voices` 加 `data-style="s1" data-ww-index`。窄欄在文章上方排列。寬度達 608 px 時，索引放在左側，鍵盤也可用上下鍵移動。
 - S3 用 `.ww-fold` 和 `details`。每段有清楚的 `summary`。限定一次只開一段時，為同一組指定相同的 `name`，不同組用不同名稱。

@@ -3567,6 +3567,19 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   margin: var(--ww-space-5) 0 0;
 }
 .ww-waterline__title:lang(zh) { line-height: 1.25; font-size: clamp(2rem,4.5cqw,5rem); }
+.ww-hant .ww-waterline__title:lang(zh) {
+  font-family: var(--hant-title);
+  font-weight: 500;
+  line-height: var(--ww-hant-line-display);
+  letter-spacing: var(--ww-hant-spacing-title);
+  font-size: min(4.35cqw, var(--ww-hant-size-display));
+}
+.ww-reading .ww-waterline__title:lang(en) {
+  font-family: var(--ww-reading-family-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
 .ww-waterline__line { display: block; }
 .ww-waterline__intro {
   margin: var(--ww-space-5) 0 0;
@@ -3607,7 +3620,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 .ww-waterline__paper { color: var(--ww-color-pearl); fill: currentColor; }
 .ww-waterline__abyss { color: var(--ww-color-abyss); fill: currentColor; }
 .ww-waterline__deep { color: var(--ww-color-abyss-raised); fill: currentColor; }
-.ww-waterline__signal { color: var(--ww-color-biolum); fill: currentColor; }
+.ww-waterline__signal { color: var(--ww-color-illustration-accent); fill: currentColor; }
 .ww-waterline__hair {
   fill: none;
   stroke: currentColor;
@@ -3652,7 +3665,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
     min-height: 0;
   }
   .ww-waterline__title { font-size: clamp(2.375rem,11.95cqw,4.65rem); margin-top: var(--ww-space-4); }
-  .ww-waterline__title:lang(zh) { font-size: 8cqw; }
+  .ww-waterline__title:lang(zh), .ww-hant .ww-waterline__title:lang(zh) { font-size: min(8cqw, var(--ww-hant-size-display)); }
   .ww-waterline__body .ww-rule { margin-top: var(--ww-space-5); }
   .ww-waterline__intro { margin-top: var(--ww-space-4); max-width: 28rem; font-size: clamp(1rem, 4.1cqw, 1.15rem); }
   .ww-waterline__art { width: min(99%, 35rem); position: relative; margin: var(--ww-space-2) 0 0 auto; }
@@ -3681,7 +3694,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
 .ww-waterline--square .ww-waterline__imprint .ww-lede { font-size: 3.1cqw; }
 .ww-waterline--night { color: var(--ww-color-pearl); background: var(--ww-color-abyss); }
 .ww-waterline--night .ww-waterline__imprint h1 { color: inherit; }
-.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-biolum); }
+.ww-waterline--night .ww-waterline__imprint .ww-kicker { color: var(--ww-color-pearl); }
 .ww-waterline--night .ww-waterline__imprint .ww-lede { color: var(--ww-color-surface); }
 .ww-waterline--night .ww-waterline__art { height: 100%; width: 65%; }
 .ww-waterline--night.ww-waterline--square .ww-waterline__art { height: 83%; width: 94%; }
@@ -3719,7 +3732,7 @@ html:has(.ww-chapters__sheet[open]) { overflow: hidden; overscroll-behavior: non
   width: min(100vw,177.77778svh); aspect-ratio: 16/9;
   cursor: pointer;
 }
-.ww-waterline__film:focus-visible { outline-color: var(--ww-color-biolum); outline-offset: -4px; }
+.ww-waterline__film:focus-visible { outline-color: var(--ww-color-pearl); outline-offset: -4px; }
 .ww-waterline__film .ww-logo {
   position: absolute;
   width: 32%;
@@ -9346,7 +9359,7 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
     <p class="ww-kicker">我們是誰</p>
     <h2 class="ww-slide__title">走路鯨魚是慎選合作對象的系統夥伴</h2>
     <span class="ww-rule"></span>
-    <p class="ww-slide__lede">條件再好，彼此不一致，我們就會婉拒。</p>
+    <p class="ww-slide__lede">我們想和願意一起釐清問題、一起做決定的人長久共事。</p>
   </div>
 </section>
 
@@ -9653,32 +9666,32 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   </div>
   <div class="ww-slide__body">
     <ol class="ww-flow">
-      <li class="ww-flow__node"><span class="ww-flow__no">01</span><span class="ww-flow__name">相識</span><span class="ww-flow__note">認識人、背景與企圖心</span></li>
-      <li class="ww-flow__node"><span class="ww-flow__no">02</span><span class="ww-flow__name">理解</span><span class="ww-flow__note">確認信任、節奏與決策方式</span></li>
-      <li class="ww-flow__node ww-flow__node--end"><span class="ww-flow__no">03</span><span class="ww-flow__name">成形</span><span class="ww-flow__note">定義系統、範圍與合作模式</span></li>
+      <li class="ww-flow__node"><span class="ww-flow__no">01</span><span class="ww-flow__name">相識</span><span class="ww-flow__note">聽一件最近發生的事</span></li>
+      <li class="ww-flow__node"><span class="ww-flow__no">02</span><span class="ww-flow__name">理解</span><span class="ww-flow__note">說回去，請夥伴補上例外</span></li>
+      <li class="ww-flow__node ww-flow__node--end"><span class="ww-flow__no">03</span><span class="ww-flow__name">成形</span><span class="ww-flow__note">找出值得一起查證的問題</span></li>
     </ol>
   </div>
   <aside class="ww-slide__notes">
-    <p>只有在關係與問題都清楚之後，我們才定義系統、範圍、合作模式與長期架構。</p>
+    <p>先弄清楚誰在做判斷，再一起決定值得改動的地方和各自的責任。</p>
   </aside>
 </section>
 
 <section class="ww-slide ww-slide--side" id="decisions">
   <div class="ww-slide__head">
-    <p class="ww-kicker">規格先於程式</p>
-    <h2 class="ww-slide__title">每個決定都寫成有編號的紀錄</h2>
-    <p class="ww-slide__lede">要改系統，先改紀錄。半年後回頭看，也知道當初為什麼這樣做。</p>
+    <p class="ww-kicker">一起查明一件事</p>
+    <h2 class="ww-slide__title">第一次談話先找出值得追問的地方</h2>
+    <p class="ww-slide__lede">範例。只剩一個名額，櫃台剛在電話裡答應替一位客人保留十分鐘。</p>
   </div>
   <div class="ww-slide__body">
     <table class="ww-table">
-      <caption>這套設計系統自己的決定紀錄</caption>
-      <thead><tr><th scope="col">編號</th><th scope="col">決定</th></tr></thead>
+      <caption>初談時要核對的五件事</caption>
+      <thead><tr><th scope="col">線索</th><th scope="col">要問的事</th></tr></thead>
       <tbody>
-        <tr><td>DR-013</td><td>元件視覺語言：標本卡</td></tr>
-        <tr><td>DR-014</td><td>招牌元素：耳塞年層</td></tr>
-        <tr><td>DR-016</td><td>輸出驗證器</td></tr>
-        <tr><td>DR-017</td><td>元件契約</td></tr>
-        <tr><td>DR-019</td><td>3:2 簡報系統</td></tr>
+        <tr><td>現場</td><td>誰接了電話？</td></tr>
+        <tr><td>約定</td><td>答應留到幾點？</td></tr>
+        <tr><td>例外</td><td>誰能延長保留？</td></tr>
+        <tr><td>交接</td><td>換班後怎麼知道？</td></tr>
+        <tr><td>驗證</td><td>下次如何確認？</td></tr>
       </tbody>
     </table>
   </div>
@@ -9983,6 +9996,25 @@ html:has(.ww-plates .ww-topbar) { scroll-padding-top: 0; }
   one(".ww-sheets__controls").hidden=false;
   open(1,false);
  }
+})();
+
+// Local fragment navigation. The browser handles movement, focus and history.
+(() => {
+  const groups = [...document.querySelectorAll("nav.ww-toc[data-ww-toc]")]
+    .map(nav => [...nav.querySelectorAll('a[href^="#"]')]);
+  if (!groups.length) return;
+  function sync() {
+    for (const group of groups) {
+      const current = group.find(link => link.hash && link.hash === location.hash);
+      for (const link of group) {
+        if (link === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    }
+  }
+  sync();
+  window.addEventListener("hashchange", sync);
+  window.addEventListener("pageshow", sync);
 })();
 
 /* DR-027. A story list remains readable in source order without JavaScript.

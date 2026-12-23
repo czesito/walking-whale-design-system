@@ -19,11 +19,11 @@
 ## 規則
 
 - 文章標題用 `<h1>`，內文段落標題從 `<h2>` 開始。
-- 中文強調用 `<em>`，會顯示為粗體與 Tidal 色，不會變成斜體（DR-007）。
+- 中文強調用 `<em>`，會顯示為粗體與 Tidal 色，不會變成斜體。
 
 ## 英文閱讀排印
 
-英文文章、案例和長文依 [DR-022](../../decisions/DR-022-english-reading.md) 使用下列設定。
+英文文章、案例和長文使用下列設定。
 
 在頁面載入 `css/reading-fonts.css` 和 `dist/ww.css`。單篇使用 `<article lang="en" class="ww-reading">`。把 `ww-prose` 放在裡面，讓文章外框的可用寬度決定標題字級，內文另設 52ch 上限。沿用窄、寬兩個端點，標題與引句在外框 28rem 到 56rem 之間連續變化。
 
@@ -37,6 +37,6 @@
 
 ## 案例與文章
 
-[DR-031](../../decisions/DR-031-reading-and-registers.md) 定下英文案例 C1、K1、J1 與長文 T1、H1、V1、E1、F1。從[英文閱讀組裝](../../proposals/cis/transfer-12/edition.mjs)取得 `data-cover="c1" data-summary="k1" data-join="j1" data-toc="t1" data-meter="h1" data-quote="v1" data-notes="e1" data-share="f1"` 和相應章節結構。一般短文不必放齊這些元素。
+案例以問題開場，長文提供隨讀索引。可取用[工作範例](../../examples/work/index.html#case)的篇首、試用和返回結構。一般短文可依內容選用。
 
 把具體問題放在篇首，依序說明問題、判斷與可試的事。數字旁的試用入口應保留原本的閱讀位置。補註就地展開，引句靠線。讀者可以取用有出處的摘要。

@@ -38,7 +38,6 @@ class Downloads(HTMLParser):
 
 
 def collect():
-    run([sys.executable, ROOT / "tools/logo/approval_icon.py"], check=True)
     run([sys.executable, ROOT / "tools/logo/build_logo.py", "--png", "--check"], check=True)
     run(["node", HERE / "build.mjs", "--check"], check=True)
     page = PAGE.read_bytes()
