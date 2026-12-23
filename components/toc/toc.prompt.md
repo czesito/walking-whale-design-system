@@ -20,3 +20,7 @@
 ## 規則
 
 - 和 `ww-split--aside` 搭配，放在正文左側；窄螢幕時移到正文上方。
+
+## 英文長文
+
+依 [DR-031](../../decisions/DR-031-reading-and-registers.md)，T1 在寬頁保留頁側索引，窄頁用目前章名開啟。H1 的 20 道年層與數字同步。分母只計入可捲動的正文。跳轉後焦點要落在看得見的章名，避免固定導覽遮住目標。對照[英文案例與長文](../../proposals/cis/ww-cis-edition-12.html#essay)。

@@ -423,7 +423,23 @@
       animation.pause();
       tracks.push({animation,begin,end});
     }
+    // Optional proofs. One plane, no stagger, no active shore. A drawer
+    // without a cut keeps the original DR-027 choreography and timings.
+    const cut = () => root.dataset.wwCut;
+    function pace(kind,original) {
+      if (!cut()) return original;
+      const times = {t1:[220,165,130], t2:[310,215,155], t3:[130,105,90], t4:[0,0,0]};
+      return (times[root.dataset.wwTempo] || times.t1)[kind];
+    }
     function prepare() {
+      if (cut()) {
+        const fade = root.dataset.wwTempo==="t3";
+        const origin = cut()==="n2" ? "translateX(16px)" : cut()==="n3" ? "translateY(-20px)" : "translateX(100%)";
+        track(box,[{backgroundColor:"transparent"},{backgroundColor:getComputedStyle(box).backgroundColor}]);
+        track(page,[{opacity:fade||["n2","n3"].includes(cut())?0:1,transform:fade?"none":origin},
+                    {opacity:1,transform:"none"}]);
+        return;
+      }
       track(box, [{backgroundColor:"transparent"}, {backgroundColor:getComputedStyle(box).backgroundColor}],0,.91);
       track(page, [{transform:"translateX(124%)"}, {transform:"translateX(0%)"}],0,.89);
       track(stroke, [{transform:"scaleX(.36)"}, {transform:"scaleX(1.17)",offset:.49}, {transform:"scaleX(1)"}]);
@@ -495,7 +511,7 @@
     function shut(a=null) {
       if (!box.open) return;
       target = a;
-      slide(0, a ? 235 : 315, clean);
+      slide(0, pace(a ? 2 : 1, a ? 235 : 315), clean);
     }
     function show() {
       if (box.open || open.hidden || !root.isConnected) return;
@@ -515,7 +531,7 @@
       }
       prepare();
       draw(0);
-      slide(1,580);
+      slide(1,pace(0,580));
     }
 
     // The measured width also handles side panes and zoomed desktop text.
@@ -624,7 +640,7 @@
         if (page.hasPointerCapture?.(e.pointerId) === false) page.setPointerCapture(e.pointerId);
       }
       hold.dx = Math.max(0,dx);
-      if (!still()) draw(1 - Math.pow(fit(hold.dx/page.offsetWidth),.36)*.86);
+      if (!still()) draw(1 - (cut() ? fit(hold.dx/page.offsetWidth) : Math.pow(fit(hold.dx/page.offsetWidth),.36)*.86));
     });
     for (const type of ["pointerup","pointercancel","lostpointercapture"]) page.addEventListener(type, e => {
       if (type === "lostpointercapture" && e.target !== page) return;
@@ -635,7 +651,7 @@
       if (type === "pointerup") lastPull = performance.now();
       if (type === "pointerup" && (p.dx > Math.min(99,page.clientWidth*.25) ||
           p.dx>42 && p.dx/Math.max(1,e.timeStamp-p.t)>.5)) shut();
-      else slide(1,445);
+      else slide(1,pace(1,445));
       setTimeout(() => {block=false;},160);
     });
     const settle = () => {if (still()) finish?.();};

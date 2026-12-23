@@ -21,3 +21,11 @@
 
 - 欄標題用 `<th scope="col">`，列標題用 `<th scope="row">`。
 - 每一張表都要有 `<caption>`。
+
+## 平台資料清單
+
+[DR-031](../../decisions/DR-031-reading-and-registers.md) 適用於可核對、可選取的工作清單。一般文章表格保留上方的標記。
+
+- 以 `ww-register` 承載清單。英文合樣使用 `data-list="b2" data-filters="z2" data-inspect="o2" data-select="m2" data-batch="a2"`。
+- B2 為可數容量加上刻度，保留實際數字。Z2 將篩選收在一起，明示符合數量與已套用條件。O2 以側頁或底頁開啟明細。M2 按 Select 才開啟多選。A2 確認前列出真正會改動的資料。
+- 可直接試[英文課表](../../proposals/cis/ww-cis-edition-12.html#desk)。完整結構見 [calendar](../../proposals/cis/transfer-12/edition.mjs) 和 [desk.mjs](../../proposals/cis/reading-11/desk.mjs)。[desk.js](../../proposals/cis/reading-11/desk.js) 操作的是記憶體中的示例。應用程式負責記錄、權限、資料一致性與持久化。

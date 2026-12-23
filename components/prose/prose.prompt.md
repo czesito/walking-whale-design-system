@@ -34,3 +34,9 @@
 - 深色樣張加 `ww-on-dark`，並改用 Pearl 版定稿標誌。
 
 直接複製[可編輯的英文樣文](reading-en.html)，保留字型、標誌和樣式表的相對路徑。完整數值見[英文閱讀規格](../../foundations/typography.md#英文閱讀排印)。
+
+## 案例與文章
+
+[DR-031](../../decisions/DR-031-reading-and-registers.md) 定下英文案例 C1、K1、J1 與長文 T1、H1、V1、E1、F1。從[英文閱讀組裝](../../proposals/cis/transfer-12/edition.mjs)取得 `data-cover="c1" data-summary="k1" data-join="j1" data-toc="t1" data-meter="h1" data-quote="v1" data-notes="e1" data-share="f1"` 和相應章節結構。一般短文不必放齊這些元素。
+
+把具體問題放在篇首，依序說明問題、判斷與可試的事。數字旁的試用入口應保留原本的閱讀位置。補註就地展開，引句靠線。讀者可以取用有出處的摘要。

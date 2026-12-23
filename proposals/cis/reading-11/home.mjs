@@ -97,5 +97,5 @@ function ocean(page){
  if(count!==3)throw Error("Check the ocean drawing");
  return page.replace(original,()=>art).replace("Choose a layer to see an example.","Choose a layer, or drag sideways to move all three.");
 }
-const completed=ocean(index(dress(applyInk(body))));
-assemble("Walking Whale · Bespoke AI systems and software",completed,"ww-fieldwork ww-home ww-atlas ww-edition ww-issue09 ww-controls ww-issue11","ww-cis-home-11.html");
+export const completed=ocean(index(dress(applyInk(body))));
+export const renderHome11=()=>assemble("Walking Whale · Bespoke AI systems and software",completed,"ww-fieldwork ww-home ww-atlas ww-edition ww-issue09 ww-controls ww-issue11","ww-cis-home-11.html");

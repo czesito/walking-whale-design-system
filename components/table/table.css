@@ -242,3 +242,56 @@ html:has(.ww-panel[open]) { overflow: hidden; }
   .ww-register__sum { display: grid; grid-template-columns: 1fr 1.3fr; }
   .ww-register__sum b { display: block; }
 }
+
+/* Shift exercises share the approved count marks, menu and action widths. */
+.ww-shift12__layout { display: grid; align-items: start; gap: 1.65rem 6cqi; border-block-start: 1px solid var(--navy); padding-block-start: 1.5rem; }
+.ww-shift12__nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1rem; }
+.ww-shift12__nav button,.ww-manual12__rail button,.ww-papers12__frame nav button {
+  display: flex; gap: .74rem; align-items: center; text-align: left; border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--hair); background: transparent; min-height: 48px;
+  padding: .52rem .1rem; color: var(--sea); font: 400 .92rem/1.44 var(--ui);
+}
+.ww-shift12__nav b,.ww-manual12__rail small,.ww-papers12__frame nav b { font: 400 13px/1.42 var(--serial); }
+.ww-shift12__nav button:is([aria-pressed=true],:hover),.ww-manual12__rail button:is([aria-current],:hover),.ww-papers12__frame nav button:is([aria-current],:hover) {
+ color: var(--navy); border-color: currentColor;
+}
+.ww-shift12__nav button[aria-pressed=true]::after,.ww-papers12__frame nav button[aria-current]::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-left: auto; }
+.ww-shift12__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; border-block-start: 1px solid var(--hair); padding-top: 1.4rem; margin-top: 2.37rem; }
+.ww-state12 { width: min(100%,45rem); }
+.ww-state12 .ww-legend12 { justify-content: space-between; }
+.ww-state12 h2,.ww-recipe12 h2 { font: 400 clamp(1.68rem,3.28cqi,2.15rem)/1.18 var(--display); margin-block: .65rem 1rem; color: var(--navy); scroll-margin-block: 10rem 2.8rem; }
+.ww-edition12 .ww-state12>p { max-width: 52ch; font: 400 1.0625rem/1.62 var(--book); margin-bottom: 1.6rem; }
+.ww-gauge12 { display: flex; align-items: center; gap: 1.4rem; margin-block: .43rem 1.1rem; }
+.ww-gauge12>div { display: grid; flex: 1; gap: 3px; grid-template-columns: repeat(12,1fr); max-width: 18rem; }
+.ww-gauge12 i { height: 9px; background: var(--navy); }
+.ww-gauge12 b { font: 500 1rem/1.45 var(--ui); color: var(--navy); }
+.ww-gauge12 i[data-place=left] { border: 1px solid var(--sea); background: var(--chalk); }
+.ww-gauge12 i[data-place=held] { border: 1px solid var(--sea); background: repeating-linear-gradient(122deg,var(--sea) 0 1px,transparent 1px 3px); }
+.ww-receipt12__row { display: grid; grid-template-columns: minmax(6rem,1fr) 1.7fr; gap: .66rem; padding-block: .84rem; align-items: baseline; border-top: 1px solid var(--hair); }
+.ww-receipt12__row b { font: 400 .89rem/1.38 var(--serial); }
+.ww-receipt12__row span { text-align: end; }
+.ww-steps12 .ww-receipt12__row { grid-template-columns: minmax(5.8rem,1fr) 3fr; }
+.ww-steps12 .ww-receipt12__row span { text-align: start; }
+.ww-balance12 { display: grid; gap: 1rem; padding-block: .35rem .85rem; }
+.ww-balance12 .ww-gauge12 { flex-wrap: wrap; gap: .8rem; }
+.ww-balance12 .ww-gauge12>div { min-width: 9rem; }
+.ww-balance12 small { font: 400 .875rem/1.48 var(--ui); color: var(--sea); }
+.ww-unfilled12 { display: flex; min-height: 2.6rem; align-items: center; background: var(--folio-mute); color: var(--sea); padding: .5rem .7rem; margin-bottom: 1rem; font: 400 .88rem/1.4 var(--ui); }
+.ww-sounding12 { display: inline-flex; gap: 2px; align-items: center; margin-right: .55rem; }
+.ww-sounding12 b { width: 2px; height: .46rem; background: var(--sea); }
+.ww-sounding12 b:nth-child(even) { height: .86rem; }
+.ww-sounding12 b:nth-child(3) { height: 1.11rem; }
+@media (prefers-reduced-motion:no-preference) {
+ .ww-sounding12 b { animation: ww-sample-tide 1.8s ease-in-out 2; }
+ .ww-sounding12 b:nth-child(even) { animation-delay: .16s; }
+ @keyframes ww-sample-tide { 50% { transform: scaleY(.58); } }
+}
+@container journal (min-width:43rem) {
+ .ww-shift12__layout { grid-template-columns: minmax(11rem,1fr) minmax(0,3.1fr); padding-top: 2rem; }
+ .ww-shift12__nav { grid-template-columns: 1fr; }
+ .ww-balance12 { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.5rem; }
+}
+@container journal (max-width:21rem) {
+ .ww-shift12__nav { gap: 0 .45rem; }
+ .ww-shift12__nav button { font-size: .85rem; gap: .48rem; }
+}
